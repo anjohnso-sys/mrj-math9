@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 Review Practice — Mr. J's Math 9</title>
+<style>
+  /* Light projector theme (adopted 2026-12) */
+  :root {
+    --page: #f4f7fc; --card: #ffffff; --inset: #eaf0fa;
+    --ink: #13213f; --muted: #4a5878; --line: #6f86b0; --field: #5b6f96;
+    --blue: #1f4fbf; --blue-2: #2d6be4; --purple: #5b2bb5;
+    --amber: #9a4a00; --gold: #ffd75e; --gold-line: #a86b00;
+    --ok: #08703f; --ok-bg: #e3f6ea; --ok-line: #16a34a;
+    --bad: #b3261e; --bad-bg: #fde8e6; --bad-line: #dc2626;
+    --mild: #167a3a; --medium: #9a4a00; --spicy: #b4183f;
+    --hint-bg: #fff4d6; --walk-bg: #e8f0ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 0 48px;
+    background: var(--page); color: var(--ink);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 20px; line-height: 1.45;
+  }
+  .band { background: linear-gradient(135deg, #1a3a6b 0%, #2d6be4 100%); color: #fff; padding: 22px 16px 26px; margin-bottom: 22px; }
+  .band .in { max-width: 1060px; margin: 0 auto; }
+  .band .kicker { font-size: 17px; font-weight: 600; letter-spacing: .4px; opacity: 1; }
+  h1 { margin: 2px 0 0; font-size: 36px; color: #fff; line-height: 1.15; }
+  .subtitle { margin: 4px 0 0; color: #fff; font-size: 19px; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+  .hidden { display: none !important; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  :focus-visible { outline: 4px solid var(--blue-2); outline-offset: 2px; }
+
+  .card {
+    background: var(--card); border: 2px solid var(--line); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 0 rgba(19,33,63,.08);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 24px; color: var(--blue); }
+  .card h3 { margin: 18px 0 8px; font-size: 17px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+
+  /* level picker */
+  .levels { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lvlbtn {
+    flex: 1 1 150px; padding: 12px 10px; border-radius: 12px;
+    background: var(--card); color: var(--ink); border: 3px solid var(--line);
+    font-size: 20px; font-weight: 700;
+  }
+  .lvlbtn small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; margin-top: 2px; }
+  .lvlbtn.on.mild   { border-color: var(--mild);   background: #e3f6ea; }
+  .lvlbtn.on.medium { border-color: var(--medium); background: #fff1dc; }
+  .lvlbtn.on.spicy  { border-color: var(--spicy);  background: #fde8ec; }
+  .lvlbtn.on.mix    { border-color: var(--purple); background: #efe8fd; }
+
+  /* section grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .secbtn {
+    text-align: left; padding: 12px 14px; border-radius: 12px;
+    background: var(--card); color: var(--ink); border: 2px solid var(--line); font-size: 18px;
+    transition: border-color .15s, transform .1s, background .15s;
+  }
+  .secbtn:hover { border-color: var(--blue-2); background: var(--walk-bg); transform: translateY(-1px); }
+  .secbtn b { color: var(--blue); margin-right: 6px; }
+  .secbtn .done { float: right; color: var(--ok); font-size: 16px; font-weight: 700; }
+  .revbtn {
+    text-align: left; padding: 14px 16px; border-radius: 12px; font-size: 18px;
+    background: #f3eefd; color: var(--ink); border: 2px solid var(--purple);
+  }
+  .revbtn:hover { background: #e8defc; }
+  .revbtn b { color: var(--purple); display: block; font-size: 21px; }
+  .revbtn span { color: var(--muted); font-size: 16px; }
+
+  /* practice top bar */
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .back {
+    background: var(--card); color: var(--blue); border: 2px solid var(--blue); border-radius: 10px;
+    padding: 8px 14px; font-size: 18px; font-weight: 600;
+  }
+  .back:hover { background: var(--walk-bg); }
+  .ptitle { flex: 1; font-size: 24px; font-weight: 700; color: var(--ink); }
+  .stats { font-size: 18px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+  .stats b { color: var(--ink); }
+  .minilv { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .minilv .lvlbtn { flex: 0 1 auto; padding: 6px 14px; font-size: 17px; border-width: 2px; }
+
+  /* question card */
+  .qtag { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip { padding: 4px 12px; border-radius: 999px; font-size: 16px; font-weight: 700; background: var(--inset); border: 2px solid var(--line); color: var(--muted); }
+  .chip.mild { border-color: var(--mild); color: var(--mild); background: #fff; }
+  .chip.medium { border-color: var(--medium); color: var(--medium); background: #fff; }
+  .chip.spicy { border-color: var(--spicy); color: var(--spicy); background: #fff; }
+  .prompt { font-size: 25px; line-height: 1.5; margin-bottom: 14px; }
+  .prompt b { color: var(--blue); }
+  .vis { margin: 6px 0 16px; overflow-x: auto; }
+  .rt { white-space: nowrap; font-weight: 700; color: inherit; }
+  .note { color: var(--muted); font-size: 17px; margin-top: 4px; }
+
+  .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 2px; font-weight: 700; }
+  .fr > span:last-child { border-top: 2px solid currentColor; padding-top: 1px; }
+
+  /* answer area */
+  .answer { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: var(--inset); border: 2px solid #c9d5ea; border-radius: 12px; padding: 14px 16px; }
+  .fields { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 26px; font-weight: 700; }
+  .fields.list { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .frow { display: flex; align-items: center; gap: 8px; }
+  .frow .lab { font-size: 20px; font-weight: 600; color: var(--ink); min-width: 0; }
+  .ffrac { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+  .ffrac .bar { width: 100%; height: 4px; background: var(--ink); border-radius: 2px; }
+  input.ans {
+    width: 124px; font-size: 26px; font-weight: 700; padding: 6px 10px; text-align: center;
+    background: #fff; color: var(--ink); border: 3px solid var(--field); border-radius: 10px; font-family: inherit;
+  }
+  input.ans:focus { outline: none; border-color: var(--blue-2); box-shadow: 0 0 0 4px rgba(45,107,228,.25); }
+  input.ans.ok  { border-color: var(--ok-line); background: var(--ok-bg); }
+  input.ans.bad { border-color: var(--bad-line); background: var(--bad-bg); }
+  .opsel { display: inline-flex; border: 3px solid var(--field); border-radius: 10px; overflow: hidden; }
+  .opsel button { background: #fff; color: var(--muted); border: none; font-size: 26px; font-weight: 800; width: 52px; padding: 4px 0; font-family: inherit; }
+  .opsel button + button { border-left: 3px solid var(--field); }
+  .opsel button.on { background: var(--blue); color: #fff; }
+  .opsel.need { border-color: var(--bad-line); }
+  .check {
+    background: var(--blue); color: #fff; border: none; border-radius: 10px;
+    padding: 10px 28px; font-size: 22px; font-weight: 800;
+  }
+  .check:hover { background: #1a43a3; }
+  .mcopts { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .mcopt {
+    text-align: left; padding: 12px 16px; border-radius: 10px; font-size: 21px;
+    background: #fff; color: var(--ink); border: 3px solid var(--field);
+  }
+  .mcopt:hover:not(:disabled) { border-color: var(--blue-2); }
+  .mcopt .let { color: var(--blue); font-weight: 800; margin-right: 10px; }
+  .mcopt.ok { border-color: var(--ok-line); background: var(--ok-bg); }
+  .mcopt.bad { border-color: var(--bad-line); background: var(--bad-bg); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .mcopt:disabled { cursor: default; }
+  .typehelp { color: var(--muted); font-size: 16px; width: 100%; }
+
+  /* feedback */
+  .fb { margin-top: 14px; font-size: 22px; font-weight: 700; min-height: 0; }
+  .fb.ok { color: var(--ok); }
+  .fb.bad { color: var(--bad); }
+  .hint, .walk {
+    margin-top: 12px; border-radius: 12px; padding: 14px 16px; font-size: 20px; line-height: 1.5;
+  }
+  .hint { background: var(--hint-bg); border: 3px solid var(--gold-line); border-left-width: 10px; }
+  .hint .h { color: var(--amber); font-weight: 800; margin-right: 6px; }
+  .hint .trap { display: block; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px dashed var(--gold-line); color: var(--bad); font-weight: 600; }
+  .walk { background: var(--walk-bg); border: 3px solid var(--blue-2); border-left-width: 10px; }
+  .walk h4 { margin: 0 0 10px; color: var(--blue); font-size: 20px; }
+  .walk ol { margin: 0; padding-left: 26px; }
+  .walk li { margin-bottom: 10px; }
+  .walk li:last-child { margin-bottom: 0; }
+  .walk li.final { color: var(--ok); font-weight: 700; }
+  .walk .nextstep {
+    margin-top: 10px; background: var(--blue); color: #fff; border: none; border-radius: 8px;
+    padding: 8px 18px; font-size: 19px; font-weight: 800;
+  }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .act {
+    padding: 10px 18px; border-radius: 10px; font-size: 19px; font-weight: 700;
+    background: #fff; color: var(--ink); border: 2px solid var(--field);
+  }
+  .act:hover { border-color: var(--blue-2); background: var(--walk-bg); }
+  .act.walkbtn { border-color: var(--blue); color: var(--blue); }
+  .act.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .act.primary:hover { background: #1a43a3; }
+  .act.pulse { animation: pulse 1.2s ease-in-out 3; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(45,107,228,.35); } }
+
+  /* visuals */
+  .tape { display: inline-flex; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; }
+  .tape div { width: 40px; height: 40px; border-right: 2px solid var(--ink); }
+  .tape div:last-child { border-right: none; }
+  .tapekey { display: flex; gap: 16px; margin-top: 6px; font-size: 17px; color: var(--ink); }
+  .tapekey i { display: inline-block; width: 16px; height: 16px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 2px solid var(--ink); }
+  table.rtab { border-collapse: collapse; font-size: 22px; background: #fff; }
+  table.rtab th, table.rtab td { border: 2px solid var(--line); padding: 8px 16px; text-align: center; min-width: 64px; }
+  table.rtab th { color: var(--muted); background: var(--inset); text-align: left; font-weight: 600; font-size: 18px; }
+  table.rtab td { font-weight: 700; }
+  .blank { background: var(--gold); color: var(--ink); font-weight: 800; padding: 0 8px; border-radius: 6px; }
+  svg text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  svg.dnl { width: 100%; max-width: 720px; height: auto; display: block; }
+
+  .foot { text-align: center; color: var(--muted); font-size: 16px; margin-top: 24px; }
+  .foot a { color: var(--blue); font-weight: 600; }
+  .confetti { position: fixed; pointer-events: none; font-size: 28px; animation: fall 1.1s ease-out forwards; z-index: 10; }
+  @keyframes fall { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(160px) rotate(200deg); opacity: 0; } }
+
+  /* ── Math 9 additions: drawn figures, step diagrams, drawing grid, studio ── */
+  svg.fig { display: block; }
+  .vis svg.fig { margin: 0 auto; }
+  .walk ol { list-style: none; padding-left: 0; counter-reset: st; }
+  .walk li { counter-increment: st; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 12px; background: #fff; border: 2px solid #c9d5ea; border-radius: 10px; }
+  .walk li::before { content: counter(st); flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .walk li .stxt { flex: 1 1 300px; }
+  .walk li .sfig { flex: 0 1 auto; max-width: 100%; }
+  .walk li.final { color: var(--ok); border-color: var(--ok-line); background: var(--ok-bg); }
+  .walk li.final::before { background: var(--ok); }
+  .walk .vocab { color: var(--purple); font-weight: 700; }
+  .help { color: var(--muted); font-size: 17px; }
+
+  /* drawing grid */
+  .dwrap { width: 100%; }
+  .dgrid { display: block; width: 100%; max-width: 960px; height: auto; background: #fff; border: 2px solid var(--line); border-radius: 10px; touch-action: none; cursor: crosshair; user-select: none; }
+  .dtools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+  .dtools .act { padding: 8px 14px; font-size: 18px; }
+  .dtools .act.on { border-color: var(--purple); background: #efe8fd; color: var(--purple); }
+  .dmsg { font-size: 18px; color: var(--muted); }
+
+  /* studio */
+  .studio-open { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 12px; background: #e8f0ff; border: 3px solid var(--blue-2); width: 100%; text-align: left; font-size: 18px; }
+  .studio-open b { display: block; font-size: 22px; color: var(--blue); }
+  .studio-open span { color: var(--muted); }
+  .studio-open:hover { background: #dbe7ff; }
+  .strow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .strow .lab { font-weight: 700; margin-right: 6px; min-width: 190px; }
+  .pill { padding: 8px 14px; border-radius: 10px; font-size: 18px; font-weight: 700; background: #fff; border: 2px solid var(--field); color: var(--ink); }
+  .pill.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .pill:disabled { opacity: .45; cursor: not-allowed; }
+  .pill small { font-weight: 400; font-size: 15px; margin-left: 4px; }
+  .smsg { margin-top: 12px; font-size: 21px; font-weight: 700; min-height: 30px; }
+  .smsg.ok { color: var(--ok); }
+  .smsg.bad { color: var(--bad); }
+  .smsg.info { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div class="kicker">Mr. J's Math 9 &middot; Unit 3</div>
+  <h1>Unit 3 Review Practice</h1>
+  <div class="subtitle">Similar Polygons and Scale Diagrams</div>
+</div></header>
+<div class="wrap">
+
+  <!-- ═════════ HOME ═════════ -->
+  <div id="home">
+    <div class="card">
+      <h2>1. Pick your heat level</h2>
+      <div class="levels" id="levels"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Pick what to practise</h2>
+      <h3>Review a mix of sections</h3>
+      <div class="grid" id="reviews"></div>
+      <h3>Similar or not? (3.1 &ndash; 3.2)</h3>
+      <div class="grid" id="g1"></div>
+      <h3>Scale factors and drawing (3.3 &ndash; 3.4)</h3>
+      <div class="grid" id="g2"></div>
+      <h3>Solving problems (3.5)</h3>
+      <div class="grid" id="g3"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Or draw your own</h2>
+      <button class="studio-open" id="studioBtn"><span style="font-size:44px">✏️</span><span><b>Similar Polygon Studio</b><span>Pick a shape and a scale factor, then draw the similar polygon on the grid.</span></span></button>
+    </div>
+  </div>
+
+  <!-- ═════════ PRACTICE ═════════ -->
+  <div id="practice" class="hidden">
+    <div class="topbar">
+      <button class="back" id="backBtn">← Sections</button>
+      <div class="ptitle" id="ptitle"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="minilv" id="minilv"></div>
+
+    <div class="card" id="qcard">
+      <div class="qtag" id="qtag"></div>
+      <div class="prompt" id="prompt"></div>
+      <div class="vis" id="vis"></div>
+      <div class="answer" id="answer"></div>
+      <div class="fb" id="fb"></div>
+      <div class="hint hidden" id="hint"></div>
+      <div class="walk hidden" id="walk"></div>
+      <div class="actions">
+        <button class="act walkbtn hidden" id="walkBtn">🧭 Walk me through it</button>
+        <button class="act" id="sameBtn">🔁 Try with new numbers</button>
+        <button class="act primary" id="newBtn">➡️ New question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════ STUDIO ═════════ -->
+  <div id="studio" class="hidden">
+    <div class="topbar">
+      <button class="back" id="sBackBtn">← Sections</button>
+      <div class="ptitle">✏️ Similar Polygon Studio</div>
+    </div>
+    <div class="card">
+      <div class="strow"><span class="lab">1. Pick a shape</span><span id="sShapes" style="display:contents"></span></div>
+      <div class="strow"><span class="lab">2. Pick a scale factor</span><span id="sFactors" style="display:contents"></span></div>
+      <div class="smsg info" id="sTask"></div>
+      <div class="dwrap" id="sGrid"></div>
+      <div class="dtools">
+        <button class="act" id="sUndo">↶ Undo</button>
+        <button class="act" id="sClear">🧹 Clear</button>
+        <button class="act" id="sBox">📦 Show boxes</button>
+        <button class="act primary" id="sCheck">✓ Check my drawing</button>
+        <button class="act hidden" id="sShow">👀 Show me</button>
+        <span class="dmsg">Click grid points to place corners. Click your first corner again to close the shape.</span>
+      </div>
+      <div class="smsg" id="sMsg"></div>
+    </div>
+  </div>
+
+  <p class="foot"><a href="../index.html">&larr; Back to Mr. J's Math 9</a></p>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   HELPERS
+   ══════════════════════════════════════════════════════════════ */
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const r6 = n => Math.round(n * 1e6) / 1e6;
+const r1 = n => Math.round(n * 10) / 10;
+const f = n => String(r6(n)).replace('-', '−');
+const fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+// scale factor as text: decimal when it terminates nicely, otherwise a fraction
+function fK(k) {
+  if (Math.abs(k * 100 - Math.round(k * 100)) < 1e-9) return f(k);
+  for (let d = 2; d <= 12; d++) if (Math.abs(k * d - Math.round(k * d)) < 1e-9) return `${Math.round(k * d)}/${d}`;
+  return f(Math.round(k * 100) / 100);
+}
+const kHtml = k => { const s = fK(k); return s.includes('/') ? fr(...s.split('/')) : s; };
+const x = '×';
+
+/* answer builders */
+const num = (v, o = {}) => ({ type: 'fields', layout: 'single', f: [{ v, ...o }] });
+const sf = v => num(v, { pct: true });           // a scale factor: decimal, fraction or percent all accepted
+const list = arr => ({ type: 'fields', layout: 'list', f: arr });
+// multiple choice; wrongs = [[text, why], ...] so each wrong pick explains itself
+function mc2(correct, wrongs) {
+  const all = shuffle([[correct, null], ...wrongs.filter(w => w[0] !== correct)]);
+  return { type: 'mc', opts: all.map(a => a[0]), why: all.map(a => a[1]), c: all.findIndex(a => a[1] === null && a[0] === correct) };
+}
+const draw = (orig, k) => ({ type: 'draw', orig, k });
+const SFHELP = 'Type a whole number, a decimal, a fraction like 2/3, or a percent like 40%.';
+
+/* ══════════════════════════════════════════════════════════════
+   GEOMETRY
+   ══════════════════════════════════════════════════════════════ */
+function bbox(pts) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const b = { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+  b.w = b.maxX - b.minX; b.h = b.maxY - b.minY; return b;
+}
+const scale = (pts, k) => pts.map(([a, b]) => [r6(a * k), r6(b * k)]);
+const move = (pts, dx, dy) => pts.map(([a, b]) => [a + dx, b + dy]);
+const zero = pts => { const b = bbox(pts); return move(pts, -b.minX, -b.minY); };
+const dist = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+const elen = (pts, i) => r6(dist(pts[i], pts[(i + 1) % pts.length]));
+function inPoly([px, py], Q) {
+  let c = false;
+  for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) {
+    const [xi, yi] = Q[i], [xj, yj] = Q[j];
+    if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+// drop repeated points and corners that sit on a straight side
+function simplify(P) {
+  let pts = P.filter((p, i) => { const q = P[(i + 1) % P.length]; return !(p[0] === q[0] && p[1] === q[1]); });
+  let changed = true;
+  while (changed && pts.length > 3) {
+    changed = false;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[(i - 1 + pts.length) % pts.length], b = pts[i], c = pts[(i + 1) % pts.length];
+      if (Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) < 1e-9) { pts.splice(i, 1); changed = true; break; }
+    }
+  }
+  return pts;
+}
+// the 8 turns and flips of the grid: a turned or flipped copy is still similar
+const D8 = [(a, b) => [a, b], (a, b) => [-b, a], (a, b) => [-a, -b], (a, b) => [b, -a], (a, b) => [-a, b], (a, b) => [a, -b], (a, b) => [b, a], (a, b) => [-b, -a]];
+// if B is a scaled (and maybe turned/flipped/moved) copy of A, return the scale factor A → B, else null
+function similarK(A0, B0) {
+  const A = simplify(A0), B = simplify(B0), n = A.length;
+  if (n < 3 || B.length !== n) return null;
+  const la = dist(A[0], A[1]);
+  for (const T of D8) {
+    const TB = B.map(p => T(p[0], p[1]));
+    for (let s = 0; s < n; s++) for (const d of [1, -1]) {
+      const b = j => TB[((s + d * j) % n + n) % n];
+      const k = dist(b(0), b(1)) / la;
+      if (k < 1e-9) continue;
+      let ok = true;
+      for (let j = 1; j < n && ok; j++) {
+        const ax = A[j][0] - A[0][0], ay = A[j][1] - A[0][1], bx = b(j)[0] - b(0)[0], by = b(j)[1] - b(0)[1];
+        if (Math.abs(bx - k * ax) > 1e-6 || Math.abs(by - k * ay) > 1e-6) ok = false;
+      }
+      if (ok) return r6(k);
+    }
+  }
+  return null;
+}
+const onGrid = (pts, k) => pts.every(p => Math.abs(p[0] * k - Math.round(p[0] * k)) < 1e-9 && Math.abs(p[1] * k - Math.round(p[1] * k)) < 1e-9);
+// index of the longest horizontal side (falls back to the longest vertical side)
+function hEdge(P) {
+  let best = -1, bl = 0;
+  for (const want of ['h', 'v']) {
+    P.forEach((p, i) => { const q = P[(i + 1) % P.length], l = dist(p, q); if ((want === 'h' ? p[1] === q[1] : p[0] === q[0]) && l > bl) { bl = l; best = i; } });
+    if (best >= 0) return best;
+  }
+  return 0;
+}
+const only = (n, i, v) => Array.from({ length: n }, (_, j) => (Array.isArray(i) ? i.indexOf(j) : (j === i ? 0 : -1)) >= 0 ? (Array.isArray(i) ? v[i.indexOf(j)] : v) : null);
+
+/* grid shapes (y grows downward). Small sizes; multiply them up as needed. */
+const rect = (w, h) => [[0, 0], [w, 0], [w, h], [0, h]];        // sides: top, right, bottom, left
+const rtri = (w, h) => [[0, 0], [0, h], [w, h]];                // sides: left, bottom, slant
+const BASE = {
+  rect: () => { const [w, h] = pick([[3, 2], [3, 1], [4, 3], [2, 1], [4, 1], [1, 3], [2, 3], [4, 2]]); return rect(w, h); },
+  rtri: () => { const [w, h] = pick([[3, 2], [2, 3], [4, 3], [3, 4], [1, 2], [2, 1], [4, 2]]); return rtri(w, h); },
+  L: () => pick([[[0, 0], [1, 0], [1, 2], [3, 2], [3, 3], [0, 3]], [[0, 0], [2, 0], [2, 1], [1, 1], [1, 3], [0, 3]], [[0, 0], [3, 0], [3, 1], [1, 1], [1, 2], [0, 2]], [[0, 0], [1, 0], [1, 1], [3, 1], [3, 2], [0, 2]]]),
+  trap: () => pick([[[1, 0], [2, 0], [3, 2], [0, 2]], [[1, 0], [3, 0], [4, 2], [0, 2]], [[0, 0], [2, 0], [3, 2], [0, 2]], [[1, 0], [3, 0], [4, 1], [0, 1]]]),
+  para: () => pick([[[1, 0], [4, 0], [3, 2], [0, 2]], [[1, 0], [3, 0], [2, 1], [0, 1]], [[2, 0], [4, 0], [2, 2], [0, 2]]]),
+  kite: () => pick([[[1, 0], [2, 1], [1, 3], [0, 1]], [[1, 0], [2, 2], [1, 3], [0, 2]]]),
+  house: () => pick([[[0, 1], [1, 0], [2, 1], [2, 3], [0, 3]], [[0, 1], [2, 0], [4, 1], [4, 3], [0, 3]], [[0, 2], [1, 0], [2, 2], [2, 3], [0, 3]]]),
+};
+const COUNTABLE = ['rect', 'rtri', 'L', 'trap', 'para', 'house'];
+function gshape(kinds, mult = 1) {
+  let pts = scale(BASE[pick(kinds)](), mult);
+  if (Math.random() < .5) { const b = bbox(pts); pts = pts.map(([a, c]) => [b.maxX - a, c]).reverse(); }
+  return pts;
+}
+
+/* measured shapes */
+// triangle from three sides: base a (bottom), left side b, right side c. Sides listed: base, right, left
+function triSSS(a, b, c) {
+  const px = (a * a + b * b - c * c) / (2 * a), py = Math.sqrt(Math.max(b * b - px * px, 0));
+  return zero([[0, 0], [a, 0], [px, -py]]);
+}
+// triangle from base and the two base angles (degrees). Corners: bottom-left (A), bottom-right (B), top (C)
+function triAA(base, A, B) {
+  const tA = Math.tan(A * Math.PI / 180), tB = Math.tan(B * Math.PI / 180);
+  const px = base * tB / (tA + tB), py = px * tA;
+  return zero([[0, py], [base, py], [px, 0]]);
+}
+// parallelogram: bottom side a, slanted side b, angle θ at bottom-left
+function paraM(a, b, deg) {
+  const t = deg * Math.PI / 180, dx = b * Math.cos(t), dy = b * Math.sin(t);
+  return zero([[0, dy], [a, dy], [a + dx, 0], [dx, 0]]);
+}
+// L-shape hexagon. Sides: top a, inner drop h-b, inner run w-a, right b, bottom w, left h
+const Lm = (w, h, a, b) => [[0, 0], [a, 0], [a, h - b], [w, h - b], [w, h], [0, h]];
+
+/* ══════════════════════════════════════════════════════════════
+   FIGURES (SVG). One function draws every shape picture.
+   items: [{ pts, name, col, sides[], angs[], letters[], hl:{e:[],a:[]}, box, at:[x,y], estyle[], dash }]
+   opts:  { grid, mini, maxW, maxH, gap, uMax }
+   ══════════════════════════════════════════════════════════════ */
+const COL = {
+  blue:   { fill: '#dbe7ff', line: '#1f4fbf' },
+  purple: { fill: '#ece3ff', line: '#5b2bb5' },
+  green:  { fill: '#dff3e6', line: '#08703f' },
+  orange: { fill: '#ffe9cc', line: '#9a4a00' },
+  gray:   { fill: '#eef1f6', line: '#4a5878' },
+  red:    { fill: '#fde8e6', line: '#b3261e' },
+  none:   { fill: 'none',    line: '#13213f' },
+  ghost:  { fill: 'none',    line: 'none' },
+};
+const HL = '#e8590c';            // highlight colour for the part a step uses (orange, 3.6:1 on white)
+const isUnknown = t => /^(x|y|\?|[a-z])$/.test(String(t).replace(/\s*(cm|m|km|squares?)$/, ''));
+const esc = s => String(s);
+function txt(X, Y, t, o = {}) {
+  const fs = o.fs || 20, fill = o.fill || '#13213f', w = o.w || 700, anchor = o.anchor || 'middle';
+  if (o.unknown) {
+    const tw = String(t).length * fs * .62 + 14;
+    return `<rect x="${r1(X - tw / 2)}" y="${r1(Y - fs * .78)}" width="${r1(tw)}" height="${r1(fs * 1.45)}" rx="6" fill="#ffd75e" stroke="#a86b00" stroke-width="2"/>` +
+      `<text x="${r1(X)}" y="${r1(Y)}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="800" fill="#13213f">${esc(t)}</text>`;
+  }
+  return `<text x="${r1(X)}" y="${r1(Y)}" text-anchor="${anchor}" dominant-baseline="middle" font-size="${fs}" font-weight="${w}" fill="${fill}" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(t)}</text>`;
+}
+function fig(items, o = {}) {
+  const mini = !!o.mini, grid = !!o.grid;
+  const widths = items.map(it => bbox(it.pts).w);
+  const gap = o.gap != null ? o.gap : (grid ? 2 : Math.max(...widths) * .45);
+  let maxH = 0; items.forEach(it => { if (!it.at) maxH = Math.max(maxH, bbox(it.pts).h); });
+  let cx = 0; const P = [];
+  items.forEach(it => {
+    const b = bbox(it.pts); let ox, oy;
+    if (it.at) { ox = it.at[0] - b.minX; oy = it.at[1] - b.minY; }
+    else { ox = cx - b.minX; oy = (maxH - b.h) - b.minY; cx += b.w + gap; }
+    P.push({ ...it, Q: it.pts.map(([a, c]) => [a + ox, c + oy]) });
+  });
+  let e = bbox(P.flatMap(p => p.Q));
+  if (grid) { e = { minX: Math.floor(e.minX) - 1, minY: Math.floor(e.minY) - 1, maxX: Math.ceil(e.maxX) + 1, maxY: Math.ceil(e.maxY) + 1 }; e.w = e.maxX - e.minX; e.h = e.maxY - e.minY; }
+  const fs = mini ? 16 : 20, lw = mini ? 3 : 4;
+  const pad = o.pad != null ? o.pad : (grid ? (mini ? 20 : 30) : (mini ? 24 : 40));
+  const nameH = P.some(p => p.name) ? (P.some(p => p.name && (p.sides || []).some(t => t != null)) ? fs * 2 + 14 : fs + 10) : 0;
+  const maxW = o.maxW || (mini ? 380 : 900), maxHt = o.maxH || (mini ? 200 : (grid ? 460 : 360));
+  const u = Math.min(o.uMax || (grid ? (mini ? 26 : 38) : 80), (maxW - 2 * pad) / Math.max(e.w, .01), (maxHt - 2 * pad - nameH) / Math.max(e.h, .01));
+  const X = v => pad + (v - e.minX) * u, Y = v => pad + (v - e.minY) * u;
+  const Wpx = e.w * u + 2 * pad, Hpx = e.h * u + 2 * pad + nameH;
+  let s = '';
+  if (grid) {
+    for (let gx = e.minX; gx <= e.maxX; gx++) s += `<line x1="${r1(X(gx))}" y1="${r1(Y(e.minY))}" x2="${r1(X(gx))}" y2="${r1(Y(e.maxY))}" stroke="#c3cfe4" stroke-width="1.5"/>`;
+    for (let gy = e.minY; gy <= e.maxY; gy++) s += `<line x1="${r1(X(e.minX))}" y1="${r1(Y(gy))}" x2="${r1(X(e.maxX))}" y2="${r1(Y(gy))}" stroke="#c3cfe4" stroke-width="1.5"/>`;
+  }
+  const gy = o.ground === true ? bbox(P.flatMap(p => p.Q)).maxY : o.ground;
+  if (gy != null) s += `<line x1="${r1(X(e.minX) - pad * .6)}" y1="${r1(Y(gy))}" x2="${r1(X(e.maxX) + pad * .6)}" y2="${r1(Y(gy))}" stroke="#4a5878" stroke-width="${lw}"/>`;
+  let labels = '';
+  const LB = [];
+  const lab = (lx, ly, t, op, dx, dy, pri) => LB.push({ lx, ly, t: String(t), op, dx, dy, pri });
+  P.forEach(p => {
+    const c = COL[p.col || 'blue'], Q = p.Q, n = Q.length, hl = p.hl || {};
+    const ctr = [Q.reduce((a, q) => a + q[0], 0) / n, Q.reduce((a, q) => a + q[1], 0) / n];
+    const pts = Q.map(q => `${r1(X(q[0]))},${r1(Y(q[1]))}`).join(' ');
+    if (p.box) {
+      const b = bbox(Q);
+      s += `<rect x="${r1(X(b.minX))}" y="${r1(Y(b.minY))}" width="${r1(b.w * u)}" height="${r1(b.h * u)}" fill="none" stroke="${HL}" stroke-width="${lw - 1}" stroke-dasharray="8 6"/>`;
+      lab(X(b.minX + b.w / 2), Y(b.minY) - fs * .9, f(b.w), { fs, fill: HL }, 0, -1, 0);
+      lab(X(b.minX) - fs * .9, Y(b.minY + b.h / 2), f(b.h), { fs, fill: HL }, -1, 0, 0);
+    }
+    if (p.open) s += `<polyline points="${pts}" fill="none" stroke="${c.line}" stroke-width="${lw}" stroke-linejoin="round"/>`;
+    else s += `<polygon points="${pts}" fill="${c.fill}" stroke="${p.estyle ? 'none' : c.line}" stroke-width="${lw}" stroke-linejoin="round"${p.dash ? ' stroke-dasharray="10 7"' : ''}/>`;
+    if (p.estyle) p.estyle.forEach((es, i) => {
+      if (!es) return; const a = Q[i], b = Q[(i + 1) % n];
+      s += `<line x1="${r1(X(a[0]))}" y1="${r1(Y(a[1]))}" x2="${r1(X(b[0]))}" y2="${r1(Y(b[1]))}" stroke="${es.c}" stroke-width="${es.w || lw}" stroke-linecap="round"${es.dash ? ' stroke-dasharray="9 7"' : ''}/>`;
+    });
+    (hl.e || []).forEach(i => {
+      const a = Q[i], b = Q[(i + 1) % n];
+      s += `<line x1="${r1(X(a[0]))}" y1="${r1(Y(a[1]))}" x2="${r1(X(b[0]))}" y2="${r1(Y(b[1]))}" stroke="${HL}" stroke-width="${lw + 5}" stroke-linecap="round" opacity=".9"/>`;
+    });
+    // corners: arcs for labelled / highlighted angles
+    Q.forEach((v, i) => {
+      const pv = Q[(i - 1 + n) % n], nx = Q[(i + 1) % n];
+      const v1 = [pv[0] - v[0], pv[1] - v[1]], v2 = [nx[0] - v[0], nx[1] - v[1]];
+      const l1 = Math.hypot(...v1), l2 = Math.hypot(...v2);
+      let bis = [v1[0] / l1 + v2[0] / l2, v1[1] / l1 + v2[1] / l2]; let bl = Math.hypot(...bis);
+      if (bl < 1e-6) bis = [-v1[1] / l1, v1[0] / l1]; else bis = [bis[0] / bl, bis[1] / bl];
+      const probe = [v[0] + bis[0] * 0.02 * Math.max(e.w, e.h), v[1] + bis[1] * 0.02 * Math.max(e.w, e.h)];
+      if (!inPoly(probe, Q)) bis = [-bis[0], -bis[1]];
+      const ang = p.angs && p.angs[i], isH = (hl.a || []).includes(i);
+      if (ang || isH) {
+        const R = fs * 1.15, a1 = Math.atan2(v1[1], v1[0]); let dl = Math.atan2(v2[1], v2[0]) - a1;
+        while (dl <= -Math.PI) dl += 2 * Math.PI; while (dl > Math.PI) dl -= 2 * Math.PI;
+        const mid = a1 + dl / 2; if (Math.cos(mid) * bis[0] + Math.sin(mid) * bis[1] < 0) dl -= Math.sign(dl) * 2 * Math.PI;
+        let d = `M ${r1(X(v[0]))} ${r1(Y(v[1]))}`;
+        for (let t = 0; t <= 16; t++) { const a = a1 + dl * t / 16; d += ` L ${r1(X(v[0]) + R * Math.cos(a))} ${r1(Y(v[1]) + R * Math.sin(a))}`; }
+        s += `<path d="${d} Z" fill="${isH ? HL : c.line}" fill-opacity="${isH ? .85 : .25}" stroke="${isH ? HL : c.line}" stroke-width="2"/>`;
+        if (ang) lab(X(v[0]) + bis[0] * fs * 2.6, Y(v[1]) + bis[1] * fs * 2.6, ang, { fs, fill: isH ? '#b3261e' : '#13213f', unknown: isUnknown(ang) }, bis[0], bis[1], 1);
+      }
+      if (p.letters && p.letters[i]) lab(X(v[0]) - bis[0] * fs * 1.05, Y(v[1]) - bis[1] * fs * 1.05, p.letters[i], { fs, fill: c.line, w: 800 }, -bis[0], -bis[1], 2);
+    });
+    (p.sides || []).forEach((t, i) => {
+      if (t == null || t === '') return;
+      const a = Q[i], b = Q[(i + 1) % n];
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, L = dist(a, b) || 1;
+      let nx = (b[1] - a[1]) / L, ny = -(b[0] - a[0]) / L;
+      if (inPoly([mx + nx * .01 * Math.max(e.w, e.h), my + ny * .01 * Math.max(e.w, e.h)], Q)) { nx = -nx; ny = -ny; }
+      const tw = String(t).length * fs * .55;
+      const off = fs * .85 + 6 + Math.abs(nx) * tw / 2;
+      const isH = (hl.e || []).includes(i);
+      lab(X(mx) + nx * off, Y(my) + ny * off, t, { fs, fill: isH ? '#b3261e' : '#13213f', unknown: isUnknown(t) }, nx, ny, 0);
+    });
+    if (p.name) {
+      const b = bbox(Q), bottomLab = (p.letters && p.letters.some(Boolean)) || (p.sides || []).some((t, i) => t != null && t !== '' && Math.abs(Q[i][1] - b.maxY) < 1e-6 && Math.abs(Q[(i + 1) % n][1] - b.maxY) < 1e-6);
+      lab(X(b.minX + b.w / 2), Y(b.maxY) + (bottomLab ? fs * 2.6 : fs * 1.3), p.name, { fs: fs + 1, fill: c.line, w: 800 }, 0, 1, 3);
+    }
+  });
+  if (o.sun) s += `<text x="${r1(Wpx - 34)}" y="34" font-size="34" text-anchor="middle" dominant-baseline="middle">☀️</text>`;
+  // place labels, nudging any that would overlap one already placed
+  const boxes = [];
+  LB.sort((a, b) => a.pri - b.pri).forEach(L => {
+    const w = L.t.length * L.op.fs * .6 + 6, h = L.op.fs * 1.15;
+    let px = L.lx, py = L.ly, tries = 0;
+    const hit = () => boxes.some(b => Math.abs(b.x - px) < (b.w + w) / 2 && Math.abs(b.y - py) < (b.h + h) / 2);
+    while (hit() && tries++ < 6) { px += (L.dx || 0) * h * .7; py += (L.dy || 0) * h * .7; if (!L.dx && !L.dy) py += h * .7; }
+    boxes.push({ x: px, y: py, w, h });
+    labels += txt(px, py, L.t, L.op);
+  });
+  // grow the picture so no label is cut off at the edge
+  let x0 = 0, y0 = 0, x1 = Wpx, y1 = Hpx + (o.extraH || 0);
+  boxes.forEach(b => { x0 = Math.min(x0, b.x - b.w / 2 - 6); x1 = Math.max(x1, b.x + b.w / 2 + 6); y0 = Math.min(y0, b.y - b.h / 2 - 6); y1 = Math.max(y1, b.y + b.h / 2 + 6); });
+  const vw = x1 - x0, vh = y1 - y0;
+  return `<svg class="fig" viewBox="${r1(x0)} ${r1(y0)} ${r1(vw)} ${r1(vh)}" width="${r1(vw)}" style="max-width:100%;height:auto" role="img"><rect x="${r1(x0)}" y="${r1(y0)}" width="${r1(vw)}" height="${r1(vh)}" fill="#fff"/>` +
+    s + labels + (o.extraSvg ? o.extraSvg(X, Y, u) : '') + '</svg>';
+}
+const mini = (items, o = {}) => fig(items, { mini: true, ...o });
+
+/* ══════════════════════════════════════════════════════════════
+   DRAWING GRID: click grid points to build a polygon
+   ══════════════════════════════════════════════════════════════ */
+function DrawGrid(host, o) {
+  const cols = o.cols, rows = o.rows, u = o.u || 36, pad = 16;
+  const W = cols * u + 2 * pad, H = rows * u + 2 * pad;
+  host.innerHTML = `<svg class="dgrid" viewBox="0 0 ${W} ${H}" aria-label="drawing grid"><g class="gl"></g><g class="fx"></g><g class="ov"></g><g class="me"></g><circle class="hov" r="9" fill="none" stroke="#2d6be4" stroke-width="3" visibility="hidden"/></svg>`;
+  const svg = host.querySelector('svg'), gl = svg.querySelector('.gl'), fx = svg.querySelector('.fx'), ov = svg.querySelector('.ov'), me = svg.querySelector('.me'), hov = svg.querySelector('.hov');
+  const X = v => pad + v * u, Y = v => pad + v * u;
+  let g = '';
+  for (let i = 0; i <= cols; i++) g += `<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(rows)}" stroke="#c3cfe4" stroke-width="1.5"/>`;
+  for (let j = 0; j <= rows; j++) g += `<line x1="${X(0)}" y1="${Y(j)}" x2="${X(cols)}" y2="${Y(j)}" stroke="#c3cfe4" stroke-width="1.5"/>`;
+  gl.innerHTML = g;
+  const st = { pts: [], closed: false, fixed: o.fixed || [], overlay: '', locked: false };
+  const P = pts => pts.map(p => `${X(p[0])},${Y(p[1])}`).join(' ');
+  function render() {
+    fx.innerHTML = st.fixed.map(it => {
+      const c = COL[it.col || 'blue'], b = bbox(it.pts);
+      return `<polygon points="${P(it.pts)}" fill="${c.fill}" stroke="${c.line}" stroke-width="4" stroke-linejoin="round"${it.dash ? ' stroke-dasharray="10 7" fill-opacity=".5"' : ''}/>` +
+        (it.name ? txt(X(b.minX + b.w / 2), Y(b.maxY) + 24, it.name, { fs: 20, fill: c.line, w: 800 }) : '');
+    }).join('');
+    ov.innerHTML = st.overlay;
+    let m = '';
+    if (st.pts.length) {
+      m += st.closed ? `<polygon points="${P(st.pts)}" fill="#ece3ff" stroke="#5b2bb5" stroke-width="5" stroke-linejoin="round"/>`
+                     : `<polyline points="${P(st.pts)}" fill="none" stroke="#5b2bb5" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      st.pts.forEach((p, i) => {
+        const first = i === 0 && !st.closed && st.pts.length >= 3;
+        m += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${first ? 11 : 7}" fill="${first ? '#ffd75e' : '#5b2bb5'}" stroke="${first ? '#a86b00' : '#fff'}" stroke-width="3"/>`;
+      });
+    }
+    me.innerHTML = m;
+  }
+  function toGrid(ev) {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return [Math.round((q.x - pad) / u), Math.round((q.y - pad) / u)];
+  }
+  const inside = ([a, b]) => a >= 0 && b >= 0 && a <= cols && b <= rows;
+  svg.addEventListener('pointermove', ev => {
+    const p = toGrid(ev);
+    if (st.closed || st.locked || !inside(p)) { hov.setAttribute('visibility', 'hidden'); return; }
+    hov.setAttribute('cx', X(p[0])); hov.setAttribute('cy', Y(p[1])); hov.setAttribute('visibility', 'visible');
+  });
+  svg.addEventListener('pointerleave', () => hov.setAttribute('visibility', 'hidden'));
+  svg.addEventListener('pointerdown', ev => {
+    ev.preventDefault();
+    if (st.locked) return;
+    const p = toGrid(ev);
+    if (!inside(p)) return;
+    if (st.closed) { o.onMsg && o.onMsg('Your shape is closed. Press Undo to reopen it, or Clear to start again.'); return; }
+    const last = st.pts[st.pts.length - 1];
+    if (last && last[0] === p[0] && last[1] === p[1]) return;
+    if (st.pts.length >= 3 && p[0] === st.pts[0][0] && p[1] === st.pts[0][1]) st.closed = true;
+    else if (st.pts.some(q => q[0] === p[0] && q[1] === p[1])) { o.onMsg && o.onMsg('You already have a corner there. Click your first corner (the gold one) to close the shape.'); return; }
+    else st.pts.push(p);
+    render(); o.onChange && o.onChange(st);
+  });
+  render();
+  return {
+    st, render, X, Y, u,
+    undo() { if (st.closed) st.closed = false; else st.pts.pop(); render(); o.onChange && o.onChange(st); },
+    clear() { st.pts = []; st.closed = false; render(); o.onChange && o.onChange(st); },
+    setFixed(a) { st.fixed = a; render(); },
+    setOverlay(s) { st.overlay = s; render(); },
+  };
+}
+// dashed bounding boxes (with sizes in squares) drawn over a DrawGrid
+function boxSvg(dg, pts, color) {
+  if (!pts || pts.length < 2) return '';
+  const b = bbox(pts);
+  return `<rect x="${dg.X(b.minX)}" y="${dg.Y(b.minY)}" width="${b.w * dg.u}" height="${b.h * dg.u}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="8 6"/>` +
+    txt(dg.X(b.minX + b.w / 2), dg.Y(b.minY) - 14, `${f(b.w)} wide`, { fs: 17, fill: color }) +
+    txt(dg.X(b.minX) - 8, dg.Y(b.minY + b.h / 2), `${f(b.h)} tall`, { fs: 17, fill: color, anchor: 'end' });
+}
+// explain what is wrong with a drawing that should be a ×k copy of orig
+function drawDiag(orig, pts, k) {
+  const A = simplify(orig), B = simplify(pts);
+  const kk = similarK(A, B);
+  if (kk != null) return kk === 1 ? `Your shape is an exact copy, the same size as the original. It needs to be ${x}${fK(k)}.` : `Your shape is similar, but it's a ${x}${fK(kk)} copy. This one needs every length ${x}${fK(k)}.`;
+  if (B.length !== A.length) return `The original has ${A.length} corners. Your shape has ${B.length}. Each corner of the original needs a matching corner.`;
+  const a = bbox(A), b = bbox(B), W = a.w * k, H = a.h * k;
+  const turned = Math.abs(b.w - H) < 1e-6 && Math.abs(b.h - W) < 1e-6;
+  if (Math.abs(b.w - W) < 1e-6 && Math.abs(b.h - a.h) < 1e-6 && Math.abs(k - 1) > 1e-6) return `You changed the width but not the height, so the shape got stretched. Multiply the height by ${fK(k)} too.`;
+  if (Math.abs(b.h - H) < 1e-6 && Math.abs(b.w - a.w) < 1e-6 && Math.abs(k - 1) > 1e-6) return `You changed the height but not the width, so the shape got stretched. Multiply the width by ${fK(k)} too.`;
+  if (Math.abs((b.w - a.w) - (b.h - a.h)) < 1e-6 && Math.abs(b.w - a.w) > 1e-6) return `It looks like you added ${f(b.w - a.w)} squares to every length. Adding changes the shape. Multiply every length by ${fK(k)} instead.`;
+  if ((Math.abs(b.w - W) < 1e-6 && Math.abs(b.h - H) < 1e-6) || turned) return `Your box is the right size (${f(W)} by ${f(H)}), but at least one corner is in the wrong spot. Check how far each corner sits from the edges of the box.`;
+  return `Draw a box around the original first: ${f(a.w)} wide and ${f(a.h)} tall. Your shape should fit a box ${f(W)} wide and ${f(H)} tall.`;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SECTIONS
+   ══════════════════════════════════════════════════════════════ */
+const SECTIONS = [
+  { id: '3.1', t: 'Enlargements and Reductions', g: 1 },
+  { id: '3.2', t: 'Determining Similarity', g: 1 },
+  { id: '3.3', t: 'Scale Factors', g: 2 },
+  { id: '3.4', t: 'Drawing a Similar Polygon', g: 2 },
+  { id: '3.5', t: 'Solving Problems with Similar Shapes', g: 3 },
+];
+const REVIEWS = [
+  { id: 'mid', t: 'Mid-Chapter Review', d: 'Sections 3.1 – 3.3', ids: ['3.1', '3.2', '3.3'] },
+  { id: 'unit', t: 'Full Unit Review', d: 'Everything, 3.1 – 3.5', ids: SECTIONS.map(s => s.id) },
+];
+
+/* plain-language definitions used in walkthroughs */
+const V = {
+  enl: `An <span class="vocab">enlargement</span> is a bigger copy with exactly the same shape. A <span class="vocab">reduction</span> is a smaller copy with exactly the same shape.`,
+  corrS: `<span class="vocab">Corresponding sides</span> are the sides that sit in the same spot on each shape, like the top of one and the top of the other.`,
+  corrA: `<span class="vocab">Corresponding angles</span> are the angles that sit in the same corner of each shape.`,
+  sim: `Two shapes are <span class="vocab">similar</span> when every pair of corresponding angles is equal <b>and</b> every pair of corresponding sides grows by the same multiplier.`,
+  sf: `The <span class="vocab">scale factor</span> is the number you multiply each original length by to get the image length.`,
+};
+const W = (t, figure) => ({ t, fig: figure });      // one walkthrough step: text + the picture it uses
+
+/* ══════════════════════════════════════════════════════════════
+   GENERATORS
+   each returns { q, vis?, ans, hint, steps, trap?, help? }
+   steps: one action each; most carry a small figure highlighting what that step uses
+   ══════════════════════════════════════════════════════════════ */
+const G = {};
+
+/* ───────── 3.1 Enlargements and Reductions ───────── */
+G['3.1'] = {
+  mild: [
+    () => { // enlargement or reduction?
+      const k = pick([2, 3, 0.5]), A = gshape(COUNTABLE, k === .5 ? 2 : 1), B = scale(A, k), e = hEdge(A);
+      const a = elen(A, e), b = elen(B, e), big = k > 1, n = A.length;
+      const right = big ? 'An enlargement' : 'A reduction', other = big ? 'A reduction' : 'An enlargement';
+      return {
+        q: `The image was made from the original. Is the image an <b>enlargement</b> or a <b>reduction</b>?`,
+        vis: fig([{ pts: A, name: 'Original', col: 'blue' }, { pts: B, name: 'Image', col: 'purple' }], { grid: true }),
+        ans: mc2(right, [[other, `Count the squares along the same side of both shapes. The image's side is ${big ? 'longer' : 'shorter'}, so the image is ${big ? 'bigger' : 'smaller'}.`], ['Neither, they are the same size', `Count the squares along one side of each shape. They don't match, so the sizes are different.`]]),
+        hint: `Pick one side of the original. Count its squares, then count the same side on the image.`,
+        steps: [
+          W(V.enl),
+          W(`Count the squares along the highlighted side of the original: <b>${f(a)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [e] }, sides: only(n, e, f(a)) }], { grid: true })),
+          W(`Count the squares along the same side of the image: <b>${f(b)}</b>.`, mini([{ pts: B, col: 'purple', hl: { e: [e] }, sides: only(n, e, f(b)) }], { grid: true })),
+          W(`${f(b)} is ${big ? 'more' : 'less'} than ${f(a)}, so the image is ${big ? 'bigger' : 'smaller'}. It's <b>${right.toLowerCase()}</b>.`),
+        ],
+      };
+    },
+    () => { // which one is a true enlargement?
+      const kind = pick(['rect', 'rtri']); let w, h;
+      do { w = ri(1, 4); h = ri(1, 4); } while (w === h || w === 2 || h === 2);
+      const mk = (a, b) => kind === 'rect' ? rect(a, b) : rtri(a, b);
+      const cands = shuffle([['true', 2 * w, 2 * h], ['wide', 2 * w, h], ['add', w + 2, h + 2]]);
+      const L = ['A', 'B', 'C'], ti = cands.findIndex(c => c[0] === 'true');
+      const why = { wide: L => `Shape ${L} got twice as wide but not twice as tall, so it's stretched. A true enlargement multiplies every length by the same number.`, add: L => `Shape ${L} had 2 squares added to every side. Adding changes the shape. A true enlargement multiplies every length.` };
+      const O = mk(w, h), wi = kind === 'rect' ? 0 : 1;
+      const hiE = kind === 'rect' ? 1 : 0; // index of a vertical side
+      return {
+        q: `Which shape is a true enlargement of the original, with no stretching?`,
+        vis: fig([{ pts: O, name: 'Original', col: 'blue' }, ...cands.map((c, i) => ({ pts: mk(c[1], c[2]), name: 'Shape ' + L[i], col: 'purple' }))], { grid: true }),
+        ans: mc2('Shape ' + L[ti], cands.map((c, i) => c[0] === 'true' ? null : ['Shape ' + L[i], why[c[0]](L[i])]).filter(Boolean)),
+        hint: `Count the original's width and height. In a true enlargement, both get multiplied by the same number.`,
+        steps: [
+          W(V.enl),
+          W(`Count the original: <b>${w}</b> wide and <b>${h}</b> tall.`, mini([{ pts: O, col: 'blue', hl: { e: [wi, hiE] }, sides: only(O.length, [wi, hiE], [w, h]) }], { grid: true })),
+          ...cands.map((c, i) => W(`Shape ${L[i]} is ${c[1]} wide and ${c[2]} tall. Width: ${w} → ${c[1]} is ${x}${fK(c[1] / w)}. Height: ${h} → ${c[2]} is ${x}${fK(c[2] / h)}. ${c[0] === 'true' ? '<b>Same multiplier.</b>' : 'Different multipliers.'}`,
+            mini([{ pts: mk(c[1], c[2]), col: c[0] === 'true' ? 'green' : 'gray', hl: { e: [wi, hiE] }, sides: only(O.length, [wi, hiE], [c[1], c[2]]) }], { grid: true }))),
+          W(`Shape ${L[ti]} is the only one where the width and height both grew ${x}2. It's the true enlargement.`),
+        ],
+      };
+    },
+  ],
+  medium: [
+    () => { // how many times as long?
+      const k = pick([2, 3, 4]), A = gshape(COUNTABLE, 1), e = hEdge(A), B = scale(A, k), a = elen(A, e), b = elen(B, e), n = A.length;
+      return {
+        q: `The image is an enlargement of the original. <b>How many times as long</b> is each side of the image?`,
+        vis: fig([{ pts: A, name: 'Original', col: 'blue' }, { pts: B, name: 'Image', col: 'purple' }], { grid: true }),
+        ans: num(k),
+        hint: `Count the squares along one side of the original and the same side of the image. How many of the small side fit into the big side?`,
+        trap: v => near(v[0], b - a, 1e-9) && b - a !== k ? `${f(b - a)} is how many squares <i>longer</i> the side got. The question asks how many <i>times</i> as long: divide, don't subtract.` : (near(v[0], 1 / k, 1e-6) ? `That's upside down. Divide the image's side by the original's side.` : null),
+        steps: [
+          W(`Count the squares along the highlighted side of the original: <b>${f(a)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [e] }, sides: only(n, e, f(a)) }], { grid: true })),
+          W(`Count the same side on the image: <b>${f(b)}</b>.`, mini([{ pts: B, col: 'purple', hl: { e: [e] }, sides: only(n, e, f(b)) }], { grid: true })),
+          W(`"How many times as long" means divide: ${f(b)} ÷ ${f(a)} = <b>${k}</b>. Each side of the image is ${k} times as long.`),
+        ],
+      };
+    },
+    () => { // what change was made?
+      const kind = pick(['rect', 'rtri']); let w, h;
+      do { w = ri(1, 4); h = ri(1, 4); } while (w === h);
+      const mk = (a, b) => kind === 'rect' ? rect(a, b) : rtri(a, b);
+      const k = pick([2, 3]), n = pick([1, 2, 3]);
+      const type = pick(['mult', 'add', 'wide', 'tall']);
+      const [W2, H2] = { mult: [w * k, h * k], add: [w + n, h + n], wide: [w * k, h], tall: [w, h * k] }[type];
+      const O = mk(w, h), B = mk(W2, H2), wi = kind === 'rect' ? 0 : 1, hiE = kind === 'rect' ? 1 : 0;
+      const T = {
+        mult: 'Every length was multiplied by the same number.',
+        add: 'The same number of squares was added to every length.',
+        wide: 'Only the widths were multiplied.',
+        tall: 'Only the heights were multiplied.',
+      };
+      const why = {
+        mult: `Check the multipliers: the width went ${w} → ${W2} (${x}${fK(W2 / w)}) and the height went ${h} → ${H2} (${x}${fK(H2 / h)}). They don't match.`,
+        add: `Check the amounts: the width grew by ${W2 - w} and the height grew by ${H2 - h}. They don't match.`,
+        wide: `Compare both: the width went ${w} → ${W2} and the height went ${h} → ${H2}. That isn't "only the widths."`,
+        tall: `Compare both: the width went ${w} → ${W2} and the height went ${h} → ${H2}. That isn't "only the heights."`,
+      };
+      // build options; remove any that are also true for this picture (e.g. add 1 to 1×… can look like ×2)
+      const truth = t => ({ mult: Math.abs(W2 / w - H2 / h) < 1e-9 && W2 !== w, add: W2 - w === H2 - h && W2 !== w, wide: W2 !== w && H2 === h, tall: H2 !== h && W2 === w })[t];
+      const wrongs = Object.keys(T).filter(t => t !== type && !truth(t)).map(t => [T[t], why[t]]);
+      return {
+        q: `Shape B was made from Shape A. Which change was made?`,
+        vis: fig([{ pts: O, name: 'Shape A', col: 'blue' }, { pts: B, name: 'Shape B', col: 'purple' }], { grid: true }),
+        ans: mc2(T[type], wrongs),
+        hint: `Count the width and height of both shapes. Did they grow by the same <i>amount</i>, by the same <i>multiplier</i>, or did only one of them change?`,
+        steps: [
+          W(`Count Shape A: ${w} wide, ${h} tall.`, mini([{ pts: O, col: 'blue', hl: { e: [wi, hiE] }, sides: only(O.length, [wi, hiE], [w, h]) }], { grid: true })),
+          W(`Count Shape B: ${W2} wide, ${H2} tall.`, mini([{ pts: B, col: 'purple', hl: { e: [wi, hiE] }, sides: only(O.length, [wi, hiE], [W2, H2]) }], { grid: true })),
+          W(`Compare the widths: ${w} → ${W2} (${W2 === w ? 'no change' : `${x}${fK(W2 / w)}, or +${W2 - w}`}).`),
+          W(`Compare the heights: ${h} → ${H2} (${H2 === h ? 'no change' : `${x}${fK(H2 / h)}, or +${H2 - h}`}).`),
+          W(`So: <b>${T[type]}</b>${type === 'mult' ? ' Shape B is a true enlargement.' : ' Shape B is not a true enlargement of Shape A.'}`),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { // error analysis: added instead of multiplied — fix it
+      const [w, h, n] = pick([[2, 3, 2], [3, 2, 3], [4, 2, 2], [2, 1, 4], [3, 4, 3], [4, 3, 4], [2, 3, 4], [3, 1, 3]]);
+      const W2 = w + n, H = h * W2 / w;
+      const O = rect(w, h), R = rect(W2, h + n);
+      return {
+        q: `Ravi wanted an enlargement of the original that is <b>${W2} squares wide</b>. He added ${n} squares to the width <i>and</i> ${n} to the height. Is his drawing right? <b>Fix it:</b> how many squares tall should the enlargement be?`,
+        vis: fig([{ pts: O, name: 'Original', col: 'blue' }, { pts: R, name: "Ravi's drawing", col: 'red' }], { grid: true }),
+        ans: num(H, { post: 'squares' }),
+        hint: `Find the multiplier for the width first: ${w} → ${W2}. The height must be multiplied by the same number.`,
+        trap: v => near(v[0], h + n, 1e-9) ? `That's Ravi's height. Adding ${n} to both sides stretches the shape. Use the width's multiplier instead.` : (near(v[0], h * n, 1e-9) && h * n !== H ? `${x}${n} isn't the width's multiplier. ${w} → ${W2} is ${x}${fK(W2 / w)}.` : null),
+        steps: [
+          W(`Ravi added. Adding the same amount to every side changes the shape, so his drawing is not a true enlargement.`, mini([{ pts: O, col: 'blue' }, { pts: R, col: 'red' }], { grid: true })),
+          W(`Find the width's multiplier: ${w} → ${W2} is ${x}${fK(W2 / w)}, because ${W2} ÷ ${w} = ${fK(W2 / w)}.`, mini([{ pts: O, col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }, { pts: rect(W2, H), col: 'green', hl: { e: [0] }, sides: [W2, null, null, null] }], { grid: true })),
+          W(`Multiply the height by the same number: ${h} ${x} ${fK(W2 / w)} = <b>${f(H)}</b>.`, mini([{ pts: O, col: 'blue', hl: { e: [1] }, sides: [null, h, null, null] }, { pts: rect(W2, H), col: 'green', hl: { e: [1] }, sides: [null, f(H), null, null] }], { grid: true })),
+          W(`The fixed enlargement is ${W2} squares wide and <b>${f(H)} squares tall</b>.`),
+        ],
+      };
+    },
+    () => { // photo: how tall so it isn't stretched (×1.5 etc.)
+      const [w, h, k] = pick([[8, 6, 1.5], [6, 4, 1.5], [10, 8, 1.5], [5, 4, 2.5], [8, 5, 2.5], [4, 3, 2.5], [10, 6, 1.2], [12, 9, 1.5]]);
+      const W2 = w * k, H2 = h * k;
+      return {
+        q: `A photo is ${w} cm wide and ${h} cm tall. It is enlarged so the width is <b>${f(W2)} cm</b>. How tall must the enlargement be so the photo isn't stretched?`,
+        vis: fig([{ pts: rect(w, h), name: 'Photo', col: 'blue', sides: [w + ' cm', h + ' cm', null, null] }, { pts: rect(W2, H2), name: 'Enlargement', col: 'purple', sides: [f(W2) + ' cm', '?', null, null] }]),
+        ans: num(H2, { post: 'cm' }),
+        hint: `How many times as wide is the enlargement? Multiply the height by that same number.`,
+        trap: v => near(v[0], h + (W2 - w), 1e-6) ? `That adds ${f(W2 - w)} cm to the height because the width grew by ${f(W2 - w)} cm. Adding stretches the photo. Multiply instead.` : (near(v[0], h * w / W2, 1e-3) ? `Your multiplier is upside down: the enlargement is bigger, so the height should grow.` : null),
+        steps: [
+          W(`Find the width's multiplier: ${f(W2)} ÷ ${w} = ${f(k)}.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [0] }, sides: [f(W2), null, null, null] }])),
+          W(`Multiply the height by the same number: ${h} ${x} ${f(k)} = <b>${f(H2)}</b>.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [1] }, sides: [null, h, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [1] }, sides: [null, f(H2), null, null] }])),
+          W(`The enlargement must be <b>${f(H2)} cm</b> tall.`),
+        ],
+      };
+    },
+  ],
+};
+
+/* ───────── 3.2 Determining Similarity ───────── */
+const deg = a => a + '°';
+G['3.2'] = {
+  mild: [
+    () => { // triangles with all angles labelled
+      let A, B, C;
+      do { A = pick([35, 40, 45, 50, 55, 60, 65, 70]); B = pick([40, 45, 50, 55, 60, 65, 70, 75]); C = 180 - A - B; } while (C < 35 || C > 95 || A === B);
+      const sim = Math.random() < .5; let A2 = A, B2 = B;
+      if (!sim) { const d = pick([10, 15, -10, -15]); A2 = A + d; if (180 - A2 - B2 < 30) A2 = A - Math.abs(d); }
+      const C2 = 180 - A2 - B2, b1 = 3, b2 = pick([4.5, 5, 6]);
+      const T1 = triAA(b1, A, B), T2 = triAA(b2, A2, B2);
+      const g1 = [deg(A), deg(B), deg(C)], g2 = [deg(A2), deg(B2), deg(C2)];
+      const pairs = [[A, A2], [B, B2], [C, C2]];
+      const ans = sim
+        ? mc2('Yes. All three pairs of corresponding angles are equal.', [['No. The triangles are different sizes.', 'Size doesn\'t matter. Similar shapes can be different sizes.'], ['No. The bigger triangle should have bigger angles.', 'Angles don\'t grow when a shape is enlarged. Only side lengths do.']])
+        : mc2('No. A pair of corresponding angles is not equal.', [['Yes. They are both triangles that look alike.', 'Looking alike isn\'t enough. Compare each pair of corresponding angles.'], ['Yes. Each triangle\'s angles add to 180°.', 'Every triangle\'s angles add to 180°, so that can\'t tell them apart.']]);
+      return {
+        q: `Are these two triangles similar?`,
+        vis: fig([{ pts: T1, name: 'Triangle 1', col: 'blue', angs: g1 }, { pts: T2, name: 'Triangle 2', col: 'purple', angs: g2 }]),
+        ans,
+        hint: `Compare the angles in the same corner of each triangle: bottom-left with bottom-left, and so on.`,
+        steps: [
+          W(V.corrA + ` For triangles, if every pair of corresponding angles is equal, the triangles are similar.`),
+          ...['bottom-left', 'bottom-right', 'top'].map((nm, i) => W(`Compare the ${nm} angles: ${deg(pairs[i][0])} and ${deg(pairs[i][1])}. ${pairs[i][0] === pairs[i][1] ? 'Equal.' : '<b>Not equal.</b>'}`,
+            mini([{ pts: T1, col: 'blue', angs: only(3, i, g1[i]), hl: { a: [i] } }, { pts: T2, col: 'purple', angs: only(3, i, g2[i]), hl: { a: [i] } }]))),
+          W(sim ? `All three pairs match, so the triangles are <b>similar</b>.` : `One pair doesn't match, so the triangles are <b>not similar</b>.`),
+        ],
+      };
+    },
+    () => { // two rectangles with side lengths
+      const [w, h] = pick([[4, 3], [6, 4], [5, 2], [4, 2], [6, 3], [5, 3]]);
+      const k = pick([1.5, 2, 2.5]), type = pick(['sim', 'add', 'one']);
+      const d = w * k - w;
+      const [W2, H2] = { sim: [w * k, h * k], add: [w + d, h + d], one: [w * k, h * k + pick([1, 2])] }[type];
+      const sim = type === 'sim';
+      const ans = sim
+        ? mc2(`Yes. Both the length and the width were multiplied by ${f(k)}.`, [['No. The length grew by more centimetres than the width.', `Growing by different amounts is fine. Check the multipliers: ${f(W2)} ÷ ${w} and ${f(H2)} ÷ ${h} are both ${f(k)}.`], ['No. Different sizes can\'t be similar.', 'Similar shapes are often different sizes. What matters is that every side has the same multiplier.']])
+        : mc2(`No. The length was multiplied by ${fK(W2 / w)} but the width by ${fK(H2 / h)}.`, [['Yes. All the angles are 90°.', 'Every rectangle has 90° angles, so the angles can\'t tell rectangles apart. Check whether both sides have the same multiplier.'], ['Yes. Rectangle Q is just a bigger rectangle.', 'Bigger isn\'t enough. Every side has to grow by the same multiplier.']]);
+      return {
+        q: `Are rectangles P and Q similar?`,
+        vis: fig([{ pts: rect(w, h), name: 'P', col: 'blue', sides: [w + ' cm', h + ' cm', null, null] }, { pts: rect(W2, H2), name: 'Q', col: 'purple', sides: [f(W2) + ' cm', f(H2) + ' cm', null, null] }]),
+        ans,
+        hint: `All rectangles have 90° angles, so check the sides. Divide each side of Q by the matching side of P.`,
+        steps: [
+          W(V.sim),
+          W(`The angles are all 90° in both, so the angles match. Now the sides decide it.`, mini([{ pts: rect(w, h), col: 'blue', angs: ['90°', null, null, null] }, { pts: rect(W2, H2), col: 'purple', angs: ['90°', null, null, null] }])),
+          W(`Lengths: ${f(W2)} ÷ ${w} = <b>${fK(W2 / w)}</b>.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [0] }, sides: [f(W2), null, null, null] }])),
+          W(`Widths: ${f(H2)} ÷ ${h} = <b>${fK(H2 / h)}</b>.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [1] }, sides: [null, h, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [1] }, sides: [null, f(H2), null, null] }])),
+          W(sim ? `Same multiplier for both, so P and Q are <b>similar</b>.` : `The multipliers are different, so P and Q are <b>not similar</b>. Q is stretched.`),
+        ],
+      };
+    },
+  ],
+  medium: [
+    () => { // odd one out among four triangles
+      const base = pick([[4, 3, 3], [3, 4, 4], [6, 4, 5], [5, 4, 6], [4, 5, 3]]);
+      const ks = shuffle([1, 1.5, 2, 2.5]).slice(0, 3).sort((a, b) => a - b);
+      let ko = pick([1, 1.5, 2, 2.5].filter(k => !ks.includes(k)).concat([3]));
+      const odd = base.map(v => v * ko); const which = pick([1, 2]); odd[which] += pick([1, 1.5, 2]);
+      const tris = shuffle([...ks.map(k => ({ s: base.map(v => v * k), k, sim: true })), { s: odd, k: ko, sim: false }]);
+      const L = ['A', 'B', 'C', 'D'], oi = tris.findIndex(t => !t.sim);
+      const ref = tris.find(t => t.sim), ri_ = tris.indexOf(ref);
+      const lab = t => [f(t.s[0]), f(t.s[1]), f(t.s[2])];
+      const pts = t => triSSS(t.s[0], t.s[2], t.s[1]); // base, left, right  →  sides listed base, right, left
+      const ratios = t => t.s.map((v, i) => fK(v / ref.s[i]));
+      const items = tris.map((t, i) => ({ pts: pts(t), name: 'Triangle ' + L[i], col: 'blue', sides: lab(t) }));
+      return {
+        q: `Three of these triangles are similar. Which one is <b>not</b> similar to the others? (Lengths are in cm.)`,
+        vis: fig(items, { maxW: 920 }),
+        ans: mc2('Triangle ' + L[oi], tris.map((t, i) => t.sim ? ['Triangle ' + L[i], `Triangle ${L[i]} fits: ${i === ri_ ? `the others are each a single multiple of it` : `every side is ${x}${fK(t.k / ref.k)} Triangle ${L[ri_]}'s matching side`}.`] : null).filter(Boolean)),
+        hint: `Pick one triangle. For each other triangle, divide each side by the matching side of the one you picked. Similar triangles give the same answer all three times.`,
+        steps: [
+          W(V.corrS + ` Match bottom with bottom, left with left, right with right.`),
+          ...tris.map((t, i) => i === ri_ ? null : W(`Triangle ${L[i]} ÷ Triangle ${L[ri_]}: ${t.s.map((v, j) => `${f(v)} ÷ ${f(ref.s[j])} = ${ratios(t)[j]}`).join(', ')}. ${t.sim ? 'All the same.' : '<b>Not all the same.</b>'}`,
+            mini([{ pts: pts(ref), col: 'blue', sides: lab(ref) }, { pts: pts(t), col: t.sim ? 'green' : 'red', sides: lab(t) }], { maxW: 420 }))).filter(Boolean),
+          W(`Triangle ${L[oi]} is the odd one out. Its sides don't all grow by the same multiplier.`),
+        ],
+      };
+    },
+    () => { // which rectangle is similar to P?  (ratio within a shape)
+      const [w, h, k] = pick([[6, 4, 1.5], [4, 2, 1.5], [6, 4, .5], [4, 3, 2], [8, 6, .5], [5, 2, 2], [6, 2, 1.5]]);
+      const d = w * k - w;
+      const C = shuffle([['true', w * k, h * k], ['add', w + d, h + d], ['wide', w * k, h]]).filter(c => c[2] > 0);
+      const L = ['A', 'B', 'C'], ti = C.findIndex(c => c[0] === 'true');
+      const why = (c, l) => `Rectangle ${l}: ${f(c[1])} ÷ ${f(c[2])} = ${fK(c[1] / c[2])}, but P's length ÷ width is ${fK(w / h)}. ${c[0] === 'add' ? `Changing both sides by the same ${f(Math.abs(d))} cm changes the shape.` : 'Only the length changed, so it is stretched.'}`;
+      return {
+        q: `Which rectangle is similar to rectangle P?`,
+        vis: fig([{ pts: rect(w, h), name: 'P', col: 'blue', sides: [w + ' cm', h + ' cm', null, null] }, ...C.map((c, i) => ({ pts: rect(c[1], c[2]), name: L[i], col: 'purple', sides: [f(c[1]) + ' cm', f(c[2]) + ' cm', null, null] }))]),
+        ans: mc2('Rectangle ' + L[ti], C.map((c, i) => c[0] === 'true' ? null : ['Rectangle ' + L[i], why(c, L[i])]).filter(Boolean)),
+        hint: `In similar rectangles, length ÷ width is the same number. Work it out for P, then for each choice.`,
+        steps: [
+          W(`Similar rectangles have the same <span class="vocab">length-to-width ratio</span>: the length divided by the width gives the same number.`),
+          W(`For P: ${w} ÷ ${h} = <b>${fK(w / h)}</b>.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [0, 1] }, sides: [w, h, null, null] }])),
+          ...C.map((c, i) => W(`Rectangle ${L[i]}: ${f(c[1])} ÷ ${f(c[2])} = ${fK(c[1] / c[2])}. ${c[0] === 'true' ? '<b>Matches.</b>' : 'Doesn\'t match.'}`, mini([{ pts: rect(c[1], c[2]), col: c[0] === 'true' ? 'green' : 'gray', hl: { e: [0, 1] }, sides: [f(c[1]), f(c[2]), null, null] }]))),
+          W(`Rectangle ${L[ti]} is similar to P.`),
+        ],
+      };
+    },
+    () => { // square vs rhombus / parallelograms: sides proportional but angles?
+      const type = pick(['rhombus', 'parasim', 'paraangle']);
+      let a, b, t1, t2, k = 2;
+      if (type === 'rhombus') { a = b = pick([2, 3]); t1 = 90; t2 = pick([60, 70, 75]); }
+      else { [a, b] = pick([[3, 2], [4, 2], [3, 1.5]]); t1 = pick([60, 65, 70, 75]); t2 = type === 'parasim' ? t1 : t1 + pick([15, 20]); }
+      const S1 = paraM(a, b, t1), S2 = paraM(a * k, b * k, t2);
+      const sim = t1 === t2;
+      const n1 = type === 'rhombus' ? 'Square' : 'Shape 1', n2 = type === 'rhombus' ? 'Rhombus' : 'Shape 2';
+      const ans = sim
+        ? mc2('Yes. Every side is doubled and the corresponding angles are equal.', [['No. The shapes are different sizes.', 'Size doesn\'t matter for similarity. Sides with one multiplier and equal angles is what counts.'], ['No. Only rectangles can be similar.', 'Any polygons can be similar if their angles match and their sides share one multiplier.']])
+        : mc2('No. The sides are in proportion, but the corresponding angles are not equal.', [['Yes. Every side is doubled.', `Proportional sides aren't enough on their own. The angles must match too: ${deg(t1)} ≠ ${deg(t2)}.`], ['Yes. They both have four sides and opposite sides are equal.', 'Having the same kind of sides isn\'t enough. Check the angles and the side multipliers.']]);
+      const angs1 = [deg(t1), deg(180 - t1), null, null], angs2 = [deg(t2), deg(180 - t2), null, null];
+      return {
+        q: `Are these two shapes similar? (Lengths are in cm.)`,
+        vis: fig([{ pts: S1, name: n1, col: 'blue', sides: [f(a), f(b), null, null], angs: angs1 }, { pts: S2, name: n2, col: 'purple', sides: [f(a * k), f(b * k), null, null], angs: angs2 }]),
+        ans,
+        hint: `Similar shapes need <b>both</b>: every side with the same multiplier, <b>and</b> equal corresponding angles. Check each one.`,
+        steps: [
+          W(V.sim),
+          W(`Sides: ${f(a * k)} ÷ ${f(a)} = 2 and ${f(b * k)} ÷ ${f(b)} = 2. The sides are in proportion.`, mini([{ pts: S1, col: 'blue', hl: { e: [0, 1] }, sides: [f(a), f(b), null, null] }, { pts: S2, col: 'purple', hl: { e: [0, 1] }, sides: [f(a * k), f(b * k), null, null] }])),
+          W(`Angles: bottom-left is ${deg(t1)} in one and ${deg(t2)} in the other. ${sim ? 'Equal.' : '<b>Not equal.</b>'}`, mini([{ pts: S1, col: 'blue', hl: { a: [0] }, angs: [deg(t1), null, null, null] }, { pts: S2, col: 'purple', hl: { a: [0] }, angs: [deg(t2), null, null, null] }])),
+          W(sim ? `Both tests pass, so the shapes are <b>similar</b>.` : `The angles fail, so the shapes are <b>not similar</b>, even though the sides are in proportion.`),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { // error analysis: Maya checked only four pairs of sides
+      const [w, h, a, b] = pick([[5, 4, 2, 2], [6, 4, 2, 2], [6, 5, 3, 2], [6, 5, 2, 3], [5, 5, 2, 2]]);
+      const k = 2, a2 = a * k + pick([1, -1]);
+      const S1 = Lm(w, h, a, b), S2 = Lm(w * k, h * k, a2, b * k);
+      const l1 = [0, 1, 2, 3, 4, 5].map(i => f(elen(S1, i))), l2 = [0, 1, 2, 3, 4, 5].map(i => f(elen(S2, i)));
+      const L1 = ['A', 'B', 'C', 'D', 'E', 'F'], L2 = ['G', 'H', 'I', 'J', 'K', 'L'];
+      const nm = (L, i) => L[i] + L[(i + 1) % 6];
+      return {
+        q: `Maya checked ${nm(L1, 1)} : ${nm(L2, 1)}, ${nm(L1, 3)} : ${nm(L2, 3)}, ${nm(L1, 4)} : ${nm(L2, 4)} and ${nm(L1, 5)} : ${nm(L2, 5)}. Each one is 1 : 2, so she says the shapes are similar. <b>Is she right?</b> (Lengths are in cm.)`,
+        vis: fig([{ pts: S1, name: 'ABCDEF', col: 'blue', sides: l1, letters: L1 }, { pts: S2, name: 'GHIJKL', col: 'purple', sides: l2, letters: L2 }], { maxH: 460 }),
+        ans: mc2(`No. ${nm(L1, 0)} : ${nm(L2, 0)} is ${l1[0]} : ${l2[0]}, not 1 : 2. Every pair has to match.`, [
+          ['Yes. Four pairs in the same ratio is enough.', 'Every pair of corresponding sides must have the same ratio. Maya skipped two pairs.'],
+          ['Yes. All the angles are right angles, so they match.', 'Matching angles is only half the test. The sides she skipped don\'t have a 1 : 2 ratio.'],
+          ['No. GHIJKL is too big to be similar.', 'Size isn\'t the problem. Check the two pairs of sides Maya skipped.']]),
+        hint: `Maya only checked four of the six pairs of corresponding sides. Check the other two.`,
+        steps: [
+          W(V.sim + ` That means <b>all six</b> pairs of sides, not just some.`),
+          W(`Check ${nm(L1, 0)} and ${nm(L2, 0)}: ${l1[0]} : ${l2[0]}. Is that 1 : 2? ${l1[0]} ${x} 2 = ${f(2 * +l1[0])}, not ${l2[0]}. <b>No.</b>`, mini([{ pts: S1, col: 'blue', hl: { e: [0] }, sides: only(6, 0, l1[0]) }, { pts: S2, col: 'purple', hl: { e: [0] }, sides: only(6, 0, l2[0]) }])),
+          W(`Check ${nm(L1, 2)} and ${nm(L2, 2)}: ${l1[2]} : ${l2[2]}. ${l1[2]} ${x} 2 = ${f(2 * +l1[2])}, not ${l2[2]}. <b>No.</b>`, mini([{ pts: S1, col: 'blue', hl: { e: [2] }, sides: only(6, 2, l1[2]) }, { pts: S2, col: 'purple', hl: { e: [2] }, sides: only(6, 2, l2[2]) }])),
+          W(`Maya is not right. One mismatched pair is enough to show the shapes are <b>not similar</b>.`),
+        ],
+      };
+    },
+    () => { // two angles shown in each triangle; find the missing ones
+      let A, B, C;
+      do { A = pick([40, 45, 50, 55, 60, 65]); B = pick([50, 55, 60, 65, 70, 75]); C = 180 - A - B; } while (C < 40 || C > 90 || A === B || B === C || A === C);
+      const sim = Math.random() < .55, C2 = sim ? C : C + pick([10, -10]), A2 = 180 - B - C2;
+      const T1 = triAA(3, A, B), T2 = triAA(5, A2, B);
+      const ans = sim
+        ? mc2('Yes. Once you find the missing angles, all three pairs match.', [['No. The angles shown don\'t match each other.', 'The triangles show different corners. Find each missing angle first: a triangle\'s angles add to 180°.'], ['You can\'t tell without the side lengths.', 'For triangles, three pairs of equal angles is enough to prove they are similar.']])
+        : mc2('No. Once you find the missing angles, one pair doesn\'t match.', [['Yes. Both triangles have a ' + deg(B) + ' angle.', 'One matching angle isn\'t enough. Find the missing angles and compare all three pairs.'], ['You can\'t tell without the side lengths.', 'You can tell from the angles. Find each missing angle: a triangle\'s angles add to 180°.']]);
+      return {
+        q: `Each triangle is missing one angle. Are the triangles similar?`,
+        vis: fig([{ pts: T1, name: 'Triangle 1', col: 'blue', angs: [deg(A), deg(B), '?'] }, { pts: T2, name: 'Triangle 2', col: 'purple', angs: ['?', deg(B), deg(C2)] }]),
+        ans,
+        hint: `The angles in any triangle add to 180°. Find each missing angle, then compare corner by corner.`,
+        steps: [
+          W(`Triangle 1's missing angle: 180° − ${deg(A)} − ${deg(B)} = <b>${deg(C)}</b>.`, mini([{ pts: T1, col: 'blue', angs: [deg(A), deg(B), deg(C)], hl: { a: [2] } }])),
+          W(`Triangle 2's missing angle: 180° − ${deg(B)} − ${deg(C2)} = <b>${deg(A2)}</b>.`, mini([{ pts: T2, col: 'purple', angs: [deg(A2), deg(B), deg(C2)], hl: { a: [0] } }])),
+          W(`Compare corner by corner: ${deg(A)} and ${deg(A2)}, ${deg(B)} and ${deg(B)}, ${deg(C)} and ${deg(C2)}.`, mini([{ pts: T1, col: 'blue', angs: [deg(A), deg(B), deg(C)] }, { pts: T2, col: 'purple', angs: [deg(A2), deg(B), deg(C2)] }])),
+          W(sim ? `All three pairs match, so the triangles are <b>similar</b>.` : `${deg(A)} ≠ ${deg(A2)}, so the triangles are <b>not similar</b>.`),
+        ],
+      };
+    },
+  ],
+};
+
+/* ───────── 3.3 Scale Factors ───────── */
+const TRI = [[4, 3, 3], [3, 4, 4], [6, 4, 5], [5, 4, 6], [4, 5, 3], [6, 5, 4]];   // [base, right, left]
+const triL = s => triSSS(s[0], s[2], s[1]);
+const sfSteps = (A, B, i, a, b, k, nA = 'original', nB = 'image', grid = false) => [
+  W(V.sf),
+  W(`Find a pair of corresponding sides. The ${nA}'s side is <b>${f(a)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [i] }, sides: only(A.length, i, f(a)) }], { grid })),
+  W(`The matching side on the ${nB} is <b>${f(b)}</b>.`, mini([{ pts: B, col: 'purple', hl: { e: [i] }, sides: only(B.length, i, f(b)) }], { grid })),
+  W(`Divide the ${nB}'s side by the ${nA}'s side: ${f(b)} ÷ ${f(a)} = <b>${fK(k)}</b>.${k < 1 ? ' It is less than 1, which fits: the ' + nB + ' is smaller.' : ''}`),
+];
+const sfTrap = (a, b, k, nB = 'image') => v => near(v[0], Math.abs(b - a), 1e-6) && Math.abs(b - a) !== k ? `${f(Math.abs(b - a))} is the <i>difference</i> between the sides. A scale factor is a multiplier, so divide.` :
+  (near(v[0], 1 / k, 1e-4) ? `That's upside down. The scale factor from the original to the ${nB} is ${nB} ÷ original.` : null);
+G['3.3'] = {
+  mild: [
+    () => { // grid: find the scale factor
+      const k = pick([2, 3, .5]), A = gshape(COUNTABLE, k === .5 ? 2 : 1), B = scale(A, k), e = hEdge(A), a = elen(A, e), b = elen(B, e);
+      return {
+        q: `What is the <b>scale factor</b> from the original to the image?`,
+        vis: fig([{ pts: A, name: 'Original', col: 'blue' }, { pts: B, name: 'Image', col: 'purple' }], { grid: true }),
+        ans: sf(k), help: SFHELP,
+        hint: `Count the squares along one side of the original and the matching side of the image. Divide image by original.`,
+        trap: sfTrap(a, b, k), steps: sfSteps(A, B, e, a, b, k, 'original', 'image', true),
+      };
+    },
+    () => { // measured: one pair of corresponding sides labelled
+      const s = pick(TRI), k = pick([1.5, 2, 2.5, 3]), A = triL(s), B = scale(A, k), a = s[0], b = s[0] * k;
+      return {
+        q: `Triangle 2 is an enlargement of Triangle 1. What is the scale factor from Triangle 1 to Triangle 2?`,
+        vis: fig([{ pts: A, name: 'Triangle 1', col: 'blue', sides: [a + ' cm', null, null] }, { pts: B, name: 'Triangle 2', col: 'purple', sides: [f(b) + ' cm', null, null] }]),
+        ans: sf(k), help: SFHELP,
+        hint: `Use the two bottom sides. Scale factor = new length ÷ original length.`,
+        trap: sfTrap(a, b, k, 'Triangle 2'), steps: sfSteps(A, B, 0, a, b, k, 'Triangle 1', 'Triangle 2'),
+      };
+    },
+  ],
+  medium: [
+    () => { // reduction: scale factor less than 1
+      const [a, k] = pick([[10, .4], [12, .75], [15, .4], [20, .6], [8, .75], [16, .25], [10, .8], [20, .35], [12, .5]]);
+      const s = pick(TRI), A = scale(triL(s), a / s[0]), B = scale(A, k), b = a * k;
+      return {
+        q: `The small triangle is a reduction of the large one. What is the scale factor from the <b>large</b> triangle to the <b>small</b> one? Give it as a decimal or a percent.`,
+        vis: fig([{ pts: A, name: 'Large', col: 'blue', sides: [a + ' cm', null, null] }, { pts: B, name: 'Small', col: 'purple', sides: [f(b) + ' cm', null, null] }]),
+        ans: sf(k), help: SFHELP,
+        hint: `Scale factor = small side ÷ large side. Because the triangle got smaller, expect an answer less than 1.`,
+        trap: v => v[0] > 1 && near(v[0], 1 / k, 1e-3) ? `That's upside down. Going from large to small, the scale factor is less than 1: small ÷ large.` : sfTrap(a, b, k)(v),
+        steps: sfSteps(A, B, 0, a, b, k, 'large triangle', 'small triangle'),
+      };
+    },
+    () => { // find a missing side
+      const s = pick(TRI).map(v => v * pick([1, 2])), k = pick([1.5, 2, 2.5, .5]), q = pick([1, 2]), A = triL(s), B = scale(A, k);
+      const xv = s[q] * k, other = 3 - q;
+      const lb = only(3, [0, q], [f(s[0] * k), 'x']);
+      return {
+        q: `The triangles are similar. Find the length <b>x</b>. (Lengths are in cm.)`,
+        vis: fig([{ pts: A, name: 'Original', col: 'blue', sides: s.map(f) }, { pts: B, name: 'Image', col: 'purple', sides: lb }]),
+        ans: num(xv, { lab: 'x =', post: 'cm' }),
+        hint: `Use the pair of corresponding sides where you know both lengths to find the scale factor. Then multiply the original side that matches x.`,
+        trap: v => near(v[0], s[q] + (s[0] * k - s[0]), 1e-6) ? `You added the difference (${f(s[0] * k - s[0])} cm). Similar shapes grow by a multiplier, not by adding.` :
+          (near(v[0], s[other] * k, 1e-6) && s[other] !== s[q] ? `Right scale factor, wrong side. Use the original side in the same spot as x.` :
+          (near(v[0], s[q] / k, 1e-6) ? `You divided by the scale factor. Original → image means multiply.` : null)),
+        steps: [
+          W(V.corrS),
+          W(`The bottom sides are a pair you know: ${f(s[0])} and ${f(s[0] * k)}. Scale factor: ${f(s[0] * k)} ÷ ${f(s[0])} = <b>${fK(k)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: only(3, 0, f(s[0])) }, { pts: B, col: 'purple', hl: { e: [0] }, sides: only(3, 0, f(s[0] * k)) }])),
+          W(`Find the original side in the same spot as x: <b>${f(s[q])}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [q] }, sides: only(3, q, f(s[q])) }, { pts: B, col: 'purple', hl: { e: [q] }, sides: only(3, q, 'x') }])),
+          W(`Multiply it by the scale factor: ${f(s[q])} ${x} ${fK(k)} = <b>${f(xv)}</b>. So x = ${f(xv)} cm.`),
+        ],
+      };
+    },
+    () => { // percent scale factor
+      const P = pick([150, 125, 75, 40, 250, 60, 80, 120]);
+      let w, h; do { w = pick([4, 6, 8, 10, 12, 20]); h = pick([2, 4, 5, 6, 8, 10]); } while (w === h || Math.abs(w * P / 100 * 10 - Math.round(w * P / 10)) > 1e-9 || Math.abs(h * P / 100 * 10 - Math.round(h * P / 10)) > 1e-9);
+      const k = P / 100, A = rect(w, h), B = scale(A, k), ans = w * k;
+      return {
+        q: `Rectangle B is a <b>${P}%</b> ${P > 100 ? 'enlargement' : 'reduction'} of rectangle A. How long is the top side of B?`,
+        vis: fig([{ pts: A, name: 'A', col: 'blue', sides: [w + ' cm', h + ' cm', null, null] }, { pts: B, name: 'B', col: 'purple', sides: ['?', null, null, null] }]),
+        ans: num(ans, { post: 'cm' }),
+        hint: `${P}% as a decimal is ${f(k)}. Multiply the matching side of A by it.`,
+        trap: v => near(v[0], w + P, 1e-6) ? `You added ${P}. ${P}% means "multiply by ${f(k)}".` : (near(v[0], w / k, 1e-3) ? `You divided. To go from A to B, multiply by the scale factor.` : null),
+        steps: [
+          W(V.sf + ` Here it's written as a percent.`),
+          W(`Change ${P}% to a decimal: ${P} ÷ 100 = <b>${f(k)}</b>.`),
+          W(`The top of A is <b>${w}</b> cm.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }])),
+          W(`Multiply: ${w} ${x} ${f(k)} = <b>${f(ans)}</b>. The top of B is ${f(ans)} cm.`, mini([{ pts: B, col: 'purple', hl: { e: [0] }, sides: [f(ans), null, null, null] }])),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { // error analysis: big to small, upside down
+      const [Bg, sm] = pick([[10, 4], [12, 9], [15, 6], [8, 6], [20, 8], [10, 6], [16, 12]]);
+      const s = pick(TRI), A = scale(triL(s), Bg / s[0]), B = scale(A, sm / Bg), k = sm / Bg;
+      return {
+        q: `Jordan says the scale factor from the <b>large</b> triangle to the <b>small</b> triangle is ${fK(Bg / sm)}, because ${Bg} ÷ ${sm} = ${fK(Bg / sm)}. Is Jordan right? <b>Fix it:</b> what is the correct scale factor?`,
+        vis: fig([{ pts: A, name: 'Large', col: 'blue', sides: [Bg + ' cm', null, null] }, { pts: B, name: 'Small', col: 'purple', sides: [sm + ' cm', null, null] }]),
+        ans: sf(k), help: SFHELP,
+        hint: `Scale factor = new length ÷ original length. Here the original is the large triangle and the new one is the small triangle.`,
+        trap: v => near(v[0], Bg / sm, 1e-4) ? `That's Jordan's answer. A reduction can't have a scale factor bigger than 1. Divide small by large.` : (near(v[0], Bg - sm, 1e-9) ? `That's the difference between the sides. Divide instead.` : null),
+        steps: [
+          W(`Jordan divided the wrong way. Going from large to small is a reduction, so the scale factor must be <b>less than 1</b>. ${fK(Bg / sm)} is too big.`),
+          W(`The original is the large triangle: <b>${Bg}</b> cm.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: [Bg, null, null] }])),
+          W(`The new one is the small triangle: <b>${sm}</b> cm.`, mini([{ pts: B, col: 'purple', hl: { e: [0] }, sides: [sm, null, null] }])),
+          W(`New ÷ original: ${sm} ÷ ${Bg} = <b>${fK(k)}</b>${Math.abs(k * 100 - Math.round(k * 100)) < 1e-9 ? ` (or ${f(k * 100)}%)` : ''}.`),
+        ],
+      };
+    },
+    () => { // map with a scale bar
+      const [bc, bk] = pick([[2, 15], [2, 25], [1, 4], [2, 5], [1, 12], [2, 30]]);
+      const d = pick([3, 5, 6, 7, 9].filter(v => Number.isInteger(v * bk / bc * 2)));
+      const real = d * bk / bc;
+      const T = shuffle(['Aspen', 'Birchwood', 'Cedar Lake', 'Elk Point', 'Fox Creek', 'Pine Ridge']);
+      const pxcm = 72, X0 = 70, Wd = Math.max(780, X0 + d * pxcm + 90);
+      const map = (hl, small) => {
+        const H1 = HL;
+        let m = `<svg class="fig" viewBox="0 0 ${Wd} 300" width="${small ? 380 : Wd}" style="max-width:100%;height:auto" role="img">`;
+        m += `<rect x="4" y="4" width="${Wd - 8}" height="292" rx="14" fill="#eef7ea" stroke="#6f86b0" stroke-width="3"/>`;
+        m += `<path d="M ${Wd - 230} 215 q 60 -30 140 -5 q 50 25 0 55 q -80 20 -140 -10 z" fill="#cfe3fb" stroke="#2d6be4" stroke-width="2"/>`;
+        m += `<line x1="${X0}" y1="130" x2="${X0 + d * pxcm}" y2="130" stroke="${hl === 'line' ? H1 : '#13213f'}" stroke-width="${hl === 'line' ? 9 : 4}" stroke-dasharray="${hl === 'line' ? '0' : '10 8'}"/>`;
+        [[X0, T[0]], [X0 + d * pxcm, T[1]]].forEach(([px, nm]) => { m += `<circle cx="${px}" cy="130" r="10" fill="#b3261e" stroke="#fff" stroke-width="3"/>` + txt(px, 98, nm, { fs: 20 }); });
+        m += txt(X0 + d * pxcm / 2, 160, `${d} cm on the map`, { fs: 20, fill: hl === 'line' ? '#b3261e' : '#1f4fbf' });
+        const by = 240;
+        if (hl === 'bar') m += `<rect x="${X0 - 8}" y="${by - 36}" width="${bc * pxcm + 16}" height="58" rx="8" fill="none" stroke="${H1}" stroke-width="5"/>`;
+        for (let i = 0; i < bc * 2; i++) m += `<rect x="${X0 + i * pxcm / 2}" y="${by}" width="${pxcm / 2}" height="14" fill="${i % 2 ? '#fff' : '#13213f'}" stroke="#13213f" stroke-width="2"/>`;
+        m += txt(X0, by - 16, '0', { fs: 18 }) + txt(X0 + bc * pxcm, by - 16, `${bk} km`, { fs: 18 });
+        if (!small) m += txt(X0 + bc * pxcm + 20, by + 8, `\u2190 scale bar: ${bc} cm on the map = ${bk} km`, { fs: 17, anchor: 'start', w: 600 });
+        return m + '</svg>';
+      };
+      const m = map(null, false);
+      return {
+        q: `On this map, ${T[0]} and ${T[1]} are ${d} cm apart. Use the scale bar. How far apart are the towns in real life?`,
+        vis: m,
+        ans: num(real, { post: 'km' }),
+        hint: `The scale bar says ${bc} cm stands for ${bk} km. How many ${bc === 1 ? '1 cm pieces' : `${bc} cm pieces`} fit into ${d} cm?`,
+        trap: v => near(v[0], d * bk, 1e-6) && bc !== 1 ? `That treats 1 cm as ${bk} km. The bar says <b>${bc}</b> cm = ${bk} km.` : (near(v[0], d + bk, 1e-6) ? `You added. A map scale multiplies every distance by the same amount.` : null),
+        steps: [
+          W(`A <span class="vocab">scale bar</span> tells you what a map length stands for in real life. This one says ${bc} cm on the map = ${bk} km.`, map('bar', true)),
+          ...(bc === 1 ? [] : [W(`Find what 1 cm stands for: ${bk} ÷ ${bc} = <b>${f(bk / bc)} km</b>.`, map('bar', true))]),
+          W(`Multiply by the map distance: ${d} ${x} ${f(bk / bc)} = <b>${f(real)} km</b>.`, map('line', true)),
+        ],
+      };
+    },
+    () => { // fraction scale factor, two missing sides
+      const s = pick([[9, 6, 12], [6, 9, 12], [12, 9, 15], [9, 12, 15], [6, 6, 9]]), k = pick([2 / 3, 4 / 3, 1 / 3]);
+      const A = triL(s), B = scale(A, k), xv = r6(s[1] * k), yv = r6(s[2] * k);
+      const d = s[0] - s[0] * k;
+      return {
+        q: `The triangles are similar. Find <b>x</b> and <b>y</b>. (Lengths are in cm.)`,
+        vis: fig([{ pts: A, name: 'Original', col: 'blue', sides: s.map(f) }, { pts: B, name: 'Image', col: 'purple', sides: [f(s[0] * k), 'x', 'y'] }]),
+        ans: list([{ v: xv, lab: 'x =', post: 'cm' }, { v: yv, lab: 'y =', post: 'cm' }]),
+        hint: `Use the bottom sides to find the scale factor as a fraction. Then multiply the other two original sides by it.`,
+        trap: v => ((near(v[0], s[1] - d, 1e-6) && !near(v[0], xv, 1e-6)) || (near(v[1], s[2] - d, 1e-6) && !near(v[1], yv, 1e-6))) ? `You ${d > 0 ? 'subtracted' : 'added'} ${f(Math.abs(d))} cm because the bottom side changed by that much. Similar shapes use a multiplier: find bottom ÷ bottom.` :
+          (near(v[0], s[1] / k, 1e-4) ? `You divided by the scale factor. Original → image means multiply.` : null),
+        steps: [
+          W(`Scale factor from the bottom sides: ${f(s[0] * k)} ÷ ${s[0]} = <b>${kHtml(k)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: only(3, 0, s[0]) }, { pts: B, col: 'purple', hl: { e: [0] }, sides: only(3, 0, f(s[0] * k)) }])),
+          W(`x matches the original's right side, ${s[1]}: ${s[1]} ${x} ${kHtml(k)} = <b>${f(xv)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [1] }, sides: only(3, 1, s[1]) }, { pts: B, col: 'purple', hl: { e: [1] }, sides: only(3, 1, 'x') }])),
+          W(`y matches the original's left side, ${s[2]}: ${s[2]} ${x} ${kHtml(k)} = <b>${f(yv)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [2] }, sides: only(3, 2, s[2]) }, { pts: B, col: 'purple', hl: { e: [2] }, sides: only(3, 2, 'y') }])),
+          W(`So x = ${f(xv)} cm and y = ${f(yv)} cm.`),
+        ],
+      };
+    },
+  ],
+};
+
+/* ───────── 3.4 Drawing a Similar Polygon ───────── */
+function drawSteps(A, k) {
+  const b = bbox(A), Bk = scale(A, k), Wd = b.w * k, Ht = b.h * k;
+  // a corner that isn't a corner of the box, to show "same spot, k times as far"
+  let i = A.findIndex(p => p[0] !== b.minX && p[0] !== b.maxX); if (i < 0) i = A.findIndex(p => p[1] !== b.minY && p[1] !== b.maxY); if (i < 0) i = 1;
+  const rx = A[i][0] - b.minX, ry = A[i][1] - b.minY;
+  return [
+    W(`Draw a box around the original, touching its corners. It is <b>${f(b.w)}</b> squares wide and <b>${f(b.h)}</b> tall.`, mini([{ pts: A, col: 'blue', box: true }], { grid: true })),
+    W(`Multiply both by ${fK(k)}: ${f(b.w)} ${x} ${fK(k)} = <b>${f(Wd)}</b> wide, ${f(b.h)} ${x} ${fK(k)} = <b>${f(Ht)}</b> tall. Draw that box.`, mini([{ pts: Bk, col: 'ghost', box: true }], { grid: true })),
+    W(`Place each corner the same way. The highlighted corner is ${f(rx)} right and ${f(ry)} down inside the original box, so in the new box it goes ${f(rx * k)} right and ${f(ry * k)} down.`, mini([{ pts: A, col: 'blue', box: true, hl: { a: [i] } }, { pts: Bk, col: 'purple', box: true, hl: { a: [i] } }], { grid: true, maxW: 420 })),
+    W(`Join the corners in order. Every side is ${fK(k)} times as long and every angle matches, so the shapes are similar.`, mini([{ pts: Bk, col: 'green' }], { grid: true })),
+  ];
+}
+const drawQ = (A, k, extra = '') => ({
+  q: `${extra}Draw a similar polygon with a <b>scale factor of ${kHtml(k)}</b> on the grid. Click grid points to place the corners, then click your first corner again to close the shape.`,
+  ans: draw(A, k),
+  hint: `Box method: draw a box around the original. Make a new box ${fK(k)} times as wide and ${fK(k)} times as tall, then place each corner in the same spot inside it.`,
+  steps: drawSteps(A, k),
+});
+const fits = (A, k) => { const b = bbox(A); return b.w * (1 + k) <= 20 && b.h * k <= 11; };
+function shapeFor(kinds, k, mult) { let A, t = 0; do A = gshape(kinds, mult); while (!fits(A, k) && t++ < 30); return A; }
+G['3.4'] = {
+  mild: [
+    () => drawQ(shapeFor(['rect', 'rtri', 'L'], 2, 1), 2),
+    () => { // what box will it fit in?
+      const k = pick([2, 3]), A = gshape(COUNTABLE, 1), b = bbox(A);
+      return {
+        q: `You will enlarge this shape with a scale factor of <b>${k}</b>. How big is the box the enlargement fits in?`,
+        vis: fig([{ pts: A, col: 'blue', box: true, name: 'Original' }], { grid: true, maxW: 420 }),
+        ans: list([{ v: b.w * k, lab: 'Width:', post: 'squares' }, { v: b.h * k, lab: 'Height:', post: 'squares' }]),
+        hint: `The original's box is ${b.w} by ${b.h}. Every length in the enlargement is ${k} times as long.`,
+        trap: v => near(v[0], b.w + k, 1e-9) && near(v[1], b.h + k, 1e-9) && k !== 2 ? `You added ${k}. Multiply each length by ${k} instead.` : (near(v[0], b.w + k, 1e-9) && near(v[1], b.h + k, 1e-9) ? `Adding ${k} only works by luck for a side of 2. Multiply each length by ${k}.` : null),
+        steps: [
+          W(`Read the original box: <b>${b.w}</b> wide and <b>${b.h}</b> tall.`, mini([{ pts: A, col: 'blue', box: true }], { grid: true })),
+          W(`Multiply the width: ${b.w} ${x} ${k} = <b>${b.w * k}</b>.`),
+          W(`Multiply the height: ${b.h} ${x} ${k} = <b>${b.h * k}</b>.`, mini([{ pts: scale(A, k), col: 'purple', box: true }], { grid: true })),
+        ],
+      };
+    },
+  ],
+  medium: [
+    () => { const k = pick([2, 3]); return drawQ(shapeFor(['trap', 'para', 'kite', 'house'], k, 1), k); },
+    () => drawQ(shapeFor(['rect', 'rtri', 'L', 'trap', 'house', 'kite'], .5, 2), .5),
+    () => { // which corner is wrong?
+      const A = gshape(['L', 'house', 'trap', 'para', 'kite'], 1), B = scale(A, 2), n = B.length;
+      let i, P, t = 0;
+      do { i = ri(1, n - 1); const [dx, dy] = pick([[1, 0], [-1, 0], [0, 1], [0, -1]]); P = B.map((p, j) => j === i ? [p[0] + dx, p[1] + dy] : p); }
+      while ((P.some((p, j) => j !== i && p[0] === P[i][0] && p[1] === P[i][1]) || similarK(A, P) != null || simplify(P).length !== n) && t++ < 40);
+      const L = ['P', 'Q', 'R', 'S', 'T', 'U'].slice(0, n);
+      const at = Q => { const b = bbox(Q); return [b.minX, b.minY]; };
+      return {
+        q: `Tia tried to enlarge the blue shape with a scale factor of 2. She put <b>one corner</b> in the wrong place. Which corner is it?`,
+        vis: fig([{ pts: A, col: 'blue', name: 'Original' }, { pts: P, col: 'purple', name: "Tia's drawing", letters: L }], { grid: true }),
+        ans: mc2('Corner ' + L[i], L.map((l, j) => j === i ? null : ['Corner ' + l, `Corner ${l} sits exactly where a ${x}2 enlargement puts it. Look for the corner that breaks the pattern.`]).filter(Boolean)),
+        hint: `Work out where each corner should go: twice as far from corner P as on the original. Or draw a box around each shape and compare.`,
+        steps: [
+          W(`In a ${x}2 enlargement, every side is twice as long, so every corner is twice as far from corner P as on the original.`, mini([{ pts: A, col: 'blue', box: true }], { grid: true })),
+          W(`Picture the correct ${x}2 enlargement (dashed), lined up with Tia's corner P.`, mini([{ pts: B, col: 'green', dash: true, at: at(B) }, { pts: P, col: 'purple', letters: L, at: at(P), open: false }], { grid: true, maxW: 420 })),
+          W(`Every corner of Tia's drawing sits on the dashed shape except <b>corner ${L[i]}</b>.`, mini([{ pts: B, col: 'green', dash: true, at: at(B) }, { pts: P, col: 'purple', letters: L, at: at(P), hl: { a: [i] } }], { grid: true, maxW: 420 })),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { const k = pick([1.5, 2 / 3]); return drawQ(shapeFor(['rect', 'rtri', 'trap', 'house', 'L', 'para'], k, k === 1.5 ? 2 : 3), k); },
+    () => { // error analysis: Kai added 2 squares; draw the correct one
+      const kind = pick(['rect', 'rtri']); let w, h;
+      do { w = ri(1, 4); h = ri(1, 4); } while (w === h || w === 2 || h === 2);
+      const mk = (a, b) => kind === 'rect' ? rect(a, b) : rtri(a, b), A = mk(w, h), K = mk(w + 2, h + 2);
+      const base = drawQ(A, 2, '');
+      return {
+        ...base,
+        q: `Kai was asked to enlarge the blue shape with a scale factor of 2. He added 2 squares to every side. <b>Is he right?</b> Fix it: draw the correct enlargement on the grid below. Close the shape by clicking your first corner again.`,
+        vis: fig([{ pts: A, col: 'blue', name: 'Original' }, { pts: K, col: 'red', name: "Kai's drawing" }], { grid: true, maxW: 600 }),
+        trapDraw: pts => { const b = bbox(simplify(pts)); return b.w === w + 2 && b.h === h + 2 ? `That's Kai's shape again. Adding 2 squares stretches it. Multiply every length by 2: ${w} → ${2 * w} and ${h} → ${2 * h}.` : null; },
+        steps: [W(`Kai is not right. "Scale factor 2" means multiply every length by 2. Adding 2 squares turns ${w} by ${h} into ${w + 2} by ${h + 2}, which has a different shape.`, mini([{ pts: A, col: 'blue' }, { pts: K, col: 'red' }], { grid: true })), ...base.steps],
+      };
+    },
+  ],
+};
+
+/* ───────── 3.5 Solving Problems with Similar Shapes ───────── */
+// a person or object with its shadow: vertical side = height, ground side = shadow, dashed side = sun ray
+const shadow = (h, s, name, col, hl, hs, hlE = []) => ({
+  pts: [[0, -h], [0, 0], [s, 0]], name, col, sides: [hl, hs, null], hl: { e: hlE },
+  estyle: [{ c: COL[col].line, w: 7 }, { c: '#4a5878', w: 7 }, { c: '#a86b00', w: 3, dash: 1 }],
+});
+const shFig = (a, b, o = {}) => fig([a, b], { ground: true, sun: !o.mini, ...o });
+G['3.5'] = {
+  mild: [
+    () => { // tree and metre stick
+      const s1 = pick([1.5, 2, .5, 1.2]), k = pick([4, 5, 6, 8]), S = s1 * k, H = k;
+      const stick = (hl = [], lbl = true) => shadow(1, s1, 'Metre stick', 'blue', lbl ? '1 m' : null, lbl ? f(s1) + ' m' : null, hl);
+      const tree = (hl = [], ht = '?') => shadow(H, S, 'Tree', 'green', ht, f(S) + ' m', hl);
+      return {
+        q: `The sun makes a 1 m stick cast a ${f(s1)} m shadow. At the same time, a tree casts a ${f(S)} m shadow. How tall is the tree?`,
+        vis: shFig(stick(), tree()),
+        ans: num(H, { post: 'm' }),
+        hint: `The two triangles are similar. How many times as long is the tree's shadow as the stick's shadow?`,
+        trap: v => near(v[0], 1 + (S - s1), 1e-6) ? `You added the extra shadow length. Similar triangles grow by a multiplier.` : (near(v[0], S, 1e-9) ? `That's the length of the tree's shadow, not its height.` : null),
+        steps: [
+          W(`The sun's rays hit the stick and the tree at the same angle, so the two triangles are <span class="vocab">similar</span>.`, shFig(stick(), tree(), { mini: true })),
+          W(`Scale factor from the shadows: ${f(S)} ÷ ${f(s1)} = <b>${k}</b>.`, shFig(stick([1]), tree([1]), { mini: true })),
+          W(`Multiply the stick's height: 1 ${x} ${k} = <b>${k} m</b>. The tree is ${k} m tall.`, shFig(stick([0]), tree([0], k + ' m'), { mini: true })),
+        ],
+      };
+    },
+    () => { // scale model car
+      const [k, Lm_] = pick([[20, 18], [10, 42], [25, 16], [50, 9], [20, 22], [24, 15], [40, 11]]);
+      const real = k * Lm_;
+      const car = [[0, 2.6], [0, 1.6], [1.5, 1.35], [3, .2], [6.8, .2], [8.5, 1.35], [10, 1.6], [10, 2.6]].map(([a, b]) => [a * Lm_ / 10, b * Lm_ / 10]);
+      const sides = only(8, 7, Lm_ + ' cm');
+      return {
+        q: `This model car is built at a scale of <b>1 : ${k}</b>. That means every real length is ${k} times the model's length. How long is the real car, in centimetres?`,
+        vis: fig([{ pts: car, col: 'blue', sides, name: `Model (1 : ${k})` }], { maxW: 560, maxH: 260 }),
+        ans: num(real, { post: 'cm' }),
+        hint: `The real car is ${k} times as long as the model. Multiply.`,
+        trap: v => near(v[0], real / 100, 1e-6) ? `That's the length in metres. The question asks for centimetres.` : (near(v[0], Lm_ + k, 1e-9) ? `You added. A scale of 1 : ${k} means multiply by ${k}.` : null),
+        steps: [
+          W(`A scale of 1 : ${k} means 1 cm on the model stands for ${k} cm on the real car. The scale factor from model to real car is <b>${k}</b>.`),
+          W(`The model is <b>${Lm_} cm</b> long.`, mini([{ pts: car, col: 'blue', sides, hl: { e: [7] } }])),
+          W(`Multiply: ${Lm_} ${x} ${k} = <b>${real} cm</b> (that's ${f(real / 100)} m).`),
+        ],
+      };
+    },
+  ],
+  medium: [
+    () => { // person and lamppost
+      const h = pick([1.6, 1.5, 1.8, 1.2]), r = pick([1.25, .75, 1.5, .5]), s = r6(h * r), k = pick([3, 4, 5, 2.5]), S = r6(s * k), H = r6(h * k);
+      const P = (hlE = []) => shadow(h, s, 'You', 'blue', f(h) + ' m', f(s) + ' m', hlE);
+      const Lp = (hlE = [], t = '?') => shadow(H, S, 'Lamppost', 'purple', t, f(S) + ' m', hlE);
+      return {
+        q: `You are ${f(h)} m tall and your shadow is ${f(s)} m long. At the same time, a lamppost's shadow is ${f(S)} m long. How tall is the lamppost?`,
+        vis: shFig(P(), Lp()),
+        ans: num(H, { post: 'm' }),
+        hint: `Find how many times as long the lamppost's shadow is as yours. The lamppost is that many times as tall as you.`,
+        trap: v => near(v[0], h + (S - s), 1e-6) ? `You added the difference in shadows (${f(S - s)} m). Similar triangles use a multiplier, not a difference.` :
+          (near(v[0], r6(h * s / S), 1e-3) ? `Your multiplier is upside down. The lamppost's shadow is longer, so it must be taller than you.` :
+          (near(v[0], r6(S * s / h), 1e-3) || near(v[0], r6(S * h / s), 1e-3) && Math.abs(S * h / s - H) > 1e-6 ? `Match the pieces carefully: shadow goes with shadow, height goes with height.` : null)),
+        steps: [
+          W(`Same sun, same angle, so the two triangles are similar.`, shFig(P(), Lp(), { mini: true })),
+          W(`Scale factor from the shadows: ${f(S)} ÷ ${f(s)} = <b>${f(k)}</b>.`, shFig(P([1]), Lp([1]), { mini: true })),
+          W(`Multiply your height: ${f(h)} ${x} ${f(k)} = <b>${f(H)} m</b>.`, shFig(P([0]), Lp([0], f(H) + ' m'), { mini: true })),
+        ],
+      };
+    },
+    () => { // ramp with a support (nested similar triangles)
+      const b = pick([2, 3, 4]), hs = pick([.5, .6, .8, 1.2]), k = pick([2, 2.5, 3]), B = b * k, H = r6(hs * k);
+      const big = (hl = [], t = '?') => ({ pts: [[0, 0], [B, 0], [B, -H]], col: 'blue', sides: [null, t, null], at: [0, 0], hl: { e: hl } });
+      const sm = (hl = []) => ({ pts: [[0, 0], [b, 0], [b, -hs]], col: 'orange', sides: [null, f(hs) + ' m', null], at: [0, H - hs], hl: { e: hl } });
+      // dimension lines under the ground: the post's distance (orange) and the whole ramp (blue)
+      const dims = (fs, hiB) => (X, Y) => {
+        const dl = (x2, yy, col, t, w) => `<line x1="${X(0)}" y1="${yy}" x2="${X(x2)}" y2="${yy}" stroke="${col}" stroke-width="${w}"/><line x1="${X(0)}" y1="${yy - 8}" x2="${X(0)}" y2="${yy + 8}" stroke="${col}" stroke-width="3"/><line x1="${X(x2)}" y1="${yy - 8}" x2="${X(x2)}" y2="${yy + 8}" stroke="${col}" stroke-width="3"/>` + txt(X(x2 / 2), yy + fs * .95, t, { fs, fill: col });
+        return dl(b, Y(H) + fs * 1.1, hiB ? HL : '#9a4a00', b + ' m', hiB ? 6 : 3) + dl(B, Y(H) + fs * 3.3, hiB ? HL : '#1f4fbf', f(B) + ' m', hiB ? 6 : 3);
+      };
+      return {
+        q: `A ramp is ${f(B)} m long along the ground. A support post ${b} m from the bottom of the ramp is ${f(hs)} m tall. How tall is the ramp at its high end?`,
+        vis: fig([big(), sm()], { maxW: 760, extraSvg: dims(20), extraH: 90 }),
+        ans: num(H, { post: 'm' }),
+        hint: `The small orange triangle and the big triangle are similar. Compare their ground lengths to get the scale factor.`,
+        trap: v => near(v[0], hs + (B - b), 1e-6) ? `You added the extra ground length. Use a multiplier: big ground ÷ small ground.` : (near(v[0], r6(hs * b / B), 1e-4) ? `Upside down: the big triangle is bigger, so its height should be more than ${f(hs)} m.` : null),
+        steps: [
+          W(`The small triangle (under the post) and the big triangle share the angle at the bottom of the ramp and both have a right angle, so they are similar.`, fig([big(), sm()], { mini: true, extraSvg: dims(16), extraH: 70 })),
+          W(`Scale factor from the ground lengths: ${f(B)} ÷ ${b} = <b>${f(k)}</b>.`, fig([big(), { ...sm(), sides: [null, null, null] }], { mini: true, extraSvg: dims(16, true), extraH: 70 })),
+          W(`Multiply the post's height: ${f(hs)} ${x} ${f(k)} = <b>${f(H)} m</b>.`, fig([big([1], f(H) + ' m'), sm([1])], { mini: true, extraSvg: dims(16), extraH: 70 })),
+        ],
+      };
+    },
+    () => { // floor plan scale
+      const r = pick([.5, 2, 1.5, 3, .25]), [L, Wd] = pick([[8, 6], [10, 7], [12, 8], [9, 5], [6, 4], [14, 10]]), real = L * r;
+      const plan = (hl = []) => ({ pts: rect(L, Wd), col: 'blue', sides: [L + ' cm', Wd + ' cm', null, null], hl: { e: hl }, name: 'Floor plan' });
+      return {
+        q: `On this floor plan, <b>1 cm represents ${f(r)} m</b>. How long is the real room (the top side), in metres?`,
+        vis: fig([plan()], { maxW: 520, maxH: 300 }),
+        ans: num(real, { post: 'm' }),
+        hint: `Every centimetre on the plan stands for ${f(r)} m. Multiply the plan length by ${f(r)}.`,
+        trap: v => near(v[0], L / r, 1e-6) && r !== 1 ? `You divided. Each plan centimetre is worth ${f(r)} m, so multiply.` : (near(v[0], L + r, 1e-9) ? `You added. Multiply the plan length by ${f(r)}.` : null),
+        steps: [
+          W(`The scale says each 1 cm on the plan stands for ${f(r)} m in the real room.`),
+          W(`The top side on the plan is <b>${L} cm</b>.`, mini([plan([0])])),
+          W(`Multiply: ${L} ${x} ${f(r)} = <b>${f(real)} m</b>.`),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { // error analysis: shadow subtraction
+      const h = pick([1.5, 1.2, 1.6, 2]), dd = pick([.5, .4, .8]), s = r6(h + dd), k = pick([4, 5, 6, 7]), S = r6(s * k), H = r6(h * k), wrong = r6(S - dd);
+      const st = (hl = []) => shadow(h, s, 'Pole', 'blue', f(h) + ' m', f(s) + ' m', hl);
+      const tr = (hl = [], t = '?') => shadow(H, S, 'Tree', 'green', t, f(S) + ' m', hl);
+      return {
+        q: `A ${f(h)} m pole casts a ${f(s)} m shadow, and a tree casts a ${f(S)} m shadow. Sam says: "The pole's shadow is ${f(dd)} m longer than the pole, so the tree is ${f(S)} − ${f(dd)} = ${f(wrong)} m tall." Is Sam right? <b>Fix it:</b> how tall is the tree?`,
+        vis: shFig(st(), tr()),
+        ans: num(H, { post: 'm' }),
+        hint: `Sam used a difference. Similar triangles use a scale factor. Divide the shadows to find it.`,
+        trap: v => near(v[0], wrong, 1e-6) ? `That's Sam's answer. Subtracting assumes the difference stays the same, but in similar triangles everything gets multiplied.` : (near(v[0], r6(h * s / S), 1e-3) ? `Your scale factor is upside down. The tree's shadow is longer, so the tree is taller.` : null),
+        steps: [
+          W(`Sam is not right. In similar triangles, lengths are <b>multiplied</b> by the scale factor. The ${f(dd)} m difference grows too.`),
+          W(`Scale factor from the shadows: ${f(S)} ÷ ${f(s)} = <b>${k}</b>.`, shFig(st([1]), tr([1]), { mini: true })),
+          W(`Multiply the pole's height: ${f(h)} ${x} ${k} = <b>${f(H)} m</b>.`, shFig(st([0]), tr([0], f(H) + ' m'), { mini: true })),
+          W(`Check: the tree's shadow is ${f(S - H)} m longer than the tree, which is ${k} times the pole's ${f(dd)} m. Sam's answer of ${f(wrong)} m was off.`),
+        ],
+      };
+    },
+    () => { // mirror on the ground
+      const e = pick([1.5, 1.6, 1.8, 1.2]), p = pick([2, 3, 4]), k = pick([4, 5, 6, 8]), q = p * k, H = r6(e * k);
+      const you = (hl = []) => ({ pts: [[0, -e], [0, 0], [p, 0]], col: 'blue', name: 'You', at: [0, H - e], sides: [f(e) + ' m', p + ' m', null], hl: { e: hl }, estyle: [{ c: '#1f4fbf', w: 7 }, { c: '#4a5878', w: 5 }, { c: '#a86b00', w: 3, dash: 1 }] });
+      const bld = (hl = [], t = '?') => ({ pts: [[0, 0], [q, 0], [q, -H]], col: 'purple', name: 'Building', at: [p, 0], sides: [q + ' m', t, null], hl: { e: hl }, estyle: [{ c: '#4a5878', w: 5 }, { c: '#5b2bb5', w: 9 }, { c: '#a86b00', w: 3, dash: 1 }] });
+      const mirror = (X, Y, u) => `<rect x="${X(p) - 16}" y="${Y(H) - 5}" width="32" height="10" rx="3" fill="#9fd3ff" stroke="#13213f" stroke-width="2"/>`;
+      return {
+        q: `To find a building's height, you put a mirror on the ground ${q} m from the building. You stand ${p} m from the mirror and see the top of the building in it. Your eyes are ${f(e)} m above the ground. How tall is the building?`,
+        vis: fig([you(), bld()], { ground: true, extraSvg: mirror }),
+        ans: num(H, { post: 'm' }),
+        hint: `Light bounces off a mirror at the same angle it hits, so the two triangles are similar. Compare the ground distances.`,
+        trap: v => near(v[0], r6(e * p / q), 1e-3) ? `Upside down: the building's triangle is the bigger one.` : (near(v[0], e + (q - p), 1e-6) ? `You added the extra distance. Use a multiplier from the ground lengths.` : null),
+        steps: [
+          W(`Light leaves the mirror at the same angle it arrives, so your triangle and the building's triangle are similar.`, fig([you(), bld()], { mini: true, ground: true, extraSvg: mirror })),
+          W(`Scale factor from the ground distances: ${q} ÷ ${p} = <b>${k}</b>.`, fig([you([1]), bld([0])], { mini: true, ground: true, extraSvg: mirror })),
+          W(`Multiply your eye height: ${f(e)} ${x} ${k} = <b>${f(H)} m</b>.`, fig([you([0]), bld([1], f(H) + ' m')], { mini: true, ground: true, extraSvg: mirror })),
+        ],
+      };
+    },
+    () => { // find a shadow (inverse direction)
+      const [H, r] = pick([[12, 1.25], [10, 1.5], [8, .75], [15, 1.2], [12, .75], [10, 1.25]]), S = r6(H * r), h = pick([1.6, 1.8, 1.2, 2]), s = r6(h * r);
+      const pole = (hl = []) => shadow(H, S, 'Flagpole', 'purple', H + ' m', f(S) + ' m', hl);
+      const kid = (hl = [], t = '?') => shadow(h, s, 'Frank', 'blue', f(h) + ' m', t, hl);
+      return {
+        q: `A ${H} m flagpole casts a ${f(S)} m shadow. Frank is ${f(h)} m tall and standing nearby. How long is Frank's shadow?`,
+        vis: shFig(pole(), kid()),
+        ans: num(s, { post: 'm' }),
+        hint: `This time you know both heights. Use them for the scale factor, then apply it to the flagpole's shadow.`,
+        trap: v => near(v[0], r6(h * H / S), 1e-3) ? `You matched a height with a shadow. Pair height with height to get the scale factor.` : (near(v[0], S - (H - h), 1e-6) ? `You subtracted the difference in heights. Similar triangles use a multiplier.` : null),
+        steps: [
+          W(`Same sun, same angle: the two triangles are similar.`, shFig(pole(), kid(), { mini: true })),
+          W(`Scale factor from the heights, flagpole to Frank: ${f(h)} ÷ ${H} = <b>${fK(h / H)}</b>.`, shFig(pole([0]), kid([0]), { mini: true })),
+          W(`Multiply the flagpole's shadow: ${f(S)} ${x} ${fK(h / H)} = <b>${f(s)} m</b>.`, shFig(pole([1]), kid([1], f(s) + ' m'), { mini: true })),
+        ],
+      };
+    },
+  ],
+};
+
+/* ══════════════════════════════════════════════════════════════
+   STATE + UI
+   ══════════════════════════════════════════════════════════════ */
+const LEVELS = [
+  { id: 'mild', t: '🌶️ Mild', d: 'Warm up' },
+  { id: 'medium', t: '🌶️🌶️ Medium', d: 'Getting there' },
+  { id: 'spicy', t: '🌶️🌶️🌶️ Spicy', d: 'Bring the heat' },
+  { id: 'mix', t: '🎲 Mix', d: 'All three levels' },
+];
+const LVNAME = { mild: '🌶️ Mild', medium: '🌶️🌶️ Medium', spicy: '🌶️🌶️🌶️ Spicy' };
+const S = { level: 'mix', mode: null, gen: null, p: null, wrong: 0, solved: false, shown: false, st: { right: 0, first: 0, seen: 0, streak: 0 }, done: {} };
+const $ = id => document.getElementById(id);
+
+function parseNum(s) {
+  s = String(s).trim().replace(/[−–—]/g, '-').replace(/[$,%×÷]/g, ' ').replace(/[a-zA-Z]+\.?$/, '').trim();
+  let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if (m) { const w = +m[1]; return w + (w < 0 ? -1 : 1) * (+m[2] / +m[3]); }
+  s = s.replace(/\s+/g, '');
+  m = s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);
+  if (m) return +m[2] === 0 ? NaN : +m[1] / +m[2];
+  if (/^-?\d*\.?\d+$/.test(s) || /^-?\d+\.$/.test(s)) return parseFloat(s);
+  return NaN;
+}
+
+function renderLevels(el, small) {
+  el.innerHTML = '';
+  LEVELS.forEach(L => {
+    const b = document.createElement('button');
+    b.className = `lvlbtn ${L.id}` + (S.level === L.id ? ' on' : '');
+    b.innerHTML = small ? L.t : `${L.t}<small>${L.d}</small>`;
+    b.onclick = () => { S.level = L.id; renderLevels($('levels')); renderLevels($('minilv'), true); };
+    el.appendChild(b);
+  });
+}
+
+function renderHome() {
+  renderLevels($('levels'));
+  $('reviews').innerHTML = '';
+  REVIEWS.forEach(r => {
+    const b = document.createElement('button'); b.className = 'revbtn';
+    b.innerHTML = `<b>${r.t}</b><span>${r.d}</span>`;
+    b.onclick = () => start({ type: 'review', ids: r.ids, title: r.t });
+    $('reviews').appendChild(b);
+  });
+  ['g1', 'g2', 'g3'].forEach(g => $(g).innerHTML = '');
+  SECTIONS.forEach(s => {
+    const b = document.createElement('button'); b.className = 'secbtn';
+    const d = S.done[s.id];
+    b.innerHTML = `<b>${s.id}</b>${s.t}${d ? `<span class="done">✓ ${d}</span>` : ''}`;
+    b.onclick = () => start({ type: 'section', ids: [s.id], title: `${s.id} ${s.t}` });
+    $('g' + s.g).appendChild(b);
+  });
+}
+
+function show(view) { ['home', 'practice', 'studio'].forEach(v => $(v).classList.toggle('hidden', v !== view)); window.scrollTo(0, 0); }
+function start(mode) {
+  S.mode = mode; S.gen = null;
+  show('practice');
+  $('ptitle').textContent = mode.title;
+  renderLevels($('minilv'), true);
+  newProblem(false);
+}
+
+function chooseGen() {
+  const ids = S.mode.ids;
+  let sec = pick(ids);
+  if (ids.length > 1 && S.gen) { let tries = 0; while (sec === S.gen.sec && tries++ < 10) sec = pick(ids); }
+  const lvl = S.level === 'mix' ? pick(['mild', 'medium', 'spicy']) : S.level;
+  const arr = G[sec][lvl]; let idx = ri(0, arr.length - 1);
+  if (arr.length > 1 && S.gen && S.gen.sec === sec && S.gen.lvl === lvl) { while (idx === S.gen.idx) idx = ri(0, arr.length - 1); }
+  return { sec, lvl, idx };
+}
+
+function newProblem(sameType) {
+  if (!sameType || !S.gen) S.gen = chooseGen();
+  const fn = G[S.gen.sec][S.gen.lvl][S.gen.idx];
+  let p, tries = 0;
+  do p = fn(); while (sameType && S.p && p.q === S.p.q && p.vis === S.p.vis && tries++ < 12);
+  S.p = p; S.wrong = 0; S.solved = false; S.shown = false; S.walkStep = 0;
+  S.st.seen++;
+  renderProblem();
+}
+
+function renderProblem() {
+  const p = S.p, sec = SECTIONS.find(s => s.id === S.gen.sec);
+  $('qtag').innerHTML = `<span class="chip">${sec.id} ${sec.t}</span><span class="chip ${S.gen.lvl}">${LVNAME[S.gen.lvl]}</span>`;
+  $('prompt').innerHTML = p.q;
+  $('vis').innerHTML = p.vis || '';
+  $('vis').classList.toggle('hidden', !p.vis);
+  $('fb').textContent = ''; $('fb').className = 'fb';
+  $('hint').classList.add('hidden'); $('walk').classList.add('hidden');
+  $('walkBtn').classList.add('hidden'); $('walkBtn').classList.remove('pulse');
+  const A = $('answer'); A.innerHTML = '';
+  if (p.ans.type === 'mc') {
+    const box = document.createElement('div'); box.className = 'mcopts';
+    p.ans.opts.forEach((o, i) => {
+      const b = document.createElement('button'); b.className = 'mcopt';
+      b.innerHTML = `<span class="let">${'ABCDEF'[i]}</span>${o}`;
+      b.onclick = () => checkMC(i, b);
+      box.appendChild(b);
+    });
+    A.appendChild(box);
+  } else if (p.ans.type === 'draw') {
+    renderDraw(A, p);
+  } else {
+    const box = document.createElement('div'); box.className = 'fields' + (p.ans.layout === 'list' ? ' list' : '');
+    const mk = fd => { const i = document.createElement('input'); i.className = 'ans'; i.type = 'text'; i.inputMode = 'decimal'; i.autocomplete = 'off'; i.setAttribute('aria-label', fd.lab || 'answer'); i.addEventListener('keydown', e => { if (e.key === 'Enter') checkFields(); }); i.addEventListener('input', () => i.classList.remove('ok', 'bad')); return i; };
+    const wrapF = (fd, inp) => { const s = document.createElement('span'); s.className = 'frow'; if (fd.lab) s.insertAdjacentHTML('beforeend', `<span class="lab">${fd.lab}</span>`); if (fd.pre) s.insertAdjacentHTML('beforeend', `<span>${fd.pre}</span>`); s.appendChild(inp); if (fd.post) s.insertAdjacentHTML('beforeend', `<span class="lab">${fd.post}</span>`); return s; };
+    S.inputs = [];
+    p.ans.f.forEach(fd => { const inp = mk(fd); S.inputs.push(inp); box.appendChild(wrapF(fd, inp)); });
+    A.appendChild(box);
+    const c = document.createElement('button'); c.className = 'check'; c.textContent = 'Check'; c.onclick = checkFields;
+    A.appendChild(c);
+    if (p.help) A.insertAdjacentHTML('beforeend', `<div class="typehelp">${p.help}</div>`);
+    setTimeout(() => S.inputs[0] && S.inputs[0].focus({ preventScroll: true }), 30);
+  }
+  renderStats();
+}
+
+/* ── drawing answers: original sits on the left of the grid, the student draws anywhere ── */
+function renderDraw(A, p) {
+  const orig = p.ans.orig, k = p.ans.k, b = bbox(orig);
+  const cols = Math.max(18, Math.ceil(b.w + b.w * k + 6)), rows = Math.max(8, Math.ceil(Math.max(b.h, b.h * k) + 3));
+  const u = Math.min(40, Math.floor(900 / cols));
+  const fixed = [{ pts: move(orig, 1 - b.minX, 1 - b.minY), col: 'blue', name: 'Original' }];
+  const wrap = document.createElement('div'); wrap.className = 'dwrap'; A.appendChild(wrap);
+  S.dg = DrawGrid(wrap, { cols, rows, u, fixed, onMsg: m => { $('fb').className = 'fb bad'; $('fb').textContent = m; }, onChange: () => { $('fb').textContent = ''; if (S.box) drawBoxes(); } });
+  S.box = false;
+  const tools = document.createElement('div'); tools.className = 'dtools';
+  tools.innerHTML = `<button class="act" data-a="undo">↶ Undo</button><button class="act" data-a="clear">🧹 Clear</button><button class="act" data-a="box">📦 Show boxes</button><button class="check" data-a="check">Check</button><span class="dmsg">Your shape can go anywhere on the grid.</span>`;
+  tools.onclick = e => {
+    const a = e.target.dataset.a; if (!a) return;
+    if (a === 'undo') S.dg.undo(); else if (a === 'clear') S.dg.clear();
+    else if (a === 'box') { S.box = !S.box; e.target.classList.toggle('on', S.box); drawBoxes(); }
+    else if (a === 'check') checkDraw();
+  };
+  A.appendChild(tools);
+  S.inputs = [];
+}
+function drawBoxes() {
+  const dg = S.dg; if (!dg) return;
+  dg.setOverlay(S.box ? boxSvg(dg, dg.st.fixed[0].pts, '#1f4fbf') + (dg.st.pts.length > 1 ? boxSvg(dg, dg.st.pts, '#5b2bb5') : '') : '');
+}
+function checkDraw() {
+  if (S.solved) return;
+  const st = S.dg.st, p = S.p;
+  if (st.pts.length < 3) { $('fb').className = 'fb bad'; $('fb').textContent = 'Place at least three corners first.'; return; }
+  if (!st.closed) { $('fb').className = 'fb bad'; $('fb').textContent = 'Close your shape: click your first corner (the gold one) again.'; return; }
+  const kk = similarK(p.ans.orig, st.pts);
+  const ok = kk != null && near(kk, p.ans.k, 1e-6);
+  if (ok) st.locked = true;
+  result(ok, ok ? null : ((p.trapDraw && p.trapDraw(st.pts)) || drawDiag(p.ans.orig, st.pts, p.ans.k)));
+}
+
+function near(a, b, tol) { return Math.abs(a - b) <= tol + 1e-9; }
+
+function checkFields() {
+  if (S.solved) return;
+  const p = S.p;
+  const vals = S.inputs.map((i, j) => { let v = parseNum(i.value); if (p.ans.f[j].pct && /%/.test(i.value)) v = v / 100; return v; });
+  if (vals.some(v => isNaN(v))) { $('fb').className = 'fb bad'; $('fb').textContent = 'Fill in every box with a number first.'; return; }
+  const each = p.ans.f.map((q, i) => near(vals[i], q.v, q.tol != null ? q.tol : (Number.isInteger(q.v * 100) ? 1e-6 : .01)));
+  const ok = each.every(Boolean);
+  S.inputs.forEach((inp, i) => { inp.classList.remove('ok', 'bad'); inp.classList.add(each[i] ? 'ok' : 'bad'); });
+  result(ok, ok ? null : ((p.trap ? p.trap(vals) : null) || diagnose(p, vals, each)));
+}
+
+/* ── generic mistake detectors: run when no written trap matches ── */
+function diagNum(v, a, tol) {
+  if (a === 0 || !isFinite(v)) return null;
+  for (const k of [10, 100, 1000]) {
+    if (near(v, a * k, tol * k)) return `Your digits look right, but your answer is ${k} times too big. Check place value and where the decimal point goes.`;
+    if (near(v, a / k, tol)) return `Your digits look right, but your answer is ${k} times too small. Check place value and where the decimal point goes.`;
+  }
+  if (Math.abs(a) !== 1 && near(v, 1 / a, Math.max(tol, 1e-3))) return `Your answer is upside down. Check which number you divided by which.`;
+  if (v !== 0 && near(v, -a, tol)) return `Right size, wrong sign. Lengths and scale factors are always positive.`;
+  if (Math.abs(v - a) / Math.abs(a) < 0.03) return `Very close. Check your arithmetic, and don't round until the last step.`;
+  return null;
+}
+function diagnose(p, vals, each) {
+  const F = p.ans.f;
+  if (F.length === 2 && !each[0] && !each[1] && near(vals[0], F[1].v, 1e-6) && near(vals[1], F[0].v, 1e-6) && F[0].v !== F[1].v) return `Your two answers are switched. Check which length goes in which box.`;
+  const i = each.findIndex(ok => !ok);
+  if (i < 0) return null;
+  const q = F[i], tol = q.tol != null ? q.tol : 1e-6;
+  const msg = diagNum(vals[i], q.v, tol);
+  return msg && F.length > 1 && q.lab ? `${q.lab.replace(/<[^>]+>/g, '').replace(/[:=]\s*$/, '').trim()}: ${msg}` : msg;
+}
+
+function checkMC(i, btn) {
+  if (S.solved) return;
+  const ok = i === S.p.ans.c;
+  btn.classList.add(ok ? 'ok' : 'bad');
+  if (!ok) btn.disabled = true;
+  result(ok, ok ? null : (S.p.ans.why && S.p.ans.why[i]));
+}
+
+function result(ok, trapMsg) {
+  const fb = $('fb');
+  if (ok) {
+    S.solved = true;
+    if (!S.shown) { S.st.right++; if (S.wrong === 0) { S.st.first++; S.st.streak++; } else S.st.streak = 0; }
+    S.done[S.gen.sec] = (S.done[S.gen.sec] || 0) + (S.shown ? 0 : 1);
+    fb.className = 'fb ok';
+    fb.textContent = S.shown ? '✓ That matches the walkthrough. Now try one with new numbers on your own!' : pick(S.wrong === 0 ? ['✓ Correct! Nice work.', '✓ Yes! Spot on.', '✓ Correct, first try!', '✓ Nailed it.'] : ['✓ Got it! Persistence pays off.', '✓ Correct now. Well done fixing it.']);
+    document.querySelectorAll('.mcopt').forEach(b => b.disabled = true);
+    if (!S.shown && S.wrong === 0) burst();
+    $('hint').classList.add('hidden');
+    $('walkBtn').classList.remove('hidden'); $('walkBtn').textContent = '🧭 See the steps';
+    $('newBtn').focus({ preventScroll: true });
+  } else {
+    S.wrong++; S.st.streak = 0;
+    fb.className = 'fb bad';
+    fb.textContent = S.wrong === 1 ? '✗ Not quite. Here\'s a hint:' : '✗ Still not it. Check the hint again, or let\'s walk through it together.';
+    const h = $('hint');
+    h.innerHTML = (trapMsg ? `<span class="trap">⚠️ ${trapMsg}</span>` : '') + `<span class="h">💡 Hint:</span>${S.p.hint}`;
+    h.classList.remove('hidden');
+    const wb = $('walkBtn'); wb.textContent = '🧭 Walk me through it'; wb.classList.remove('hidden');
+    if (S.wrong >= 2) { wb.classList.remove('pulse'); void wb.offsetWidth; wb.classList.add('pulse'); }
+  }
+  renderStats();
+}
+
+function openWalk() {
+  const w = $('walk'), steps = S.p.steps;
+  if (!S.solved) S.shown = true;
+  S.walkStep = S.solved ? steps.length : Math.max(S.walkStep, 1);
+  drawWalk();
+  w.classList.remove('hidden');
+  $('walkBtn').classList.add('hidden');
+  w.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function drawWalk() {
+  const w = $('walk'), steps = S.p.steps, n = S.walkStep;
+  const one = (s, i) => { const o = typeof s === 'string' ? { t: s } : s; return `<li class="${i === steps.length - 1 ? 'final' : ''}"><div class="stxt">${o.t}</div>${o.fig ? `<div class="sfig">${o.fig}</div>` : ''}</li>`; };
+  w.innerHTML = `<h4>🧭 Step by step</h4><ol>${steps.slice(0, n).map(one).join('')}</ol>`;
+  if (n < steps.length) {
+    const b = document.createElement('button'); b.className = 'nextstep'; b.textContent = `Next step ▸ (${n} of ${steps.length})`;
+    b.onclick = () => { S.walkStep++; drawWalk(); };
+    w.appendChild(b);
+  } else if (!S.solved) {
+    w.insertAdjacentHTML('beforeend', `<div class="note" style="margin-top:10px">Now ${S.p.ans.type === 'draw' ? 'draw it on the grid' : (S.p.ans.type === 'mc' ? 'pick the answer' : 'type the answer')} above to finish, then hit <b>🔁 Try with new numbers</b> to do one on your own.</div>`);
+  }
+}
+
+function renderStats() {
+  const s = S.st;
+  $('stats').innerHTML = `<span>✅ <b>${s.right}</b> correct</span><span>⭐ <b>${s.first}</b> first try</span><span>🔥 <b>${s.streak}</b> streak</span>`;
+}
+
+function burst() {
+  const r = $('fb').getBoundingClientRect();
+  for (let i = 0; i < 10; i++) {
+    const e = document.createElement('div'); e.className = 'confetti';
+    e.textContent = pick(['⭐', '✨', '🌶️', '🎉']);
+    e.style.left = (r.left + 40 + Math.random() * 240) + 'px'; e.style.top = (r.top - 10 + Math.random() * 20) + 'px';
+    e.style.animationDelay = (Math.random() * .2) + 's';
+    document.body.appendChild(e); setTimeout(() => e.remove(), 1500);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SIMILAR POLYGON STUDIO
+   ══════════════════════════════════════════════════════════════ */
+const PRESETS = [
+  ['Triangle', [[0, 0], [0, 4], [6, 4]]],
+  ['Rectangle', [[0, 0], [6, 0], [6, 4], [0, 4]]],
+  ['L-shape', [[0, 0], [2, 0], [2, 2], [6, 2], [6, 4], [0, 4]]],
+  ['Trapezoid', [[2, 0], [4, 0], [6, 4], [0, 4]]],
+  ['Kite', [[2, 0], [4, 2], [2, 6], [0, 2]]],
+  ['House', [[0, 2], [2, 0], [4, 2], [4, 6], [0, 6]]],
+  ['Arrow', [[0, 2], [4, 2], [4, 0], [6, 3], [4, 6], [4, 4], [0, 4]]],
+];
+const FACTORS = [[.5, '½', '50%'], [2 / 3, '⅔', '≈67%'], [1.5, '1½', '150%'], [2, '2', '200%'], [3, '3', '300%']];
+const ST = { cols: 30, rows: 15, shape: null, name: null, k: null, mode: 'pick', tried: false, box: false, dg: null };
+function studioInit() {
+  const sh = $('sShapes'); sh.innerHTML = '';
+  [...PRESETS, ['🎲 Surprise me', null], ['✏️ Draw my own', 'own']].forEach(([nm, pts]) => {
+    const b = document.createElement('button'); b.className = 'pill'; b.textContent = nm; b.dataset.nm = nm;
+    b.onclick = () => {
+      if (pts === 'own') { ST.mode = 'own'; ST.shape = null; ST.name = nm; }
+      else { ST.mode = 'pick'; ST.name = nm; ST.shape = pts ? pts : scale(BASE[pick(Object.keys(BASE))](), pick([2, 3])); }
+      ST.k = null; studioReset();
+    };
+    sh.appendChild(b);
+  });
+  ST.dg = DrawGrid($('sGrid'), { cols: ST.cols, rows: ST.rows, u: 32, fixed: [], onMsg: m => sMsg(m, 'info'), onChange: studioChange });
+  ST.name = 'Rectangle'; ST.shape = PRESETS[1][1]; ST.mode = 'pick'; ST.k = 2;
+  studioReset(true);
+}
+const placed = () => ST.shape ? move(ST.shape, 1 - bbox(ST.shape).minX, 1 - bbox(ST.shape).minY) : null;
+function factorOK(k) {
+  if (!ST.shape) return false;
+  const P = zero(ST.shape), b = bbox(P);
+  return onGrid(P, k) && b.w * (1 + k) + 3 <= ST.cols && b.h * k + 2 <= ST.rows;
+}
+function studioReset(keepK) {
+  if (!keepK) ST.k = ST.k && factorOK(ST.k) ? ST.k : null;
+  document.querySelectorAll('#sShapes .pill').forEach(b => b.classList.toggle('on', b.dataset.nm === ST.name));
+  const fz = $('sFactors'); fz.innerHTML = '';
+  FACTORS.forEach(([k, lab, pc]) => {
+    const b = document.createElement('button'); b.className = 'pill' + (ST.k === k ? ' on' : '');
+    b.innerHTML = `${x}${lab}<small>${pc}</small>`;
+    b.disabled = ST.mode === 'own' && !ST.shape || !factorOK(k);
+    b.title = b.disabled ? (ST.shape ? 'With this shape, this scale factor would put corners between grid points or off the grid.' : 'Draw your shape first.') : '';
+    b.onclick = () => { ST.k = k; ST.tried = false; studioReset(true); };
+    fz.appendChild(b);
+  });
+  ST.tried = false; $('sShow').classList.add('hidden');
+  ST.dg.clear(); ST.dg.st.locked = false;
+  ST.dg.setFixed(ST.shape ? [{ pts: placed(), col: 'blue', name: 'Original' }] : []);
+  ST.dg.setOverlay('');
+  sMsg('', '');
+  if (ST.mode === 'own' && !ST.shape) $('sTask').innerHTML = 'Draw your own original shape on the grid: click corners, then click the first corner again to close it.';
+  else if (!ST.k) $('sTask').innerHTML = 'Now pick a scale factor. (Greyed-out ones would put corners between grid points for this shape.)';
+  else $('sTask').innerHTML = `Draw a polygon similar to the blue one with a <b>scale factor of ${fK(ST.k)}</b>. Put it anywhere on the grid.`;
+  studioBoxes();
+}
+function studioChange(st) {
+  sMsg('', '');
+  if (ST.mode === 'own' && !ST.shape && st.closed) {
+    const pts = simplify(st.pts);
+    if (pts.length < 3) return;
+    ST.shape = zero(pts); ST.name = '✏️ Draw my own';
+    ST.k = [2, 1.5, .5, 3, 2 / 3].find(factorOK) || null;
+    studioReset(true);
+    if (!ST.k) sMsg('That shape is too big for any scale factor on this grid. Click ✏️ Draw my own to start again with a smaller shape.', 'bad');
+    return;
+  }
+  studioBoxes();
+}
+function studioBoxes() {
+  const dg = ST.dg;
+  if (!ST.box) { dg.setOverlay(ST.ghost || ''); return; }
+  dg.setOverlay((ST.ghost || '') + (ST.shape ? boxSvg(dg, placed(), '#1f4fbf') : '') + (dg.st.pts.length > 1 ? boxSvg(dg, dg.st.pts, '#5b2bb5') : ''));
+}
+function sMsg(t, c) { const m = $('sMsg'); m.className = 'smsg ' + (c || ''); m.innerHTML = t; }
+function studioCheck() {
+  const st = ST.dg.st;
+  if (!ST.shape || !ST.k) { sMsg('Pick a shape and a scale factor first.', 'info'); return; }
+  if (st.pts.length < 3) { sMsg('Place at least three corners first.', 'bad'); return; }
+  if (!st.closed) { sMsg('Close your shape: click your first corner (the gold one) again.', 'bad'); return; }
+  ST.tried = true; $('sShow').classList.remove('hidden');
+  const kk = similarK(ST.shape, st.pts);
+  if (kk != null && near(kk, ST.k, 1e-6)) {
+    const b = bbox(ST.shape);
+    sMsg(`✓ Similar! Every length is ${x}${fK(ST.k)} and every angle matches. Your box is ${f(b.w * ST.k)} by ${f(b.h * ST.k)}. Try another scale factor or shape.`, 'ok');
+    st.locked = true;
+  } else sMsg('✗ ' + drawDiag(ST.shape, st.pts, ST.k), 'bad');
+}
+function studioShow() {
+  if (!ST.shape || !ST.k) return;
+  const P = placed(), b = bbox(P), G2 = scale(zero(ST.shape), ST.k), g = bbox(G2);
+  const ox = Math.min(ST.cols - g.w - 1, b.maxX + 3), oy = 1;
+  const Q = move(G2, ox, oy), dg = ST.dg;
+  ST.ghost = `<polygon points="${Q.map(p => `${dg.X(p[0])},${dg.Y(p[1])}`).join(' ')}" fill="#dff3e6" fill-opacity=".6" stroke="#08703f" stroke-width="4" stroke-dasharray="10 7"/>` + txt(dg.X(ox + g.w / 2), dg.Y(oy + g.h) + 24, 'Correct', { fs: 20, fill: '#08703f', w: 800 });
+  studioBoxes(); ST.ghost = '';
+  sMsg(`The dashed green shape is a correct ${x}${fK(ST.k)} copy. Compare it with yours, then press Clear and draw it yourself.`, 'info');
+}
+$('sUndo').onclick = () => { ST.dg.st.locked = false; ST.dg.undo(); };
+$('sClear').onclick = () => { if (ST.mode === 'own' && ST.dg.st.pts.length === 0) { ST.shape = null; studioReset(); } else { ST.dg.st.locked = false; ST.dg.clear(); } };
+$('sBox').onclick = e => { ST.box = !ST.box; e.target.classList.toggle('on', ST.box); studioBoxes(); };
+$('sCheck').onclick = studioCheck;
+$('sShow').onclick = studioShow;
+$('studioBtn').onclick = () => { show('studio'); if (!ST.dg) studioInit(); };
+$('sBackBtn').onclick = () => { show('home'); renderHome(); };
+
+$('walkBtn').onclick = openWalk;
+$('sameBtn').onclick = () => newProblem(true);
+$('newBtn').onclick = () => newProblem(false);
+$('backBtn').onclick = () => { show('home'); renderHome(); };
+renderHome();
+renderStats();
+</script>
+</body>
+</html>
