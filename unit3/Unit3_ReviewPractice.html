@@ -191,14 +191,31 @@
   /* ── Math 9 additions: drawn figures, step diagrams, drawing grid, studio ── */
   svg.fig { display: block; }
   .vis svg.fig { margin: 0 auto; }
-  .walk ol { list-style: none; padding-left: 0; counter-reset: st; }
-  .walk li { counter-increment: st; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 12px; background: #fff; border: 2px solid #c9d5ea; border-radius: 10px; }
-  .walk li::before { content: counter(st); flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-  .walk li .stxt { flex: 1 1 300px; }
-  .walk li .sfig { flex: 0 1 auto; max-width: 100%; }
-  .walk li.final { color: var(--ok); border-color: var(--ok-line); background: var(--ok-bg); }
-  .walk li.final::before { background: var(--ok); }
-  .walk .vocab { color: var(--purple); font-weight: 700; }
+  /* walkthrough: one step per row, text left, diagram right */
+  .walk ol.steps { list-style: none; margin: 0; padding: 0; }
+  .walk ol.steps > li { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; margin: 0 0 12px; padding: 10px 12px; background: #fff; border: 2px solid #c9d5ea; border-radius: 12px; }
+  .walk ol.steps > li:last-child { margin-bottom: 0; }
+  .walk ol.steps > li.now { border-color: var(--blue-2); border-width: 3px; }
+  .walk ol.steps > li.final { border-color: var(--ok-line); border-width: 3px; background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .walk .sn { align-self: start; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-size: 19px; display: flex; align-items: center; justify-content: center; }
+  .walk li.final .sn { background: var(--ok); }
+  .walk .st { min-width: 0; }
+  .walk .sd { justify-self: end; max-width: 100%; overflow-x: auto; }
+  .walk .def { display: block; margin-top: 6px; padding: 4px 10px; border-left: 4px solid var(--purple); background: #f3eefd; color: var(--ink); font-size: 18px; font-weight: 400; border-radius: 0 6px 6px 0; }
+  .walk .def b { color: var(--purple); }
+  .vocab { color: var(--purple); font-weight: 700; }
+  .sd-calc { display: inline-flex; flex-direction: column; gap: 4px; background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 8px 16px; font-size: 24px; font-weight: 700; white-space: nowrap; color: var(--ink); }
+  .sd-calc .c { color: var(--muted); font-size: 17px; font-weight: 600; }
+  .sd-calc mark, .sd-cmp mark { display: inline-block; line-height: 1.2; background: none; color: inherit; border: 3px solid var(--ok-line); border-radius: 6px; padding: 0 5px; }
+  .sd-calc .ga, .sd-cmp .ga { color: var(--blue); }
+  .sd-calc .gb, .sd-cmp .gb { color: var(--purple); }
+  .sd-calc .q { background: #ffd75e; border: 2px solid #a86b00; border-radius: 6px; padding: 0 6px; }
+  .sd-calc .x { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 3px; }
+  .sd-cmp { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .sd-cmp > div { background: #fff; border: 3px solid var(--line); border-radius: 10px; padding: 6px 14px; text-align: center; font-size: 22px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .sd-cmp > div small { display: block; font-size: 16px; color: var(--muted); font-weight: 600; }
+  .sd-cmp > div.win { border-color: var(--ok-line); background: var(--ok-bg); }
+  .sd-cmp > div.lose { border-color: var(--bad-line); background: var(--bad-bg); }
   .help { color: var(--muted); font-size: 17px; }
 
   /* drawing grid */
@@ -323,11 +340,15 @@ const r1 = n => Math.round(n * 10) / 10;
 const f = n => String(r6(n)).replace('-', '−');
 const fr = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 // scale factor as text: decimal when it terminates nicely, otherwise a fraction
+// a multiplier as text: a decimal, or a simple fraction like 2/3; anything messier rounds to 2 places
+const kExact = k => Math.abs(k * 100 - Math.round(k * 100)) < 1e-9 || [3, 6].some(d => Math.abs(k * d - Math.round(k * d)) < 1e-9 && Math.abs(k) < 2);
 function fK(k) {
   if (Math.abs(k * 100 - Math.round(k * 100)) < 1e-9) return f(k);
-  for (let d = 2; d <= 12; d++) if (Math.abs(k * d - Math.round(k * d)) < 1e-9) return `${Math.round(k * d)}/${d}`;
+  for (const d of [3, 6]) if (Math.abs(k * d - Math.round(k * d)) < 1e-9 && Math.abs(k) < 2) return `${Math.round(k * d)}/${d}`;
   return f(Math.round(k * 100) / 100);
 }
+// "= 1.5", "= 2/3", or "≈ 3.17" when the value had to be rounded
+const eqK = (k, bold) => `${kExact(k) ? '=' : '≈'} ${bold ? `<b>${fK(k)}</b>` : fK(k)}`;
 const kHtml = k => { const s = fK(k); return s.includes('/') ? fr(...s.split('/')) : s; };
 const x = '×';
 
@@ -457,16 +478,18 @@ const Lm = (w, h, a, b) => [[0, 0], [a, 0], [a, h - b], [w, h - b], [w, h], [0, 
    opts:  { grid, mini, maxW, maxH, gap, uMax }
    ══════════════════════════════════════════════════════════════ */
 const COL = {
-  blue:   { fill: '#dbe7ff', line: '#1f4fbf' },
-  purple: { fill: '#ece3ff', line: '#5b2bb5' },
-  green:  { fill: '#dff3e6', line: '#08703f' },
-  orange: { fill: '#ffe9cc', line: '#9a4a00' },
-  gray:   { fill: '#eef1f6', line: '#4a5878' },
-  red:    { fill: '#fde8e6', line: '#b3261e' },
+  blue:   { fill: '#dbe7ff', line: '#1f4fbf', halo: '#a9c1f5' },
+  purple: { fill: '#ece3ff', line: '#5b2bb5', halo: '#cbb8f2' },
+  green:  { fill: '#dff3e6', line: '#08703f', halo: '#9fdcb5' },
+  orange: { fill: '#ffe9cc', line: '#9a4a00', halo: '#f3c58f' },
+  gray:   { fill: '#eef1f6', line: '#4a5878', halo: '#c3cde0' },
+  red:    { fill: '#fde8e6', line: '#b3261e', halo: '#f3b2ab' },
   none:   { fill: 'none',    line: '#13213f' },
   ghost:  { fill: 'none',    line: 'none' },
 };
-const HL = '#e8590c';            // highlight colour for the part a step uses (orange, 3.6:1 on white)
+/* Colour meaning (same in every walkthrough): blue = the original and its sides, purple = the image and its
+   matching sides, gold = the unknown, green = the answer, red = a mistake. A step highlights the side or
+   angle it uses with a thick line and a halo in that shape's own colour. */
 const isUnknown = t => /^(x|y|\?|[a-z])$/.test(String(t).replace(/\s*(cm|m|km|squares?)$/, ''));
 const esc = s => String(s);
 function txt(X, Y, t, o = {}) {
@@ -514,10 +537,10 @@ function fig(items, o = {}) {
     const ctr = [Q.reduce((a, q) => a + q[0], 0) / n, Q.reduce((a, q) => a + q[1], 0) / n];
     const pts = Q.map(q => `${r1(X(q[0]))},${r1(Y(q[1]))}`).join(' ');
     if (p.box) {
-      const b = bbox(Q);
-      s += `<rect x="${r1(X(b.minX))}" y="${r1(Y(b.minY))}" width="${r1(b.w * u)}" height="${r1(b.h * u)}" fill="none" stroke="${HL}" stroke-width="${lw - 1}" stroke-dasharray="8 6"/>`;
-      lab(X(b.minX + b.w / 2), Y(b.minY) - fs * .9, f(b.w), { fs, fill: HL }, 0, -1, 0);
-      lab(X(b.minX) - fs * .9, Y(b.minY + b.h / 2), f(b.h), { fs, fill: HL }, -1, 0, 0);
+      const b = bbox(Q), bc = p.boxCol || (c.line === 'none' ? '#5b2bb5' : c.line);
+      s += `<rect x="${r1(X(b.minX))}" y="${r1(Y(b.minY))}" width="${r1(b.w * u)}" height="${r1(b.h * u)}" fill="none" stroke="${bc}" stroke-width="${lw - 1}" stroke-dasharray="8 6"/>`;
+      lab(X(b.minX + b.w / 2), Y(b.minY) - fs * .9, f(b.w), { fs, fill: bc }, 0, -1, 0);
+      lab(X(b.minX) - fs * .9, Y(b.minY + b.h / 2), f(b.h), { fs, fill: bc }, -1, 0, 0);
     }
     if (p.open) s += `<polyline points="${pts}" fill="none" stroke="${c.line}" stroke-width="${lw}" stroke-linejoin="round"/>`;
     else s += `<polygon points="${pts}" fill="${c.fill}" stroke="${p.estyle ? 'none' : c.line}" stroke-width="${lw}" stroke-linejoin="round"${p.dash ? ' stroke-dasharray="10 7"' : ''}/>`;
@@ -527,7 +550,8 @@ function fig(items, o = {}) {
     });
     (hl.e || []).forEach(i => {
       const a = Q[i], b = Q[(i + 1) % n];
-      s += `<line x1="${r1(X(a[0]))}" y1="${r1(Y(a[1]))}" x2="${r1(X(b[0]))}" y2="${r1(Y(b[1]))}" stroke="${HL}" stroke-width="${lw + 5}" stroke-linecap="round" opacity=".9"/>`;
+      s += `<line x1="${r1(X(a[0]))}" y1="${r1(Y(a[1]))}" x2="${r1(X(b[0]))}" y2="${r1(Y(b[1]))}" stroke="${c.halo || c.line}" stroke-width="${lw + 12}" stroke-linecap="round"/>`;
+      s += `<line x1="${r1(X(a[0]))}" y1="${r1(Y(a[1]))}" x2="${r1(X(b[0]))}" y2="${r1(Y(b[1]))}" stroke="${c.line === 'none' ? '#13213f' : c.line}" stroke-width="${lw + 2}" stroke-linecap="round"/>`;
     });
     // corners: arcs for labelled / highlighted angles
     Q.forEach((v, i) => {
@@ -545,8 +569,8 @@ function fig(items, o = {}) {
         const mid = a1 + dl / 2; if (Math.cos(mid) * bis[0] + Math.sin(mid) * bis[1] < 0) dl -= Math.sign(dl) * 2 * Math.PI;
         let d = `M ${r1(X(v[0]))} ${r1(Y(v[1]))}`;
         for (let t = 0; t <= 16; t++) { const a = a1 + dl * t / 16; d += ` L ${r1(X(v[0]) + R * Math.cos(a))} ${r1(Y(v[1]) + R * Math.sin(a))}`; }
-        s += `<path d="${d} Z" fill="${isH ? HL : c.line}" fill-opacity="${isH ? .85 : .25}" stroke="${isH ? HL : c.line}" stroke-width="2"/>`;
-        if (ang) lab(X(v[0]) + bis[0] * fs * 2.6, Y(v[1]) + bis[1] * fs * 2.6, ang, { fs, fill: isH ? '#b3261e' : '#13213f', unknown: isUnknown(ang) }, bis[0], bis[1], 1);
+        s += `<path d="${d} Z" fill="${c.line}" fill-opacity="${isH ? .7 : .25}" stroke="${c.line}" stroke-width="${isH ? 3 : 2}"/>`;
+        if (ang) lab(X(v[0]) + bis[0] * fs * 2.6, Y(v[1]) + bis[1] * fs * 2.6, ang, { fs, fill: isH ? c.line : '#13213f', w: isH ? 800 : 700, unknown: isUnknown(ang) }, bis[0], bis[1], 1);
       }
       if (p.letters && p.letters[i]) lab(X(v[0]) - bis[0] * fs * 1.05, Y(v[1]) - bis[1] * fs * 1.05, p.letters[i], { fs, fill: c.line, w: 800 }, -bis[0], -bis[1], 2);
     });
@@ -559,7 +583,7 @@ function fig(items, o = {}) {
       const tw = String(t).length * fs * .55;
       const off = fs * .85 + 6 + Math.abs(nx) * tw / 2;
       const isH = (hl.e || []).includes(i);
-      lab(X(mx) + nx * off, Y(my) + ny * off, t, { fs, fill: isH ? '#b3261e' : '#13213f', unknown: isUnknown(t) }, nx, ny, 0);
+      lab(X(mx) + nx * off, Y(my) + ny * off, t, { fs, fill: isH ? c.line : '#13213f', w: isH ? 800 : 700, unknown: isUnknown(t) }, nx, ny, 0);
     });
     if (p.name) {
       const b = bbox(Q), bottomLab = (p.letters && p.letters.some(Boolean)) || (p.sides || []).some((t, i) => t != null && t !== '' && Math.abs(Q[i][1] - b.maxY) < 1e-6 && Math.abs(Q[(i + 1) % n][1] - b.maxY) < 1e-6);
@@ -691,14 +715,53 @@ const REVIEWS = [
   { id: 'unit', t: 'Full Unit Review', d: 'Everything, 3.1 – 3.5', ids: SECTIONS.map(s => s.id) },
 ];
 
-/* plain-language definitions used in walkthroughs */
-const V = {
-  enl: `An <span class="vocab">enlargement</span> is a bigger copy with exactly the same shape. A <span class="vocab">reduction</span> is a smaller copy with exactly the same shape.`,
-  corrS: `<span class="vocab">Corresponding sides</span> are the sides that sit in the same spot on each shape, like the top of one and the top of the other.`,
-  corrA: `<span class="vocab">Corresponding angles</span> are the angles that sit in the same corner of each shape.`,
-  sim: `Two shapes are <span class="vocab">similar</span> when every pair of corresponding angles is equal <b>and</b> every pair of corresponding sides grows by the same multiplier.`,
-  sf: `The <span class="vocab">scale factor</span> is the number you multiply each original length by to get the image length.`,
+/* ══════════════════════════════════════════════════════════════
+   WALKTHROUGH STEPS
+   A step is W(text, diagram). In step text, wrap a vocabulary word as
+   [[scale factor]] (or [[key|shown words]]): the first time it appears in
+   a walkthrough it is defined in plain words, after that it is just
+   highlighted. Colours: ga = blue (original), gb = purple (image),
+   qq = gold (the unknown), mk = green box (the answer), xx = red (a mistake).
+   ══════════════════════════════════════════════════════════════ */
+const VOCAB = {
+  'original': 'the shape you start with.',
+  'image': 'the new shape made from the original.',
+  'enlargement': 'a bigger copy with exactly the same shape. Every length is multiplied by the same number, bigger than 1.',
+  'reduction': 'a smaller copy with exactly the same shape. Every length is multiplied by the same number, between 0 and 1.',
+  'multiplier': 'the number you multiply one length by to get the other. Find it by dividing: new length ÷ old length.',
+  'corresponding sides': 'sides in the same spot on each shape, like the bottom of one and the bottom of the other.',
+  'corresponding angles': 'angles in the same corner of each shape.',
+  'similar': 'two shapes are similar when every pair of corresponding angles is equal and every pair of corresponding sides has the same multiplier.',
+  'in proportion': 'sides are in proportion when every pair of corresponding sides has the same multiplier.',
+  'scale factor': 'the number you multiply each length of the original by to get the matching length of the image.',
+  'length-to-width ratio': 'the length divided by the width. Similar rectangles give the same number.',
+  'scale': 'tells how a drawing length compares to the real length, like 1 cm = 50 m.',
+  'scale diagram': 'a drawing that is an enlargement or reduction of a real object, like a map or a floor plan.',
+  'scale bar': 'a ruler printed on a map. It shows what real distance one length on the map stands for.',
+  'bounding box': 'the smallest rectangle that fits around a shape, touching it on all four sides.',
+  'percent': 'a number out of 100. 60% means 60 out of 100, or 0.6.',
 };
+// render steps 1..n: [[word]] markup becomes a highlighted word, with its definition the first time
+function renderSteps(steps, n) {
+  const seen = new Set();
+  return `<ol class="steps">${steps.slice(0, n).map((s0, i) => {
+    const s = typeof s0 === 'string' ? { t: s0 } : s0;
+    const defs = [];
+    const txt = s.t.replace(/([\d?°%)]) ([×÷+−=]) (?=[\d−?(])/g, '$1&nbsp;$2&nbsp;').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, key, shown) => {
+      const k = key.toLowerCase();
+      if (VOCAB[k] && !seen.has(k)) { seen.add(k); defs.push(`<span class="def">📘 <b>${key[0].toUpperCase() + key.slice(1)}:</b> ${VOCAB[k]}</span>`); }
+      return `<span class="vocab">${shown || key}</span>`;
+    });
+    const cls = i === steps.length - 1 ? 'final' : (i === n - 1 ? 'now' : '');
+    return `<li class="${cls}"><span class="sn">${i + 1}</span><div class="st">${txt}${defs.join('')}</div>${s.fig ? `<div class="sd">${s.fig}</div>` : ''}</li>`;
+  }).join('')}</ol>`;
+}
+/* small calculation card beside a step: sdCalc('line 1', 'line 2') */
+const sdCalc = (...lines) => `<div class="sd-calc">${lines.map(l => `<div>${l}</div>`).join('')}</div>`;
+const ga = v => `<span class="ga">${v}</span>`, gb = v => `<span class="gb">${v}</span>`, mk = v => `<mark>${v}</mark>`;
+const qq = v => `<span class="q">${v}</span>`, xx = v => `<span class="x">${v}</span>`, cc = v => `<span class="c">${v}</span>`;
+/* side-by-side result cards: [{ top, main, sub, win|lose }] */
+const sdCmp = items => `<div class="sd-cmp">${items.map(i => `<div class="${i.win ? 'win' : i.lose ? 'lose' : ''}">${i.top ? `<small>${i.top}</small>` : ''}${i.main}${i.sub ? `<small>${i.sub}</small>` : ''}</div>`).join('')}</div>`;
 const W = (t, figure) => ({ t, fig: figure });      // one walkthrough step: text + the picture it uses
 
 /* ══════════════════════════════════════════════════════════════
@@ -721,33 +784,32 @@ G['3.1'] = {
         ans: mc2(right, [[other, `Count the squares along the same side of both shapes. The image's side is ${big ? 'longer' : 'shorter'}, so the image is ${big ? 'bigger' : 'smaller'}.`], ['Neither, they are the same size', `Count the squares along one side of each shape. They don't match, so the sizes are different.`]]),
         hint: `Pick one side of the original. Count its squares, then count the same side on the image.`,
         steps: [
-          W(V.enl),
-          W(`Count the squares along the highlighted side of the original: <b>${f(a)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [e] }, sides: only(n, e, f(a)) }], { grid: true })),
-          W(`Count the squares along the same side of the image: <b>${f(b)}</b>.`, mini([{ pts: B, col: 'purple', hl: { e: [e] }, sides: only(n, e, f(b)) }], { grid: true })),
-          W(`${f(b)} is ${big ? 'more' : 'less'} than ${f(a)}, so the image is ${big ? 'bigger' : 'smaller'}. It's <b>${right.toLowerCase()}</b>.`),
+          W(`Count the squares along the highlighted side of the [[original]]: <b>${f(a)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [e] }, sides: only(n, e, f(a)) }], { grid: true })),
+          W(`Count the squares along the same side of the [[image]]: <b>${f(b)}</b>.`, mini([{ pts: B, col: 'purple', hl: { e: [e] }, sides: only(n, e, f(b)) }], { grid: true })),
+          W(`Compare: ${f(b)} is ${big ? 'more' : 'less'} than ${f(a)}, so the image is ${big ? 'bigger' : 'smaller'}.`, sdCmp([{ top: 'original', main: ga(f(a)) }, { top: 'image', main: gb(f(b)), win: true }])),
+          W(`The image is a bigger or smaller copy with the same shape, so it's <b>${big ? 'an [[enlargement]]' : 'a [[reduction]]'}</b>.`, mini([{ pts: A, col: 'blue' }, { pts: B, col: 'green' }], { grid: true })),
         ],
       };
     },
     () => { // which one is a true enlargement?
       const kind = pick(['rect', 'rtri']); let w, h;
       do { w = ri(1, 4); h = ri(1, 4); } while (w === h || w === 2 || h === 2);
-      const mk = (a, b) => kind === 'rect' ? rect(a, b) : rtri(a, b);
+      const shp = (a, b) => kind === 'rect' ? rect(a, b) : rtri(a, b);
       const cands = shuffle([['true', 2 * w, 2 * h], ['wide', 2 * w, h], ['add', w + 2, h + 2]]);
       const L = ['A', 'B', 'C'], ti = cands.findIndex(c => c[0] === 'true');
       const why = { wide: L => `Shape ${L} got twice as wide but not twice as tall, so it's stretched. A true enlargement multiplies every length by the same number.`, add: L => `Shape ${L} had 2 squares added to every side. Adding changes the shape. A true enlargement multiplies every length.` };
-      const O = mk(w, h), wi = kind === 'rect' ? 0 : 1;
+      const O = shp(w, h), wi = kind === 'rect' ? 0 : 1;
       const hiE = kind === 'rect' ? 1 : 0; // index of a vertical side
       return {
         q: `Which shape is a true enlargement of the original, with no stretching?`,
-        vis: fig([{ pts: O, name: 'Original', col: 'blue' }, ...cands.map((c, i) => ({ pts: mk(c[1], c[2]), name: 'Shape ' + L[i], col: 'purple' }))], { grid: true }),
+        vis: fig([{ pts: O, name: 'Original', col: 'blue' }, ...cands.map((c, i) => ({ pts: shp(c[1], c[2]), name: 'Shape ' + L[i], col: 'purple' }))], { grid: true }),
         ans: mc2('Shape ' + L[ti], cands.map((c, i) => c[0] === 'true' ? null : ['Shape ' + L[i], why[c[0]](L[i])]).filter(Boolean)),
         hint: `Count the original's width and height. In a true enlargement, both get multiplied by the same number.`,
         steps: [
-          W(V.enl),
-          W(`Count the original: <b>${w}</b> wide and <b>${h}</b> tall.`, mini([{ pts: O, col: 'blue', hl: { e: [wi, hiE] }, sides: only(O.length, [wi, hiE], [w, h]) }], { grid: true })),
-          ...cands.map((c, i) => W(`Shape ${L[i]} is ${c[1]} wide and ${c[2]} tall. Width: ${w} → ${c[1]} is ${x}${fK(c[1] / w)}. Height: ${h} → ${c[2]} is ${x}${fK(c[2] / h)}. ${c[0] === 'true' ? '<b>Same multiplier.</b>' : 'Different multipliers.'}`,
-            mini([{ pts: mk(c[1], c[2]), col: c[0] === 'true' ? 'green' : 'gray', hl: { e: [wi, hiE] }, sides: only(O.length, [wi, hiE], [c[1], c[2]]) }], { grid: true }))),
-          W(`Shape ${L[ti]} is the only one where the width and height both grew ${x}2. It's the true enlargement.`),
+          W(`Count the [[original]]: <b>${w}</b> wide and <b>${h}</b> tall. A true [[enlargement]] multiplies both by the same number.`, mini([{ pts: O, col: 'blue', hl: { e: [wi, hiE] }, sides: only(O.length, [wi, hiE], [w, h]) }], { grid: true })),
+          ...cands.map((c, i) => W(`Shape ${L[i]} is ${c[1]} wide and ${c[2]} tall. Find each [[multiplier]]. Width: ${c[1]} ÷ ${w} ${eqK(c[1] / w)}. Height: ${c[2]} ÷ ${h} ${eqK(c[2] / h)}. ${c[0] === 'true' ? '<b>Same multiplier.</b>' : 'Different multipliers.'}`,
+            mini([{ pts: shp(c[1], c[2]), col: c[0] === 'true' ? 'green' : 'red', hl: { e: [wi, hiE] }, sides: only(O.length, [wi, hiE], [c[1], c[2]]) }], { grid: true }))),
+          W(`Shape ${L[ti]} is the only one where the width and height both have the multiplier ${x}2. <b>Shape ${L[ti]}</b> is the true enlargement.`, mini([{ pts: O, col: 'blue' }, { pts: shp(2 * w, 2 * h), col: 'green' }], { grid: true })),
         ],
       };
     },
@@ -764,18 +826,19 @@ G['3.1'] = {
         steps: [
           W(`Count the squares along the highlighted side of the original: <b>${f(a)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [e] }, sides: only(n, e, f(a)) }], { grid: true })),
           W(`Count the same side on the image: <b>${f(b)}</b>.`, mini([{ pts: B, col: 'purple', hl: { e: [e] }, sides: only(n, e, f(b)) }], { grid: true })),
-          W(`"How many times as long" means divide: ${f(b)} ÷ ${f(a)} = <b>${k}</b>. Each side of the image is ${k} times as long.`),
+          W(`"How many times as long" means divide the image's side by the original's side: ${f(b)} ÷ ${f(a)} = ${k}.`, sdCalc(`${gb(f(b))} ÷ ${ga(f(a))} = ${mk(k)}`, cc('image ÷ original'))),
+          W(`Each side of the image is <b>${k}</b> times as long. ${k} is the [[multiplier]].`, mini([{ pts: A, col: 'blue', hl: { e: [e] }, sides: only(n, e, f(a)) }, { pts: B, col: 'green', hl: { e: [e] }, sides: only(n, e, f(b)) }], { grid: true })),
         ],
       };
     },
     () => { // what change was made?
       const kind = pick(['rect', 'rtri']); let w, h;
       do { w = ri(1, 4); h = ri(1, 4); } while (w === h);
-      const mk = (a, b) => kind === 'rect' ? rect(a, b) : rtri(a, b);
+      const shp = (a, b) => kind === 'rect' ? rect(a, b) : rtri(a, b);
       const k = pick([2, 3]), n = pick([1, 2, 3]);
       const type = pick(['mult', 'add', 'wide', 'tall']);
       const [W2, H2] = { mult: [w * k, h * k], add: [w + n, h + n], wide: [w * k, h], tall: [w, h * k] }[type];
-      const O = mk(w, h), B = mk(W2, H2), wi = kind === 'rect' ? 0 : 1, hiE = kind === 'rect' ? 1 : 0;
+      const O = shp(w, h), B = shp(W2, H2), wi = kind === 'rect' ? 0 : 1, hiE = kind === 'rect' ? 1 : 0;
       const T = {
         mult: 'Every length was multiplied by the same number.',
         add: 'The same number of squares was added to every length.',
@@ -799,9 +862,9 @@ G['3.1'] = {
         steps: [
           W(`Count Shape A: ${w} wide, ${h} tall.`, mini([{ pts: O, col: 'blue', hl: { e: [wi, hiE] }, sides: only(O.length, [wi, hiE], [w, h]) }], { grid: true })),
           W(`Count Shape B: ${W2} wide, ${H2} tall.`, mini([{ pts: B, col: 'purple', hl: { e: [wi, hiE] }, sides: only(O.length, [wi, hiE], [W2, H2]) }], { grid: true })),
-          W(`Compare the widths: ${w} → ${W2} (${W2 === w ? 'no change' : `${x}${fK(W2 / w)}, or +${W2 - w}`}).`),
-          W(`Compare the heights: ${h} → ${H2} (${H2 === h ? 'no change' : `${x}${fK(H2 / h)}, or +${H2 - h}`}).`),
-          W(`So: <b>${T[type]}</b>${type === 'mult' ? ' Shape B is a true enlargement.' : ' Shape B is not a true enlargement of Shape A.'}`),
+          W(`Compare the widths: ${w} → ${W2}. ${W2 === w ? 'No change.' : `That is ${x}${fK(W2 / w)}, or +${W2 - w}.`}`, sdCalc(`${ga(w)} → ${gb(W2)}`, W2 === w ? cc('no change') : `${x}${fK(W2 / w)} &nbsp;or&nbsp; +${W2 - w}`)),
+          W(`Compare the heights: ${h} → ${H2}. ${H2 === h ? 'No change.' : `That is ${x}${fK(H2 / h)}, or +${H2 - h}.`}`, sdCalc(`${ga(h)} → ${gb(H2)}`, H2 === h ? cc('no change') : `${x}${fK(H2 / h)} &nbsp;or&nbsp; +${H2 - h}`)),
+          W(`So: <b>${T[type]}</b>${type === 'mult' ? ' Shape B is a true [[enlargement]].' : ' Shape B is not a true [[enlargement]] of Shape A.'}`, mini([{ pts: O, col: 'blue' }, { pts: B, col: type === 'mult' ? 'green' : 'red' }], { grid: true })),
         ],
       };
     },
@@ -818,10 +881,10 @@ G['3.1'] = {
         hint: `Find the multiplier for the width first: ${w} → ${W2}. The height must be multiplied by the same number.`,
         trap: v => near(v[0], h + n, 1e-9) ? `That's Ravi's height. Adding ${n} to both sides stretches the shape. Use the width's multiplier instead.` : (near(v[0], h * n, 1e-9) && h * n !== H ? `${x}${n} isn't the width's multiplier. ${w} → ${W2} is ${x}${fK(W2 / w)}.` : null),
         steps: [
-          W(`Ravi added. Adding the same amount to every side changes the shape, so his drawing is not a true enlargement.`, mini([{ pts: O, col: 'blue' }, { pts: R, col: 'red' }], { grid: true })),
-          W(`Find the width's multiplier: ${w} → ${W2} is ${x}${fK(W2 / w)}, because ${W2} ÷ ${w} = ${fK(W2 / w)}.`, mini([{ pts: O, col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }, { pts: rect(W2, H), col: 'green', hl: { e: [0] }, sides: [W2, null, null, null] }], { grid: true })),
+          W(`Ravi added. Adding the same amount to every side changes the shape, so his drawing is not a true [[enlargement]].`, mini([{ pts: O, col: 'blue' }, { pts: R, col: 'red' }], { grid: true })),
+          W(`Find the width's [[multiplier]]: ${W2} ÷ ${w} ${eqK(W2 / w)}. The width was multiplied by ${fK(W2 / w)}.`, mini([{ pts: O, col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }, { pts: rect(W2, H), col: 'green', hl: { e: [0] }, sides: [W2, null, null, null] }], { grid: true })),
           W(`Multiply the height by the same number: ${h} ${x} ${fK(W2 / w)} = <b>${f(H)}</b>.`, mini([{ pts: O, col: 'blue', hl: { e: [1] }, sides: [null, h, null, null] }, { pts: rect(W2, H), col: 'green', hl: { e: [1] }, sides: [null, f(H), null, null] }], { grid: true })),
-          W(`The fixed enlargement is ${W2} squares wide and <b>${f(H)} squares tall</b>.`),
+          W(`The fixed enlargement is ${W2} squares wide and <b>${f(H)} squares tall</b>.`, mini([{ pts: O, col: 'blue' }, { pts: rect(W2, H), col: 'green', sides: [W2, f(H), null, null] }], { grid: true })),
         ],
       };
     },
@@ -835,9 +898,9 @@ G['3.1'] = {
         hint: `How many times as wide is the enlargement? Multiply the height by that same number.`,
         trap: v => near(v[0], h + (W2 - w), 1e-6) ? `That adds ${f(W2 - w)} cm to the height because the width grew by ${f(W2 - w)} cm. Adding stretches the photo. Multiply instead.` : (near(v[0], h * w / W2, 1e-3) ? `Your multiplier is upside down: the enlargement is bigger, so the height should grow.` : null),
         steps: [
-          W(`Find the width's multiplier: ${f(W2)} ÷ ${w} = ${f(k)}.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [0] }, sides: [f(W2), null, null, null] }])),
+          W(`Find the width's [[multiplier]]: ${f(W2)} ÷ ${w} = ${f(k)}.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [0] }, sides: [f(W2), null, null, null] }])),
           W(`Multiply the height by the same number: ${h} ${x} ${f(k)} = <b>${f(H2)}</b>.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [1] }, sides: [null, h, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [1] }, sides: [null, f(H2), null, null] }])),
-          W(`The enlargement must be <b>${f(H2)} cm</b> tall.`),
+          W(`The enlargement must be <b>${f(H2)} cm</b> tall, so it is not stretched.`, mini([{ pts: rect(w, h), col: 'blue', sides: [w + ' cm', h + ' cm', null, null] }, { pts: rect(W2, H2), col: 'green', sides: [f(W2) + ' cm', f(H2) + ' cm', null, null] }])),
         ],
       };
     },
@@ -866,10 +929,9 @@ G['3.2'] = {
         ans,
         hint: `Compare the angles in the same corner of each triangle: bottom-left with bottom-left, and so on.`,
         steps: [
-          W(V.corrA + ` For triangles, if every pair of corresponding angles is equal, the triangles are similar.`),
-          ...['bottom-left', 'bottom-right', 'top'].map((nm, i) => W(`Compare the ${nm} angles: ${deg(pairs[i][0])} and ${deg(pairs[i][1])}. ${pairs[i][0] === pairs[i][1] ? 'Equal.' : '<b>Not equal.</b>'}`,
+          ...['bottom-left', 'bottom-right', 'top'].map((nm, i) => W(`${i === 0 ? 'Triangles are [[similar]] when every pair of [[corresponding angles]] is equal. ' : ''}Compare the ${nm} angles: ${deg(pairs[i][0])} and ${deg(pairs[i][1])}. ${pairs[i][0] === pairs[i][1] ? 'Equal.' : '<b>Not equal.</b>'}`,
             mini([{ pts: T1, col: 'blue', angs: only(3, i, g1[i]), hl: { a: [i] } }, { pts: T2, col: 'purple', angs: only(3, i, g2[i]), hl: { a: [i] } }]))),
-          W(sim ? `All three pairs match, so the triangles are <b>similar</b>.` : `One pair doesn't match, so the triangles are <b>not similar</b>.`),
+          W(sim ? `All three pairs match, so the triangles are <b>similar</b>.` : `One pair doesn't match, so the triangles are <b>not similar</b>.`, sdCmp(pairs.map(([p1, p2], i) => ({ top: ['bottom-left', 'bottom-right', 'top'][i], main: p1 === p2 ? `${deg(p1)} = ${deg(p2)}` : `${deg(p1)} ≠ ${deg(p2)}`, win: p1 === p2, lose: p1 !== p2 })))),
         ],
       };
     },
@@ -888,11 +950,10 @@ G['3.2'] = {
         ans,
         hint: `All rectangles have 90° angles, so check the sides. Divide each side of Q by the matching side of P.`,
         steps: [
-          W(V.sim),
-          W(`The angles are all 90° in both, so the angles match. Now the sides decide it.`, mini([{ pts: rect(w, h), col: 'blue', angs: ['90°', null, null, null] }, { pts: rect(W2, H2), col: 'purple', angs: ['90°', null, null, null] }])),
-          W(`Lengths: ${f(W2)} ÷ ${w} = <b>${fK(W2 / w)}</b>.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [0] }, sides: [f(W2), null, null, null] }])),
-          W(`Widths: ${f(H2)} ÷ ${h} = <b>${fK(H2 / h)}</b>.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [1] }, sides: [null, h, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [1] }, sides: [null, f(H2), null, null] }])),
-          W(sim ? `Same multiplier for both, so P and Q are <b>similar</b>.` : `The multipliers are different, so P and Q are <b>not similar</b>. Q is stretched.`),
+          W(`Shapes are [[similar]] when the angles match and the sides are [[in proportion]]. Every angle is 90° in both rectangles, so the angles match. Now the sides decide it.`, mini([{ pts: rect(w, h), col: 'blue', angs: ['90°', null, null, null] }, { pts: rect(W2, H2), col: 'purple', angs: ['90°', null, null, null] }])),
+          W(`Find the [[multiplier]] for the lengths: ${f(W2)} ÷ ${w} ${eqK(W2 / w, 1)}.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [0] }, sides: [f(W2), null, null, null] }])),
+          W(`Find the multiplier for the widths: ${f(H2)} ÷ ${h} ${eqK(H2 / h, 1)}.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [1] }, sides: [null, h, null, null] }, { pts: rect(W2, H2), col: 'purple', hl: { e: [1] }, sides: [null, f(H2), null, null] }])),
+          W(sim ? `Same multiplier for both, so P and Q are <b>similar</b>.` : `The multipliers are different, so P and Q are <b>not similar</b>. Q is stretched.`, sdCmp([{ top: 'lengths', main: `${x}${fK(W2 / w)}`, win: sim, lose: !sim }, { top: 'widths', main: `${x}${fK(H2 / h)}`, win: sim, lose: !sim }])),
         ],
       };
     },
@@ -916,10 +977,9 @@ G['3.2'] = {
         ans: mc2('Triangle ' + L[oi], tris.map((t, i) => t.sim ? ['Triangle ' + L[i], `Triangle ${L[i]} fits: ${i === ri_ ? `the others are each a single multiple of it` : `every side is ${x}${fK(t.k / ref.k)} Triangle ${L[ri_]}'s matching side`}.`] : null).filter(Boolean)),
         hint: `Pick one triangle. For each other triangle, divide each side by the matching side of the one you picked. Similar triangles give the same answer all three times.`,
         steps: [
-          W(V.corrS + ` Match bottom with bottom, left with left, right with right.`),
-          ...tris.map((t, i) => i === ri_ ? null : W(`Triangle ${L[i]} ÷ Triangle ${L[ri_]}: ${t.s.map((v, j) => `${f(v)} ÷ ${f(ref.s[j])} = ${ratios(t)[j]}`).join(', ')}. ${t.sim ? 'All the same.' : '<b>Not all the same.</b>'}`,
-            mini([{ pts: pts(ref), col: 'blue', sides: lab(ref) }, { pts: pts(t), col: t.sim ? 'green' : 'red', sides: lab(t) }], { maxW: 420 }))).filter(Boolean),
-          W(`Triangle ${L[oi]} is the odd one out. Its sides don't all grow by the same multiplier.`),
+          ...tris.filter(t => t !== ref).map((t, z) => { const i = tris.indexOf(t); return W(`${z === 0 ? `Compare each triangle with Triangle ${L[ri_]}, matching [[corresponding sides]]: bottom with bottom, left with left, right with right. ` : ''}Triangle ${L[i]} ÷ Triangle ${L[ri_]}: ${t.s.map((v, j) => `${f(v)} ÷ ${f(ref.s[j])} ${eqK(v / ref.s[j])}`).join(', ')}. ${t.sim ? 'All the same.' : '<b>Not all the same.</b>'}`,
+            mini([{ pts: pts(ref), col: 'blue', sides: lab(ref) }, { pts: pts(t), col: t.sim ? 'purple' : 'red', sides: lab(t) }], { maxW: 420 })); }),
+          W(`<b>Triangle ${L[oi]}</b> is the odd one out. Its sides don't all have the same [[multiplier]].`, sdCmp(tris.filter(t => t !== ref).map(t => ({ top: 'Triangle ' + L[tris.indexOf(t)], main: ratios(t).map(r => x + r).join(' '), win: t.sim, lose: !t.sim })))),
         ],
       };
     },
@@ -928,17 +988,16 @@ G['3.2'] = {
       const d = w * k - w;
       const C = shuffle([['true', w * k, h * k], ['add', w + d, h + d], ['wide', w * k, h]]).filter(c => c[2] > 0);
       const L = ['A', 'B', 'C'], ti = C.findIndex(c => c[0] === 'true');
-      const why = (c, l) => `Rectangle ${l}: ${f(c[1])} ÷ ${f(c[2])} = ${fK(c[1] / c[2])}, but P's length ÷ width is ${fK(w / h)}. ${c[0] === 'add' ? `Changing both sides by the same ${f(Math.abs(d))} cm changes the shape.` : 'Only the length changed, so it is stretched.'}`;
+      const why = (c, l) => `Rectangle ${l}: ${f(c[1])} ÷ ${f(c[2])} ${eqK(c[1] / c[2])}, but P's length ÷ width is ${fK(w / h)}. ${c[0] === 'add' ? `Changing both sides by the same ${f(Math.abs(d))} cm changes the shape.` : 'Only the length changed, so it is stretched.'}`;
       return {
         q: `Which rectangle is similar to rectangle P?`,
         vis: fig([{ pts: rect(w, h), name: 'P', col: 'blue', sides: [w + ' cm', h + ' cm', null, null] }, ...C.map((c, i) => ({ pts: rect(c[1], c[2]), name: L[i], col: 'purple', sides: [f(c[1]) + ' cm', f(c[2]) + ' cm', null, null] }))]),
         ans: mc2('Rectangle ' + L[ti], C.map((c, i) => c[0] === 'true' ? null : ['Rectangle ' + L[i], why(c, L[i])]).filter(Boolean)),
         hint: `In similar rectangles, length ÷ width is the same number. Work it out for P, then for each choice.`,
         steps: [
-          W(`Similar rectangles have the same <span class="vocab">length-to-width ratio</span>: the length divided by the width gives the same number.`),
-          W(`For P: ${w} ÷ ${h} = <b>${fK(w / h)}</b>.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [0, 1] }, sides: [w, h, null, null] }])),
-          ...C.map((c, i) => W(`Rectangle ${L[i]}: ${f(c[1])} ÷ ${f(c[2])} = ${fK(c[1] / c[2])}. ${c[0] === 'true' ? '<b>Matches.</b>' : 'Doesn\'t match.'}`, mini([{ pts: rect(c[1], c[2]), col: c[0] === 'true' ? 'green' : 'gray', hl: { e: [0, 1] }, sides: [f(c[1]), f(c[2]), null, null] }]))),
-          W(`Rectangle ${L[ti]} is similar to P.`),
+          W(`[[Similar]] rectangles have the same [[length-to-width ratio]]. For P: ${w} ÷ ${h} ${eqK(w / h, 1)}.`, mini([{ pts: rect(w, h), col: 'blue', hl: { e: [0, 1] }, sides: [w, h, null, null] }])),
+          ...C.map((c, i) => W(`Rectangle ${L[i]}: ${f(c[1])} ÷ ${f(c[2])} ${eqK(c[1] / c[2])}. ${c[0] === 'true' ? '<b>Matches.</b>' : 'Doesn\'t match.'}`, mini([{ pts: rect(c[1], c[2]), col: c[0] === 'true' ? 'green' : 'red', hl: { e: [0, 1] }, sides: [f(c[1]), f(c[2]), null, null] }]))),
+          W(`<b>Rectangle ${L[ti]}</b> is similar to P.`, sdCmp([{ top: 'P', main: ga(fK(w / h)) }, ...C.map((c, i) => ({ top: 'Rectangle ' + L[i], main: fK(c[1] / c[2]), win: c[0] === 'true', lose: c[0] !== 'true' }))])),
         ],
       };
     },
@@ -960,10 +1019,9 @@ G['3.2'] = {
         ans,
         hint: `Similar shapes need <b>both</b>: every side with the same multiplier, <b>and</b> equal corresponding angles. Check each one.`,
         steps: [
-          W(V.sim),
-          W(`Sides: ${f(a * k)} ÷ ${f(a)} = 2 and ${f(b * k)} ÷ ${f(b)} = 2. The sides are in proportion.`, mini([{ pts: S1, col: 'blue', hl: { e: [0, 1] }, sides: [f(a), f(b), null, null] }, { pts: S2, col: 'purple', hl: { e: [0, 1] }, sides: [f(a * k), f(b * k), null, null] }])),
+          W(`Shapes are [[similar]] only if the sides are [[in proportion]] <b>and</b> the [[corresponding angles]] are equal. Check the sides: ${f(a * k)} ÷ ${f(a)} = 2 and ${f(b * k)} ÷ ${f(b)} = 2. The sides are in proportion.`, mini([{ pts: S1, col: 'blue', hl: { e: [0, 1] }, sides: [f(a), f(b), null, null] }, { pts: S2, col: 'purple', hl: { e: [0, 1] }, sides: [f(a * k), f(b * k), null, null] }])),
           W(`Angles: bottom-left is ${deg(t1)} in one and ${deg(t2)} in the other. ${sim ? 'Equal.' : '<b>Not equal.</b>'}`, mini([{ pts: S1, col: 'blue', hl: { a: [0] }, angs: [deg(t1), null, null, null] }, { pts: S2, col: 'purple', hl: { a: [0] }, angs: [deg(t2), null, null, null] }])),
-          W(sim ? `Both tests pass, so the shapes are <b>similar</b>.` : `The angles fail, so the shapes are <b>not similar</b>, even though the sides are in proportion.`),
+          W(sim ? `Both tests pass, so the shapes are <b>similar</b>.` : `The angles fail, so the shapes are <b>not similar</b>, even though the sides are in proportion.`, sdCmp([{ top: 'sides', main: 'all ×2', win: true }, { top: 'angles', main: sim ? `${deg(t1)} = ${deg(t2)}` : `${deg(t1)} ≠ ${deg(t2)}`, win: sim, lose: !sim }])),
         ],
       };
     },
@@ -985,10 +1043,9 @@ G['3.2'] = {
           ['No. GHIJKL is too big to be similar.', 'Size isn\'t the problem. Check the two pairs of sides Maya skipped.']]),
         hint: `Maya only checked four of the six pairs of corresponding sides. Check the other two.`,
         steps: [
-          W(V.sim + ` That means <b>all six</b> pairs of sides, not just some.`),
-          W(`Check ${nm(L1, 0)} and ${nm(L2, 0)}: ${l1[0]} : ${l2[0]}. Is that 1 : 2? ${l1[0]} ${x} 2 = ${f(2 * +l1[0])}, not ${l2[0]}. <b>No.</b>`, mini([{ pts: S1, col: 'blue', hl: { e: [0] }, sides: only(6, 0, l1[0]) }, { pts: S2, col: 'purple', hl: { e: [0] }, sides: only(6, 0, l2[0]) }])),
+          W(`For shapes to be [[similar]], <b>all six</b> pairs of [[corresponding sides]] need the same ratio, not just some. Maya skipped two. Check ${nm(L1, 0)} and ${nm(L2, 0)}: ${l1[0]} : ${l2[0]}. Is that 1 : 2? ${l1[0]} ${x} 2 = ${f(2 * +l1[0])}, not ${l2[0]}. <b>No.</b>`, mini([{ pts: S1, col: 'blue', hl: { e: [0] }, sides: only(6, 0, l1[0]) }, { pts: S2, col: 'purple', hl: { e: [0] }, sides: only(6, 0, l2[0]) }])),
           W(`Check ${nm(L1, 2)} and ${nm(L2, 2)}: ${l1[2]} : ${l2[2]}. ${l1[2]} ${x} 2 = ${f(2 * +l1[2])}, not ${l2[2]}. <b>No.</b>`, mini([{ pts: S1, col: 'blue', hl: { e: [2] }, sides: only(6, 2, l1[2]) }, { pts: S2, col: 'purple', hl: { e: [2] }, sides: only(6, 2, l2[2]) }])),
-          W(`Maya is not right. One mismatched pair is enough to show the shapes are <b>not similar</b>.`),
+          W(`Maya is not right. One mismatched pair is enough to show the shapes are <b>not similar</b>.`, sdCmp([{ top: `${nm(L1, 0)} : ${nm(L2, 0)}`, main: `${l1[0]} : ${l2[0]}`, lose: true }, { top: `${nm(L1, 2)} : ${nm(L2, 2)}`, main: `${l1[2]} : ${l2[2]}`, lose: true }])),
         ],
       };
     },
@@ -1009,7 +1066,7 @@ G['3.2'] = {
           W(`Triangle 1's missing angle: 180° − ${deg(A)} − ${deg(B)} = <b>${deg(C)}</b>.`, mini([{ pts: T1, col: 'blue', angs: [deg(A), deg(B), deg(C)], hl: { a: [2] } }])),
           W(`Triangle 2's missing angle: 180° − ${deg(B)} − ${deg(C2)} = <b>${deg(A2)}</b>.`, mini([{ pts: T2, col: 'purple', angs: [deg(A2), deg(B), deg(C2)], hl: { a: [0] } }])),
           W(`Compare corner by corner: ${deg(A)} and ${deg(A2)}, ${deg(B)} and ${deg(B)}, ${deg(C)} and ${deg(C2)}.`, mini([{ pts: T1, col: 'blue', angs: [deg(A), deg(B), deg(C)] }, { pts: T2, col: 'purple', angs: [deg(A2), deg(B), deg(C2)] }])),
-          W(sim ? `All three pairs match, so the triangles are <b>similar</b>.` : `${deg(A)} ≠ ${deg(A2)}, so the triangles are <b>not similar</b>.`),
+          W(sim ? `All three pairs of [[corresponding angles]] match, so the triangles are <b>[[similar]]</b>.` : `${deg(A)} ≠ ${deg(A2)}, so the triangles are <b>not [[similar]]</b>.`, sdCmp([[A, A2], [B, B], [C, C2]].map(([p1, p2]) => ({ main: p1 === p2 ? `${deg(p1)} = ${deg(p2)}` : `${deg(p1)} ≠ ${deg(p2)}`, win: p1 === p2, lose: p1 !== p2 })))),
         ],
       };
     },
@@ -1019,11 +1076,12 @@ G['3.2'] = {
 /* ───────── 3.3 Scale Factors ───────── */
 const TRI = [[4, 3, 3], [3, 4, 4], [6, 4, 5], [5, 4, 6], [4, 5, 3], [6, 5, 4]];   // [base, right, left]
 const triL = s => triSSS(s[0], s[2], s[1]);
+const theN = n => /^Triangle/.test(n) ? n : 'the ' + n;
 const sfSteps = (A, B, i, a, b, k, nA = 'original', nB = 'image', grid = false) => [
-  W(V.sf),
-  W(`Find a pair of corresponding sides. The ${nA}'s side is <b>${f(a)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [i] }, sides: only(A.length, i, f(a)) }], { grid })),
-  W(`The matching side on the ${nB} is <b>${f(b)}</b>.`, mini([{ pts: B, col: 'purple', hl: { e: [i] }, sides: only(B.length, i, f(b)) }], { grid })),
-  W(`Divide the ${nB}'s side by the ${nA}'s side: ${f(b)} ÷ ${f(a)} = <b>${fK(k)}</b>.${k < 1 ? ' It is less than 1, which fits: the ' + nB + ' is smaller.' : ''}`),
+  W(`The [[scale factor]] compares a pair of [[corresponding sides]]. ${theN(nA)[0].toUpperCase() + theN(nA).slice(1)}'s side is <b>${f(a)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [i] }, sides: only(A.length, i, f(a)) }], { grid })),
+  W(`The matching side on ${theN(nB)} is <b>${f(b)}</b>.`, mini([{ pts: B, col: 'purple', hl: { e: [i] }, sides: only(B.length, i, f(b)) }], { grid })),
+  W(`Divide ${theN(nB)}'s side by ${theN(nA)}'s side: ${f(b)} ÷ ${f(a)} ${eqK(k)}.${k < 1 ? ` It is less than 1, which fits: ${theN(nB)} is smaller.` : ''}`, sdCalc(`${gb(f(b))} ÷ ${ga(f(a))} ${eqK(k).replace(fK(k), mk(fK(k)))}`, cc(`${nB} ÷ ${nA}`))),
+  W(`The scale factor from ${theN(nA)} to ${theN(nB)} is <b>${fK(k)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [i] }, sides: only(A.length, i, f(a)) }, { pts: B, col: 'green', hl: { e: [i] }, sides: only(B.length, i, f(b)) }], { grid })),
 ];
 const sfTrap = (a, b, k, nB = 'image') => v => near(v[0], Math.abs(b - a), 1e-6) && Math.abs(b - a) !== k ? `${f(Math.abs(b - a))} is the <i>difference</i> between the sides. A scale factor is a multiplier, so divide.` :
   (near(v[0], 1 / k, 1e-4) ? `That's upside down. The scale factor from the original to the ${nB} is ${nB} ÷ original.` : null);
@@ -1064,7 +1122,7 @@ G['3.3'] = {
       };
     },
     () => { // find a missing side
-      const s = pick(TRI).map(v => v * pick([1, 2])), k = pick([1.5, 2, 2.5, .5]), q = pick([1, 2]), A = triL(s), B = scale(A, k);
+      const m2 = pick([1, 2]), s = pick(TRI).map(v => v * m2), k = pick([1.5, 2, 2.5, .5]), q = pick([1, 2]), A = triL(s), B = scale(A, k);
       const xv = s[q] * k, other = 3 - q;
       const lb = only(3, [0, q], [f(s[0] * k), 'x']);
       return {
@@ -1076,10 +1134,10 @@ G['3.3'] = {
           (near(v[0], s[other] * k, 1e-6) && s[other] !== s[q] ? `Right scale factor, wrong side. Use the original side in the same spot as x.` :
           (near(v[0], s[q] / k, 1e-6) ? `You divided by the scale factor. Original → image means multiply.` : null)),
         steps: [
-          W(V.corrS),
-          W(`The bottom sides are a pair you know: ${f(s[0])} and ${f(s[0] * k)}. Scale factor: ${f(s[0] * k)} ÷ ${f(s[0])} = <b>${fK(k)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: only(3, 0, f(s[0])) }, { pts: B, col: 'purple', hl: { e: [0] }, sides: only(3, 0, f(s[0] * k)) }])),
+          W(`The bottom sides are a pair of [[corresponding sides]] where you know both lengths: ${f(s[0])} and ${f(s[0] * k)}. [[Scale factor]]: ${f(s[0] * k)} ÷ ${f(s[0])} ${eqK(k, 1)}.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: only(3, 0, f(s[0])) }, { pts: B, col: 'purple', hl: { e: [0] }, sides: only(3, 0, f(s[0] * k)) }])),
           W(`Find the original side in the same spot as x: <b>${f(s[q])}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [q] }, sides: only(3, q, f(s[q])) }, { pts: B, col: 'purple', hl: { e: [q] }, sides: only(3, q, 'x') }])),
-          W(`Multiply it by the scale factor: ${f(s[q])} ${x} ${fK(k)} = <b>${f(xv)}</b>. So x = ${f(xv)} cm.`),
+          W(`Multiply it by the scale factor: ${f(s[q])} ${x} ${fK(k)} = ${f(xv)}.`, sdCalc(`${ga(f(s[q]))} ${x} ${fK(k)} = ${mk(f(xv))}`, cc('original side × scale factor'))),
+          W(`So <b>x = ${f(xv)} cm</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [q] }, sides: only(3, q, f(s[q])) }, { pts: B, col: 'green', hl: { e: [q] }, sides: only(3, q, f(xv)) }])),
         ],
       };
     },
@@ -1094,10 +1152,10 @@ G['3.3'] = {
         hint: `${P}% as a decimal is ${f(k)}. Multiply the matching side of A by it.`,
         trap: v => near(v[0], w + P, 1e-6) ? `You added ${P}. ${P}% means "multiply by ${f(k)}".` : (near(v[0], w / k, 1e-3) ? `You divided. To go from A to B, multiply by the scale factor.` : null),
         steps: [
-          W(V.sf + ` Here it's written as a percent.`),
-          W(`Change ${P}% to a decimal: ${P} ÷ 100 = <b>${f(k)}</b>.`),
+          W(`The [[scale factor]] is written as a [[percent]]. Change ${P}% to a decimal: ${P} ÷ 100 = <b>${f(k)}</b>.`, sdCalc(`${P}% = ${P} ÷ 100 = ${mk(f(k))}`)),
           W(`The top of A is <b>${w}</b> cm.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }])),
-          W(`Multiply: ${w} ${x} ${f(k)} = <b>${f(ans)}</b>. The top of B is ${f(ans)} cm.`, mini([{ pts: B, col: 'purple', hl: { e: [0] }, sides: [f(ans), null, null, null] }])),
+          W(`Multiply by the scale factor: ${w} ${x} ${f(k)} = ${f(ans)}.`, sdCalc(`${ga(w)} ${x} ${f(k)} = ${mk(f(ans))}`)),
+          W(`The top of B is <b>${f(ans)} cm</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: [w, null, null, null] }, { pts: B, col: 'green', hl: { e: [0] }, sides: [f(ans), null, null, null] }])),
         ],
       };
     },
@@ -1107,16 +1165,17 @@ G['3.3'] = {
       const [Bg, sm] = pick([[10, 4], [12, 9], [15, 6], [8, 6], [20, 8], [10, 6], [16, 12]]);
       const s = pick(TRI), A = scale(triL(s), Bg / s[0]), B = scale(A, sm / Bg), k = sm / Bg;
       return {
-        q: `Jordan says the scale factor from the <b>large</b> triangle to the <b>small</b> triangle is ${fK(Bg / sm)}, because ${Bg} ÷ ${sm} = ${fK(Bg / sm)}. Is Jordan right? <b>Fix it:</b> what is the correct scale factor?`,
+        q: `Jordan says the scale factor from the <b>large</b> triangle to the <b>small</b> triangle is ${fK(Bg / sm)}, because ${Bg} ÷ ${sm} ${eqK(Bg / sm)}. Is Jordan right? <b>Fix it:</b> what is the correct scale factor?`,
         vis: fig([{ pts: A, name: 'Large', col: 'blue', sides: [Bg + ' cm', null, null] }, { pts: B, name: 'Small', col: 'purple', sides: [sm + ' cm', null, null] }]),
         ans: sf(k), help: SFHELP,
         hint: `Scale factor = new length ÷ original length. Here the original is the large triangle and the new one is the small triangle.`,
         trap: v => near(v[0], Bg / sm, 1e-4) ? `That's Jordan's answer. A reduction can't have a scale factor bigger than 1. Divide small by large.` : (near(v[0], Bg - sm, 1e-9) ? `That's the difference between the sides. Divide instead.` : null),
         steps: [
-          W(`Jordan divided the wrong way. Going from large to small is a reduction, so the scale factor must be <b>less than 1</b>. ${fK(Bg / sm)} is too big.`),
-          W(`The original is the large triangle: <b>${Bg}</b> cm.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: [Bg, null, null] }])),
+          W(`Jordan divided the wrong way. Going from large to small is a [[reduction]], so the [[scale factor]] must be <b>less than 1</b>. ${fK(Bg / sm)} is too big.`, sdCalc(`${xx(`${Bg} ÷ ${sm}`)} ${eqK(Bg / sm)}`, cc('bigger than 1: wrong way round'))),
+          W(`The [[original]] is the large triangle: <b>${Bg}</b> cm.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: [Bg, null, null] }])),
           W(`The new one is the small triangle: <b>${sm}</b> cm.`, mini([{ pts: B, col: 'purple', hl: { e: [0] }, sides: [sm, null, null] }])),
-          W(`New ÷ original: ${sm} ÷ ${Bg} = <b>${fK(k)}</b>${Math.abs(k * 100 - Math.round(k * 100)) < 1e-9 ? ` (or ${f(k * 100)}%)` : ''}.`),
+          W(`New ÷ original: ${sm} ÷ ${Bg} ${eqK(k)}.`, sdCalc(`${gb(sm)} ÷ ${ga(Bg)} ${eqK(k).replace(fK(k), mk(fK(k)))}`, cc('small ÷ large'))),
+          W(`The correct scale factor is <b>${fK(k)}</b>${Math.abs(k * 100 - Math.round(k * 100)) < 1e-9 ? ` (or ${f(k * 100)}%)` : ''}. It is less than 1, as a reduction should be.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: [Bg, null, null] }, { pts: B, col: 'green', hl: { e: [0] }, sides: [sm, null, null] }])),
         ],
       };
     },
@@ -1127,13 +1186,13 @@ G['3.3'] = {
       const T = shuffle(['Aspen', 'Birchwood', 'Cedar Lake', 'Elk Point', 'Fox Creek', 'Pine Ridge']);
       const pxcm = 72, X0 = 70, Wd = Math.max(780, X0 + d * pxcm + 90);
       const map = (hl, small) => {
-        const H1 = HL;
+        const H1 = '#1f4fbf';
         let m = `<svg class="fig" viewBox="0 0 ${Wd} 300" width="${small ? 380 : Wd}" style="max-width:100%;height:auto" role="img">`;
         m += `<rect x="4" y="4" width="${Wd - 8}" height="292" rx="14" fill="#eef7ea" stroke="#6f86b0" stroke-width="3"/>`;
         m += `<path d="M ${Wd - 230} 215 q 60 -30 140 -5 q 50 25 0 55 q -80 20 -140 -10 z" fill="#cfe3fb" stroke="#2d6be4" stroke-width="2"/>`;
         m += `<line x1="${X0}" y1="130" x2="${X0 + d * pxcm}" y2="130" stroke="${hl === 'line' ? H1 : '#13213f'}" stroke-width="${hl === 'line' ? 9 : 4}" stroke-dasharray="${hl === 'line' ? '0' : '10 8'}"/>`;
         [[X0, T[0]], [X0 + d * pxcm, T[1]]].forEach(([px, nm]) => { m += `<circle cx="${px}" cy="130" r="10" fill="#b3261e" stroke="#fff" stroke-width="3"/>` + txt(px, 98, nm, { fs: 20 }); });
-        m += txt(X0 + d * pxcm / 2, 160, `${d} cm on the map`, { fs: 20, fill: hl === 'line' ? '#b3261e' : '#1f4fbf' });
+        m += txt(X0 + d * pxcm / 2, 160, `${d} cm on the map`, { fs: 20, fill: '#1f4fbf', w: hl === 'line' ? 800 : 700 });
         const by = 240;
         if (hl === 'bar') m += `<rect x="${X0 - 8}" y="${by - 36}" width="${bc * pxcm + 16}" height="58" rx="8" fill="none" stroke="${H1}" stroke-width="5"/>`;
         for (let i = 0; i < bc * 2; i++) m += `<rect x="${X0 + i * pxcm / 2}" y="${by}" width="${pxcm / 2}" height="14" fill="${i % 2 ? '#fff' : '#13213f'}" stroke="#13213f" stroke-width="2"/>`;
@@ -1149,7 +1208,7 @@ G['3.3'] = {
         hint: `The scale bar says ${bc} cm stands for ${bk} km. How many ${bc === 1 ? '1 cm pieces' : `${bc} cm pieces`} fit into ${d} cm?`,
         trap: v => near(v[0], d * bk, 1e-6) && bc !== 1 ? `That treats 1 cm as ${bk} km. The bar says <b>${bc}</b> cm = ${bk} km.` : (near(v[0], d + bk, 1e-6) ? `You added. A map scale multiplies every distance by the same amount.` : null),
         steps: [
-          W(`A <span class="vocab">scale bar</span> tells you what a map length stands for in real life. This one says ${bc} cm on the map = ${bk} km.`, map('bar', true)),
+          W(`A map is a [[scale diagram]]. Its [[scale bar]] says ${bc} cm on the map = ${bk} km.`, map('bar', true)),
           ...(bc === 1 ? [] : [W(`Find what 1 cm stands for: ${bk} ÷ ${bc} = <b>${f(bk / bc)} km</b>.`, map('bar', true))]),
           W(`Multiply by the map distance: ${d} ${x} ${f(bk / bc)} = <b>${f(real)} km</b>.`, map('line', true)),
         ],
@@ -1167,10 +1226,10 @@ G['3.3'] = {
         trap: v => ((near(v[0], s[1] - d, 1e-6) && !near(v[0], xv, 1e-6)) || (near(v[1], s[2] - d, 1e-6) && !near(v[1], yv, 1e-6))) ? `You ${d > 0 ? 'subtracted' : 'added'} ${f(Math.abs(d))} cm because the bottom side changed by that much. Similar shapes use a multiplier: find bottom ÷ bottom.` :
           (near(v[0], s[1] / k, 1e-4) ? `You divided by the scale factor. Original → image means multiply.` : null),
         steps: [
-          W(`Scale factor from the bottom sides: ${f(s[0] * k)} ÷ ${s[0]} = <b>${kHtml(k)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: only(3, 0, s[0]) }, { pts: B, col: 'purple', hl: { e: [0] }, sides: only(3, 0, f(s[0] * k)) }])),
+          W(`[[Scale factor]] from the bottom sides, a pair of [[corresponding sides]]: ${f(s[0] * k)} ÷ ${s[0]} = <b>${kHtml(k)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [0] }, sides: only(3, 0, s[0]) }, { pts: B, col: 'purple', hl: { e: [0] }, sides: only(3, 0, f(s[0] * k)) }])),
           W(`x matches the original's right side, ${s[1]}: ${s[1]} ${x} ${kHtml(k)} = <b>${f(xv)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [1] }, sides: only(3, 1, s[1]) }, { pts: B, col: 'purple', hl: { e: [1] }, sides: only(3, 1, 'x') }])),
           W(`y matches the original's left side, ${s[2]}: ${s[2]} ${x} ${kHtml(k)} = <b>${f(yv)}</b>.`, mini([{ pts: A, col: 'blue', hl: { e: [2] }, sides: only(3, 2, s[2]) }, { pts: B, col: 'purple', hl: { e: [2] }, sides: only(3, 2, 'y') }])),
-          W(`So x = ${f(xv)} cm and y = ${f(yv)} cm.`),
+          W(`So <b>x = ${f(xv)} cm</b> and <b>y = ${f(yv)} cm</b>.`, mini([{ pts: A, col: 'blue', sides: s.map(f) }, { pts: B, col: 'green', sides: [f(s[0] * k), f(xv), f(yv)] }])),
         ],
       };
     },
@@ -1184,10 +1243,10 @@ function drawSteps(A, k) {
   let i = A.findIndex(p => p[0] !== b.minX && p[0] !== b.maxX); if (i < 0) i = A.findIndex(p => p[1] !== b.minY && p[1] !== b.maxY); if (i < 0) i = 1;
   const rx = A[i][0] - b.minX, ry = A[i][1] - b.minY;
   return [
-    W(`Draw a box around the original, touching its corners. It is <b>${f(b.w)}</b> squares wide and <b>${f(b.h)}</b> tall.`, mini([{ pts: A, col: 'blue', box: true }], { grid: true })),
-    W(`Multiply both by ${fK(k)}: ${f(b.w)} ${x} ${fK(k)} = <b>${f(Wd)}</b> wide, ${f(b.h)} ${x} ${fK(k)} = <b>${f(Ht)}</b> tall. Draw that box.`, mini([{ pts: Bk, col: 'ghost', box: true }], { grid: true })),
+    W(`Draw a [[bounding box]] around the [[original]]. It is <b>${f(b.w)}</b> squares wide and <b>${f(b.h)}</b> tall.`, mini([{ pts: A, col: 'blue', box: true }], { grid: true })),
+    W(`Multiply both by the [[scale factor]], ${fK(k)}: ${f(b.w)} ${x} ${fK(k)} = <b>${f(Wd)}</b> wide, ${f(b.h)} ${x} ${fK(k)} = <b>${f(Ht)}</b> tall. Draw that box.`, mini([{ pts: Bk, col: 'ghost', box: true }], { grid: true })),
     W(`Place each corner the same way. The highlighted corner is ${f(rx)} right and ${f(ry)} down inside the original box, so in the new box it goes ${f(rx * k)} right and ${f(ry * k)} down.`, mini([{ pts: A, col: 'blue', box: true, hl: { a: [i] } }, { pts: Bk, col: 'purple', box: true, hl: { a: [i] } }], { grid: true, maxW: 420 })),
-    W(`Join the corners in order. Every side is ${fK(k)} times as long and every angle matches, so the shapes are similar.`, mini([{ pts: Bk, col: 'green' }], { grid: true })),
+    W(`Join the corners in order. Every side is ${fK(k)} times as long and every angle matches, so the shapes are [[similar]].`, mini([{ pts: Bk, col: 'green' }], { grid: true })),
   ];
 }
 const drawQ = (A, k, extra = '') => ({
@@ -1210,9 +1269,10 @@ G['3.4'] = {
         hint: `The original's box is ${b.w} by ${b.h}. Every length in the enlargement is ${k} times as long.`,
         trap: v => near(v[0], b.w + k, 1e-9) && near(v[1], b.h + k, 1e-9) && k !== 2 ? `You added ${k}. Multiply each length by ${k} instead.` : (near(v[0], b.w + k, 1e-9) && near(v[1], b.h + k, 1e-9) ? `Adding ${k} only works by luck for a side of 2. Multiply each length by ${k}.` : null),
         steps: [
-          W(`Read the original box: <b>${b.w}</b> wide and <b>${b.h}</b> tall.`, mini([{ pts: A, col: 'blue', box: true }], { grid: true })),
-          W(`Multiply the width: ${b.w} ${x} ${k} = <b>${b.w * k}</b>.`),
-          W(`Multiply the height: ${b.h} ${x} ${k} = <b>${b.h * k}</b>.`, mini([{ pts: scale(A, k), col: 'purple', box: true }], { grid: true })),
+          W(`Read the original's [[bounding box]]: <b>${b.w}</b> wide and <b>${b.h}</b> tall.`, mini([{ pts: A, col: 'blue', box: true }], { grid: true })),
+          W(`Multiply the width by the [[scale factor]]: ${b.w} ${x} ${k} = <b>${b.w * k}</b>.`, sdCalc(`${ga(b.w)} ${x} ${k} = ${mk(b.w * k)}`, cc('width'))),
+          W(`Multiply the height: ${b.h} ${x} ${k} = <b>${b.h * k}</b>.`, sdCalc(`${ga(b.h)} ${x} ${k} = ${mk(b.h * k)}`, cc('height'))),
+          W(`The enlargement fits in a box <b>${b.w * k} wide and ${b.h * k} tall</b>.`, mini([{ pts: scale(A, k), col: 'green', box: true, boxCol: '#08703f' }], { grid: true })),
         ],
       };
     },
@@ -1233,9 +1293,9 @@ G['3.4'] = {
         ans: mc2('Corner ' + L[i], L.map((l, j) => j === i ? null : ['Corner ' + l, `Corner ${l} sits exactly where a ${x}2 enlargement puts it. Look for the corner that breaks the pattern.`]).filter(Boolean)),
         hint: `Work out where each corner should go: twice as far from corner P as on the original. Or draw a box around each shape and compare.`,
         steps: [
-          W(`In a ${x}2 enlargement, every side is twice as long, so every corner is twice as far from corner P as on the original.`, mini([{ pts: A, col: 'blue', box: true }], { grid: true })),
+          W(`In a ${x}2 [[enlargement]], every side is twice as long, so every corner is twice as far from corner P as on the original.`, mini([{ pts: A, col: 'blue', box: true }], { grid: true })),
           W(`Picture the correct ${x}2 enlargement (dashed), lined up with Tia's corner P.`, mini([{ pts: B, col: 'green', dash: true, at: at(B) }, { pts: P, col: 'purple', letters: L, at: at(P), open: false }], { grid: true, maxW: 420 })),
-          W(`Every corner of Tia's drawing sits on the dashed shape except <b>corner ${L[i]}</b>.`, mini([{ pts: B, col: 'green', dash: true, at: at(B) }, { pts: P, col: 'purple', letters: L, at: at(P), hl: { a: [i] } }], { grid: true, maxW: 420 })),
+          W(`Every corner of Tia's drawing sits on the dashed shape except <b>corner ${L[i]}</b>.`, mini([{ pts: B, col: 'green', dash: true, at: at(B) }, { pts: P, col: 'red', letters: L, at: at(P), hl: { a: [i] } }], { grid: true, maxW: 420 })),
         ],
       };
     },
@@ -1245,7 +1305,7 @@ G['3.4'] = {
     () => { // error analysis: Kai added 2 squares; draw the correct one
       const kind = pick(['rect', 'rtri']); let w, h;
       do { w = ri(1, 4); h = ri(1, 4); } while (w === h || w === 2 || h === 2);
-      const mk = (a, b) => kind === 'rect' ? rect(a, b) : rtri(a, b), A = mk(w, h), K = mk(w + 2, h + 2);
+      const shp = (a, b) => kind === 'rect' ? rect(a, b) : rtri(a, b), A = shp(w, h), K = shp(w + 2, h + 2);
       const base = drawQ(A, 2, '');
       return {
         ...base,
@@ -1270,7 +1330,7 @@ G['3.5'] = {
     () => { // tree and metre stick
       const s1 = pick([1.5, 2, .5, 1.2]), k = pick([4, 5, 6, 8]), S = s1 * k, H = k;
       const stick = (hl = [], lbl = true) => shadow(1, s1, 'Metre stick', 'blue', lbl ? '1 m' : null, lbl ? f(s1) + ' m' : null, hl);
-      const tree = (hl = [], ht = '?') => shadow(H, S, 'Tree', 'green', ht, f(S) + ' m', hl);
+      const tree = (hl = [], ht = '?') => shadow(H, S, 'Tree', 'purple', ht, f(S) + ' m', hl);
       return {
         q: `The sun makes a 1 m stick cast a ${f(s1)} m shadow. At the same time, a tree casts a ${f(S)} m shadow. How tall is the tree?`,
         vis: shFig(stick(), tree()),
@@ -1278,8 +1338,8 @@ G['3.5'] = {
         hint: `The two triangles are similar. How many times as long is the tree's shadow as the stick's shadow?`,
         trap: v => near(v[0], 1 + (S - s1), 1e-6) ? `You added the extra shadow length. Similar triangles grow by a multiplier.` : (near(v[0], S, 1e-9) ? `That's the length of the tree's shadow, not its height.` : null),
         steps: [
-          W(`The sun's rays hit the stick and the tree at the same angle, so the two triangles are <span class="vocab">similar</span>.`, shFig(stick(), tree(), { mini: true })),
-          W(`Scale factor from the shadows: ${f(S)} ÷ ${f(s1)} = <b>${k}</b>.`, shFig(stick([1]), tree([1]), { mini: true })),
+          W(`The sun's rays hit the stick and the tree at the same angle, so the two triangles are [[similar]].`, shFig(stick(), tree(), { mini: true })),
+          W(`The shadows are [[corresponding sides]]. [[Scale factor]] from the shadows: ${f(S)} ÷ ${f(s1)} = <b>${k}</b>.`, shFig(stick([1]), tree([1]), { mini: true })),
           W(`Multiply the stick's height: 1 ${x} ${k} = <b>${k} m</b>. The tree is ${k} m tall.`, shFig(stick([0]), tree([0], k + ' m'), { mini: true })),
         ],
       };
@@ -1296,9 +1356,10 @@ G['3.5'] = {
         hint: `The real car is ${k} times as long as the model. Multiply.`,
         trap: v => near(v[0], real / 100, 1e-6) ? `That's the length in metres. The question asks for centimetres.` : (near(v[0], Lm_ + k, 1e-9) ? `You added. A scale of 1 : ${k} means multiply by ${k}.` : null),
         steps: [
-          W(`A scale of 1 : ${k} means 1 cm on the model stands for ${k} cm on the real car. The scale factor from model to real car is <b>${k}</b>.`),
+          W(`A [[scale]] of 1 : ${k} means 1 cm on the model stands for ${k} cm on the real car. The [[scale factor]] from model to real car is <b>${k}</b>.`, sdCalc(`${ga('1 cm')} : ${gb(k + ' cm')}`, cc('model : real'))),
           W(`The model is <b>${Lm_} cm</b> long.`, mini([{ pts: car, col: 'blue', sides, hl: { e: [7] } }])),
-          W(`Multiply: ${Lm_} ${x} ${k} = <b>${real} cm</b> (that's ${f(real / 100)} m).`),
+          W(`Multiply by the scale factor: ${Lm_} ${x} ${k} = ${real}.`, sdCalc(`${ga(Lm_)} ${x} ${k} = ${mk(real)}`, cc('model × scale factor'))),
+          W(`The real car is <b>${real} cm</b> long (that's ${f(real / 100)} m).`, mini([{ pts: car.map(([a, b]) => [a * k, b * k]), col: 'green', sides: only(8, 7, real + ' cm') }])),
         ],
       };
     },
@@ -1317,31 +1378,31 @@ G['3.5'] = {
           (near(v[0], r6(h * s / S), 1e-3) ? `Your multiplier is upside down. The lamppost's shadow is longer, so it must be taller than you.` :
           (near(v[0], r6(S * s / h), 1e-3) || near(v[0], r6(S * h / s), 1e-3) && Math.abs(S * h / s - H) > 1e-6 ? `Match the pieces carefully: shadow goes with shadow, height goes with height.` : null)),
         steps: [
-          W(`Same sun, same angle, so the two triangles are similar.`, shFig(P(), Lp(), { mini: true })),
-          W(`Scale factor from the shadows: ${f(S)} ÷ ${f(s)} = <b>${f(k)}</b>.`, shFig(P([1]), Lp([1]), { mini: true })),
-          W(`Multiply your height: ${f(h)} ${x} ${f(k)} = <b>${f(H)} m</b>.`, shFig(P([0]), Lp([0], f(H) + ' m'), { mini: true })),
+          W(`Same sun, same angle, so the two triangles are [[similar]].`, shFig(P(), Lp(), { mini: true })),
+          W(`[[Scale factor]] from the shadows: ${f(S)} ÷ ${f(s)} = <b>${f(k)}</b>.`, shFig(P([1]), Lp([1]), { mini: true })),
+          W(`Multiply your height: ${f(h)} ${x} ${f(k)} = ${f(H)}. The lamppost is <b>${f(H)} m</b> tall.`, shFig(P([0]), Lp([0], f(H) + ' m'), { mini: true })),
         ],
       };
     },
     () => { // ramp with a support (nested similar triangles)
       const b = pick([2, 3, 4]), hs = pick([.5, .6, .8, 1.2]), k = pick([2, 2.5, 3]), B = b * k, H = r6(hs * k);
       const big = (hl = [], t = '?') => ({ pts: [[0, 0], [B, 0], [B, -H]], col: 'blue', sides: [null, t, null], at: [0, 0], hl: { e: hl } });
-      const sm = (hl = []) => ({ pts: [[0, 0], [b, 0], [b, -hs]], col: 'orange', sides: [null, f(hs) + ' m', null], at: [0, H - hs], hl: { e: hl } });
-      // dimension lines under the ground: the post's distance (orange) and the whole ramp (blue)
+      const sm = (hl = []) => ({ pts: [[0, 0], [b, 0], [b, -hs]], col: 'purple', sides: [null, f(hs) + ' m', null], at: [0, H - hs], hl: { e: hl } });
+      // dimension lines under the ground: the post's distance (purple) and the whole ramp (blue)
       const dims = (fs, hiB) => (X, Y) => {
         const dl = (x2, yy, col, t, w) => `<line x1="${X(0)}" y1="${yy}" x2="${X(x2)}" y2="${yy}" stroke="${col}" stroke-width="${w}"/><line x1="${X(0)}" y1="${yy - 8}" x2="${X(0)}" y2="${yy + 8}" stroke="${col}" stroke-width="3"/><line x1="${X(x2)}" y1="${yy - 8}" x2="${X(x2)}" y2="${yy + 8}" stroke="${col}" stroke-width="3"/>` + txt(X(x2 / 2), yy + fs * .95, t, { fs, fill: col });
-        return dl(b, Y(H) + fs * 1.1, hiB ? HL : '#9a4a00', b + ' m', hiB ? 6 : 3) + dl(B, Y(H) + fs * 3.3, hiB ? HL : '#1f4fbf', f(B) + ' m', hiB ? 6 : 3);
+        return dl(b, Y(H) + fs * 1.1, '#5b2bb5', b + ' m', hiB ? 6 : 3) + dl(B, Y(H) + fs * 3.3, '#1f4fbf', f(B) + ' m', hiB ? 6 : 3);
       };
       return {
         q: `A ramp is ${f(B)} m long along the ground. A support post ${b} m from the bottom of the ramp is ${f(hs)} m tall. How tall is the ramp at its high end?`,
         vis: fig([big(), sm()], { maxW: 760, extraSvg: dims(20), extraH: 90 }),
         ans: num(H, { post: 'm' }),
-        hint: `The small orange triangle and the big triangle are similar. Compare their ground lengths to get the scale factor.`,
+        hint: `The small purple triangle and the big triangle are similar. Compare their ground lengths to get the scale factor.`,
         trap: v => near(v[0], hs + (B - b), 1e-6) ? `You added the extra ground length. Use a multiplier: big ground ÷ small ground.` : (near(v[0], r6(hs * b / B), 1e-4) ? `Upside down: the big triangle is bigger, so its height should be more than ${f(hs)} m.` : null),
         steps: [
-          W(`The small triangle (under the post) and the big triangle share the angle at the bottom of the ramp and both have a right angle, so they are similar.`, fig([big(), sm()], { mini: true, extraSvg: dims(16), extraH: 70 })),
-          W(`Scale factor from the ground lengths: ${f(B)} ÷ ${b} = <b>${f(k)}</b>.`, fig([big(), { ...sm(), sides: [null, null, null] }], { mini: true, extraSvg: dims(16, true), extraH: 70 })),
-          W(`Multiply the post's height: ${f(hs)} ${x} ${f(k)} = <b>${f(H)} m</b>.`, fig([big([1], f(H) + ' m'), sm([1])], { mini: true, extraSvg: dims(16), extraH: 70 })),
+          W(`The small triangle (under the post) and the big triangle share the angle at the bottom of the ramp and both have a right angle, so they are [[similar]].`, fig([big(), sm()], { mini: true, extraSvg: dims(16), extraH: 70 })),
+          W(`[[Scale factor]] from the ground lengths: ${f(B)} ÷ ${b} = <b>${f(k)}</b>.`, fig([big(), { ...sm(), sides: [null, null, null] }], { mini: true, extraSvg: dims(16, true), extraH: 70 })),
+          W(`Multiply the post's height: ${f(hs)} ${x} ${f(k)} = ${f(H)}. The ramp is <b>${f(H)} m</b> tall at its high end.`, fig([big([1], f(H) + ' m'), sm([1])], { mini: true, extraSvg: dims(16), extraH: 70 })),
         ],
       };
     },
@@ -1355,9 +1416,10 @@ G['3.5'] = {
         hint: `Every centimetre on the plan stands for ${f(r)} m. Multiply the plan length by ${f(r)}.`,
         trap: v => near(v[0], L / r, 1e-6) && r !== 1 ? `You divided. Each plan centimetre is worth ${f(r)} m, so multiply.` : (near(v[0], L + r, 1e-9) ? `You added. Multiply the plan length by ${f(r)}.` : null),
         steps: [
-          W(`The scale says each 1 cm on the plan stands for ${f(r)} m in the real room.`),
+          W(`A floor plan is a [[scale diagram]]. Its [[scale]] says each 1 cm on the plan stands for ${f(r)} m in the real room.`, sdCalc(`${ga('1 cm')} → ${gb(f(r) + ' m')}`, cc('plan → real'))),
           W(`The top side on the plan is <b>${L} cm</b>.`, mini([plan([0])])),
-          W(`Multiply: ${L} ${x} ${f(r)} = <b>${f(real)} m</b>.`),
+          W(`Multiply: ${L} ${x} ${f(r)} = ${f(real)}.`, sdCalc(`${ga(L)} ${x} ${f(r)} = ${mk(f(real))}`, cc('plan cm × metres per cm'))),
+          W(`The real room is <b>${f(real)} m</b> long.`, mini([{ ...plan([0]), col: 'green', sides: [f(real) + ' m', null, null, null], name: 'Real room' }])),
         ],
       };
     },
@@ -1366,7 +1428,7 @@ G['3.5'] = {
     () => { // error analysis: shadow subtraction
       const h = pick([1.5, 1.2, 1.6, 2]), dd = pick([.5, .4, .8]), s = r6(h + dd), k = pick([4, 5, 6, 7]), S = r6(s * k), H = r6(h * k), wrong = r6(S - dd);
       const st = (hl = []) => shadow(h, s, 'Pole', 'blue', f(h) + ' m', f(s) + ' m', hl);
-      const tr = (hl = [], t = '?') => shadow(H, S, 'Tree', 'green', t, f(S) + ' m', hl);
+      const tr = (hl = [], t = '?') => shadow(H, S, 'Tree', 'purple', t, f(S) + ' m', hl);
       return {
         q: `A ${f(h)} m pole casts a ${f(s)} m shadow, and a tree casts a ${f(S)} m shadow. Sam says: "The pole's shadow is ${f(dd)} m longer than the pole, so the tree is ${f(S)} − ${f(dd)} = ${f(wrong)} m tall." Is Sam right? <b>Fix it:</b> how tall is the tree?`,
         vis: shFig(st(), tr()),
@@ -1374,10 +1436,10 @@ G['3.5'] = {
         hint: `Sam used a difference. Similar triangles use a scale factor. Divide the shadows to find it.`,
         trap: v => near(v[0], wrong, 1e-6) ? `That's Sam's answer. Subtracting assumes the difference stays the same, but in similar triangles everything gets multiplied.` : (near(v[0], r6(h * s / S), 1e-3) ? `Your scale factor is upside down. The tree's shadow is longer, so the tree is taller.` : null),
         steps: [
-          W(`Sam is not right. In similar triangles, lengths are <b>multiplied</b> by the scale factor. The ${f(dd)} m difference grows too.`),
+          W(`Sam is not right. In [[similar]] triangles, lengths are <b>multiplied</b> by the [[scale factor]]. The ${f(dd)} m difference grows too.`, sdCalc(xx(`${f(S)} − ${f(dd)} = ${f(wrong)}`), cc('subtracting: not how similar shapes work'))),
           W(`Scale factor from the shadows: ${f(S)} ÷ ${f(s)} = <b>${k}</b>.`, shFig(st([1]), tr([1]), { mini: true })),
           W(`Multiply the pole's height: ${f(h)} ${x} ${k} = <b>${f(H)} m</b>.`, shFig(st([0]), tr([0], f(H) + ' m'), { mini: true })),
-          W(`Check: the tree's shadow is ${f(S - H)} m longer than the tree, which is ${k} times the pole's ${f(dd)} m. Sam's answer of ${f(wrong)} m was off.`),
+          W(`Check: the tree's shadow is ${f(S - H)} m longer than the tree, which is ${k} times the pole's ${f(dd)} m. The tree is <b>${f(H)} m</b> tall, not ${f(wrong)} m.`, sdCalc(`${f(dd)} ${x} ${k} = ${f(S - H)}`, `${f(S)} − ${f(H)} = ${f(S - H)}`, `tree: ${mk(f(H) + ' m')}`)),
         ],
       };
     },
@@ -1393,9 +1455,9 @@ G['3.5'] = {
         hint: `Light bounces off a mirror at the same angle it hits, so the two triangles are similar. Compare the ground distances.`,
         trap: v => near(v[0], r6(e * p / q), 1e-3) ? `Upside down: the building's triangle is the bigger one.` : (near(v[0], e + (q - p), 1e-6) ? `You added the extra distance. Use a multiplier from the ground lengths.` : null),
         steps: [
-          W(`Light leaves the mirror at the same angle it arrives, so your triangle and the building's triangle are similar.`, fig([you(), bld()], { mini: true, ground: true, extraSvg: mirror })),
-          W(`Scale factor from the ground distances: ${q} ÷ ${p} = <b>${k}</b>.`, fig([you([1]), bld([0])], { mini: true, ground: true, extraSvg: mirror })),
-          W(`Multiply your eye height: ${f(e)} ${x} ${k} = <b>${f(H)} m</b>.`, fig([you([0]), bld([1], f(H) + ' m')], { mini: true, ground: true, extraSvg: mirror })),
+          W(`Light leaves the mirror at the same angle it arrives, so your triangle and the building's triangle are [[similar]].`, fig([you(), bld()], { mini: true, ground: true, extraSvg: mirror })),
+          W(`[[Scale factor]] from the ground distances: ${q} ÷ ${p} = <b>${k}</b>.`, fig([you([1]), bld([0])], { mini: true, ground: true, extraSvg: mirror })),
+          W(`Multiply your eye height: ${f(e)} ${x} ${k} = ${f(H)}. The building is <b>${f(H)} m</b> tall.`, fig([you([0]), bld([1], f(H) + ' m')], { mini: true, ground: true, extraSvg: mirror })),
         ],
       };
     },
@@ -1410,9 +1472,9 @@ G['3.5'] = {
         hint: `This time you know both heights. Use them for the scale factor, then apply it to the flagpole's shadow.`,
         trap: v => near(v[0], r6(h * H / S), 1e-3) ? `You matched a height with a shadow. Pair height with height to get the scale factor.` : (near(v[0], S - (H - h), 1e-6) ? `You subtracted the difference in heights. Similar triangles use a multiplier.` : null),
         steps: [
-          W(`Same sun, same angle: the two triangles are similar.`, shFig(pole(), kid(), { mini: true })),
-          W(`Scale factor from the heights, flagpole to Frank: ${f(h)} ÷ ${H} = <b>${fK(h / H)}</b>.`, shFig(pole([0]), kid([0]), { mini: true })),
-          W(`Multiply the flagpole's shadow: ${f(S)} ${x} ${fK(h / H)} = <b>${f(s)} m</b>.`, shFig(pole([1]), kid([1], f(s) + ' m'), { mini: true })),
+          W(`Same sun, same angle: the two triangles are [[similar]].`, shFig(pole(), kid(), { mini: true })),
+          W(`[[Scale factor]] from the heights, flagpole to Frank: ${f(h)} ÷ ${H}. ${kExact(h / H) ? `That is <b>${fK(h / H)}</b>.` : `Keep it as a fraction: <b>${fr(f(h), H)}</b>.`}`, shFig(pole([0]), kid([0]), { mini: true })),
+          W(`Multiply the flagpole's shadow: ${f(S)} ${x} ${kExact(h / H) ? fK(h / H) : fr(f(h), H)} = ${f(s)}. Frank's shadow is <b>${f(s)} m</b> long.`, shFig(pole([1]), kid([1], f(s) + ' m'), { mini: true })),
         ],
       };
     },
@@ -1653,8 +1715,7 @@ function openWalk() {
 }
 function drawWalk() {
   const w = $('walk'), steps = S.p.steps, n = S.walkStep;
-  const one = (s, i) => { const o = typeof s === 'string' ? { t: s } : s; return `<li class="${i === steps.length - 1 ? 'final' : ''}"><div class="stxt">${o.t}</div>${o.fig ? `<div class="sfig">${o.fig}</div>` : ''}</li>`; };
-  w.innerHTML = `<h4>🧭 Step by step</h4><ol>${steps.slice(0, n).map(one).join('')}</ol>`;
+  w.innerHTML = `<h4>🧭 Step by step</h4>${renderSteps(steps, n)}`;
   if (n < steps.length) {
     const b = document.createElement('button'); b.className = 'nextstep'; b.textContent = `Next step ▸ (${n} of ${steps.length})`;
     b.onclick = () => { S.walkStep++; drawWalk(); };

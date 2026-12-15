@@ -110,12 +110,38 @@ extended review app meets this bar:
 - Each section has a Spicy error-analysis item ("A student says ... Is it right? Fix it").
 - Flow stays: wrong answer shows the named mistake plus a hint first, then an optional
   step-by-step walkthrough. Never jump straight to the full solution.
-- Walkthrough steps do one action each. A step can be `{ t, fig }`: the text plus a small diagram
-  (`mini(...)`) that highlights exactly the side, angle or length that step uses. Define new
-  vocabulary in plain words the first time it appears.
+- Walkthroughs follow the standard below.
 - Geometry questions show real, to-scale figures (`fig(...)`), not descriptions of shapes.
 - The checker's generic detectors (`diagnose`) catch switched terms, adding instead of multiplying,
   place-value slips, upside-down answers and rounding; keep them when porting the engine.
+
+## Walkthrough ("Walk me through it") standard
+
+Adopted 2026-12-14 (Andrew's decision), the same standard as Math 7 and Math 8. Written for struggling
+students on a Chromebook or laptop screen first; phone layout is a nice-to-have and can be traded away
+for a better desktop view. Reference implementation: `unit3/Unit3_ReviewPractice.html`
+(the WALKTHROUGH STEPS block: copy it whole when building a new review app).
+
+Every generator's `steps` is an array of `W(text, diagram)` objects, never plain strings:
+- One action per step. Short sentences. Say which numbers you use and why
+  ("The bottom sides are a pair of corresponding sides where you know both lengths: 10 and 25.").
+- Precise vocabulary, never slang: "corresponding sides", "scale factor", "multiplier", "original",
+  "image", "bounding box". Mark a word as `[[scale factor]]` (or `[[similar|not similar]]`);
+  `renderSteps` shows a plain definition from `VOCAB` the first time it appears. Add new words to `VOCAB`.
+  No definition-only steps: put the word in the first step that uses it.
+- A diagram beside every step: `mini(...)` for shapes (to scale, with the side or angle the step uses
+  highlighted), `sdCalc(...)` for a calculation, `sdCmp(...)` for side-by-side results.
+  Inline SVG and HTML only; no images, no external files.
+- One colour meaning everywhere: blue = the original and its sides, purple = the image and its matching
+  sides, gold = the unknown ("x", "?"), green = the answer, red = a mistake. A highlighted side or angle
+  uses its own shape's colour with a thick line and a halo.
+- Reuse the shared walkthroughs (`sfSteps`, `drawSteps`) instead of writing new text for the same move.
+- The last step states the answer in a sentence, with a figure showing it in green.
+  The hint still comes before the walkthrough.
+- A multiplier that doesn't come out exact is shown with "≈" (`eqK`), never "=" with a rounded value.
+- No em dashes in anything students see.
+- Before a PR, run every generator a few hundred times and check that each `A op B = C` in the step text
+  is true, that no step text contains `undefined`, `NaN` or `[[`, and that every step has a diagram.
 
 ## Adding a new tool — checklist
 1. Create `unit{N}/Unit{N}_{ShortName}.html`
