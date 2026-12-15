@@ -32,6 +32,7 @@ These titles match the unit cards in `index.html`; keep the two in sync. Non-uni
 ```
 unit{N}/Unit{N}_{ShortName}.html        ← general tool
 unit{N}/Unit{N}_L{NN}_{ShortName}.html  ← lesson-specific tool
+numbersense/{ShortName}.html             ← all-year tool on the Number Sense card (same on Math 7, 8, 9)
 ```
 Examples: `unit3/Unit3_ReviewPractice.html`, `unit5/Unit5_L04_BalanceScale.html`
 
