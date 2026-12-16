@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4 Review Practice — Mr. J's Math 9</title>
+<style>
+  /* Light projector theme (adopted 2026-12) */
+  :root {
+    --page: #f4f7fc; --card: #ffffff; --inset: #eaf0fa;
+    --ink: #13213f; --muted: #4a5878; --line: #6f86b0; --field: #5b6f96;
+    --blue: #1f4fbf; --blue-2: #2d6be4; --purple: #5b2bb5;
+    --amber: #9a4a00; --gold: #ffd75e; --gold-line: #a86b00;
+    --ok: #08703f; --ok-bg: #e3f6ea; --ok-line: #16a34a;
+    --bad: #b3261e; --bad-bg: #fde8e6; --bad-line: #dc2626;
+    --mild: #167a3a; --medium: #9a4a00; --spicy: #b4183f;
+    --hint-bg: #fff4d6; --walk-bg: #e8f0ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 0 48px;
+    background: var(--page); color: var(--ink);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 20px; line-height: 1.45;
+  }
+  .band { background: linear-gradient(135deg, #1a3a6b 0%, #2d6be4 100%); color: #fff; padding: 22px 16px 26px; margin-bottom: 22px; }
+  .band .in { max-width: 1060px; margin: 0 auto; }
+  .band .kicker { font-size: 17px; font-weight: 600; letter-spacing: .4px; opacity: 1; }
+  h1 { margin: 2px 0 0; font-size: 36px; color: #fff; line-height: 1.15; }
+  .subtitle { margin: 4px 0 0; color: #fff; font-size: 19px; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+  .hidden { display: none !important; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  :focus-visible { outline: 4px solid var(--blue-2); outline-offset: 2px; }
+
+  .card {
+    background: var(--card); border: 2px solid var(--line); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 2px 0 rgba(19,33,63,.08);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 24px; color: var(--blue); }
+  .card h3 { margin: 18px 0 8px; font-size: 17px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+
+  /* level picker */
+  .levels { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lvlbtn {
+    flex: 1 1 150px; padding: 12px 10px; border-radius: 12px;
+    background: var(--card); color: var(--ink); border: 3px solid var(--line);
+    font-size: 20px; font-weight: 700;
+  }
+  .lvlbtn small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; margin-top: 2px; }
+  .lvlbtn.on.mild   { border-color: var(--mild);   background: #e3f6ea; }
+  .lvlbtn.on.medium { border-color: var(--medium); background: #fff1dc; }
+  .lvlbtn.on.spicy  { border-color: var(--spicy);  background: #fde8ec; }
+  .lvlbtn.on.mix    { border-color: var(--purple); background: #efe8fd; }
+
+  /* section grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .secbtn {
+    text-align: left; padding: 12px 14px; border-radius: 12px;
+    background: var(--card); color: var(--ink); border: 2px solid var(--line); font-size: 18px;
+    transition: border-color .15s, transform .1s, background .15s;
+  }
+  .secbtn:hover { border-color: var(--blue-2); background: var(--walk-bg); transform: translateY(-1px); }
+  .secbtn b { color: var(--blue); margin-right: 6px; }
+  .secbtn .done { float: right; color: var(--ok); font-size: 16px; font-weight: 700; }
+  .revbtn {
+    text-align: left; padding: 14px 16px; border-radius: 12px; font-size: 18px;
+    background: #f3eefd; color: var(--ink); border: 2px solid var(--purple);
+  }
+  .revbtn:hover { background: #e8defc; }
+  .revbtn b { color: var(--purple); display: block; font-size: 21px; }
+  .revbtn span { color: var(--muted); font-size: 16px; }
+
+  /* practice top bar */
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .back {
+    background: var(--card); color: var(--blue); border: 2px solid var(--blue); border-radius: 10px;
+    padding: 8px 14px; font-size: 18px; font-weight: 600;
+  }
+  .back:hover { background: var(--walk-bg); }
+  .ptitle { flex: 1; font-size: 24px; font-weight: 700; color: var(--ink); }
+  .stats { font-size: 18px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+  .stats b { color: var(--ink); }
+  .minilv { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .minilv .lvlbtn { flex: 0 1 auto; padding: 6px 14px; font-size: 17px; border-width: 2px; }
+
+  /* question card */
+  .qtag { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip { padding: 4px 12px; border-radius: 999px; font-size: 16px; font-weight: 700; background: var(--inset); border: 2px solid var(--line); color: var(--muted); }
+  .chip.mild { border-color: var(--mild); color: var(--mild); background: #fff; }
+  .chip.medium { border-color: var(--medium); color: var(--medium); background: #fff; }
+  .chip.spicy { border-color: var(--spicy); color: var(--spicy); background: #fff; }
+  .prompt { font-size: 25px; line-height: 1.5; margin-bottom: 14px; }
+  .prompt b { color: var(--blue); }
+  .vis { margin: 6px 0 16px; overflow-x: auto; }
+  .rt { white-space: nowrap; font-weight: 700; color: inherit; }
+  .note { color: var(--muted); font-size: 17px; margin-top: 4px; }
+
+  .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; margin: 0 2px; font-weight: 700; }
+  .fr > span:last-child { border-top: 2px solid currentColor; padding-top: 1px; }
+
+  /* answer area */
+  .answer { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: var(--inset); border: 2px solid #c9d5ea; border-radius: 12px; padding: 14px 16px; }
+  .fields { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 26px; font-weight: 700; }
+  .fields.list { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .frow { display: flex; align-items: center; gap: 8px; }
+  .frow .lab { font-size: 20px; font-weight: 600; color: var(--ink); min-width: 0; }
+  .ffrac { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+  .ffrac .bar { width: 100%; height: 4px; background: var(--ink); border-radius: 2px; }
+  input.ans {
+    width: 124px; font-size: 26px; font-weight: 700; padding: 6px 10px; text-align: center;
+    background: #fff; color: var(--ink); border: 3px solid var(--field); border-radius: 10px; font-family: inherit;
+  }
+  input.ans:focus { outline: none; border-color: var(--blue-2); box-shadow: 0 0 0 4px rgba(45,107,228,.25); }
+  input.ans.ok  { border-color: var(--ok-line); background: var(--ok-bg); }
+  input.ans.bad { border-color: var(--bad-line); background: var(--bad-bg); }
+  .opsel { display: inline-flex; border: 3px solid var(--field); border-radius: 10px; overflow: hidden; }
+  .opsel button { background: #fff; color: var(--muted); border: none; font-size: 26px; font-weight: 800; width: 52px; padding: 4px 0; font-family: inherit; }
+  .opsel button + button { border-left: 3px solid var(--field); }
+  .opsel button.on { background: var(--blue); color: #fff; }
+  .opsel.need { border-color: var(--bad-line); }
+  .check {
+    background: var(--blue); color: #fff; border: none; border-radius: 10px;
+    padding: 10px 28px; font-size: 22px; font-weight: 800;
+  }
+  .check:hover { background: #1a43a3; }
+  .mcopts { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .mcopt {
+    text-align: left; padding: 12px 16px; border-radius: 10px; font-size: 21px;
+    background: #fff; color: var(--ink); border: 3px solid var(--field);
+  }
+  .mcopt:hover:not(:disabled) { border-color: var(--blue-2); }
+  .mcopt .let { color: var(--blue); font-weight: 800; margin-right: 10px; }
+  .mcopt.ok { border-color: var(--ok-line); background: var(--ok-bg); }
+  .mcopt.bad { border-color: var(--bad-line); background: var(--bad-bg); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .mcopt:disabled { cursor: default; }
+  .typehelp { color: var(--muted); font-size: 16px; width: 100%; }
+
+  /* feedback */
+  .fb { margin-top: 14px; font-size: 22px; font-weight: 700; min-height: 0; }
+  .fb.ok { color: var(--ok); }
+  .fb.bad { color: var(--bad); }
+  .hint, .walk {
+    margin-top: 12px; border-radius: 12px; padding: 14px 16px; font-size: 20px; line-height: 1.5;
+  }
+  .hint { background: var(--hint-bg); border: 3px solid var(--gold-line); border-left-width: 10px; }
+  .hint .h { color: var(--amber); font-weight: 800; margin-right: 6px; }
+  .hint .trap { display: block; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 2px dashed var(--gold-line); color: var(--bad); font-weight: 600; }
+  .walk { background: var(--walk-bg); border: 3px solid var(--blue-2); border-left-width: 10px; }
+  .walk h4 { margin: 0 0 10px; color: var(--blue); font-size: 20px; }
+  .walk ol { margin: 0; padding-left: 26px; }
+  .walk li { margin-bottom: 10px; }
+  .walk li:last-child { margin-bottom: 0; }
+  .walk li.final { color: var(--ok); font-weight: 700; }
+  .walk .nextstep {
+    margin-top: 10px; background: var(--blue); color: #fff; border: none; border-radius: 8px;
+    padding: 8px 18px; font-size: 19px; font-weight: 800;
+  }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .act {
+    padding: 10px 18px; border-radius: 10px; font-size: 19px; font-weight: 700;
+    background: #fff; color: var(--ink); border: 2px solid var(--field);
+  }
+  .act:hover { border-color: var(--blue-2); background: var(--walk-bg); }
+  .act.walkbtn { border-color: var(--blue); color: var(--blue); }
+  .act.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .act.primary:hover { background: #1a43a3; }
+  .act.pulse { animation: pulse 1.2s ease-in-out 3; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(45,107,228,.35); } }
+
+  /* visuals */
+  .tape { display: inline-flex; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; }
+  .tape div { width: 40px; height: 40px; border-right: 2px solid var(--ink); }
+  .tape div:last-child { border-right: none; }
+  .tapekey { display: flex; gap: 16px; margin-top: 6px; font-size: 17px; color: var(--ink); }
+  .tapekey i { display: inline-block; width: 16px; height: 16px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 2px solid var(--ink); }
+  table.rtab { border-collapse: collapse; font-size: 22px; background: #fff; }
+  table.rtab th, table.rtab td { border: 2px solid var(--line); padding: 8px 16px; text-align: center; min-width: 64px; }
+  table.rtab th { color: var(--muted); background: var(--inset); text-align: left; font-weight: 600; font-size: 18px; }
+  table.rtab td { font-weight: 700; }
+  .blank { background: var(--gold); color: var(--ink); font-weight: 800; padding: 0 8px; border-radius: 6px; }
+  svg text { font-family: 'Segoe UI', system-ui, sans-serif; }
+  svg.dnl { width: 100%; max-width: 720px; height: auto; display: block; }
+
+  .foot { text-align: center; color: var(--muted); font-size: 16px; margin-top: 24px; }
+  .foot a { color: var(--blue); font-weight: 600; }
+  .confetti { position: fixed; pointer-events: none; font-size: 28px; animation: fall 1.1s ease-out forwards; z-index: 10; }
+  @keyframes fall { from { transform: translateY(0) rotate(0); opacity: 1; } to { transform: translateY(160px) rotate(200deg); opacity: 0; } }
+
+  /* ── Math 9 additions: drawn 3-D figures, step diagrams ── */
+  svg.fig { display: block; }
+  .vis svg.fig { margin: 0 auto; }
+  /* walkthrough: one step per row, text left, diagram right */
+  .walk ol.steps { list-style: none; margin: 0; padding: 0; }
+  .walk ol.steps > li { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; margin: 0 0 12px; padding: 10px 12px; background: #fff; border: 2px solid #c9d5ea; border-radius: 12px; }
+  .walk ol.steps > li:last-child { margin-bottom: 0; }
+  .walk ol.steps > li.now { border-color: var(--blue-2); border-width: 3px; }
+  .walk ol.steps > li.final { border-color: var(--ok-line); border-width: 3px; background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .walk .sn { align-self: start; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-size: 19px; display: flex; align-items: center; justify-content: center; }
+  .walk li.final .sn { background: var(--ok); }
+  .walk .st { min-width: 0; }
+  .walk .sd { justify-self: end; max-width: 100%; overflow-x: auto; }
+  .walk .def { display: block; margin-top: 6px; padding: 4px 10px; border-left: 4px solid var(--purple); background: #f3eefd; color: var(--ink); font-size: 18px; font-weight: 400; border-radius: 0 6px 6px 0; }
+  .walk .def b { color: var(--purple); }
+  .vocab { color: var(--purple); font-weight: 700; }
+  .sd-calc { display: inline-flex; flex-direction: column; gap: 4px; background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 8px 16px; font-size: 24px; font-weight: 700; white-space: nowrap; color: var(--ink); }
+  .sd-calc .c { color: var(--muted); font-size: 17px; font-weight: 600; }
+  .sd-calc mark, .sd-cmp mark { display: inline-block; line-height: 1.2; background: none; color: inherit; border: 3px solid var(--ok-line); border-radius: 6px; padding: 0 5px; }
+  .sd-calc .ga, .sd-cmp .ga { color: var(--blue); }
+  .sd-calc .gb, .sd-cmp .gb { color: var(--purple); }
+  .sd-calc .q { background: #ffd75e; border: 2px solid #a86b00; border-radius: 6px; padding: 0 6px; }
+  .sd-calc .x { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 3px; }
+  .sd-cmp { display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .sd-cmp > div { background: #fff; border: 3px solid var(--line); border-radius: 10px; padding: 6px 14px; text-align: center; font-size: 22px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .sd-cmp > div small { display: block; font-size: 16px; color: var(--muted); font-weight: 600; }
+  .sd-cmp > div.win { border-color: var(--ok-line); background: var(--ok-bg); }
+  .sd-cmp > div.lose { border-color: var(--bad-line); background: var(--bad-bg); }
+  .help { color: var(--muted); font-size: 17px; }
+
+  .sd-calc .go { color: var(--amber); }
+  .figrow { display: flex; flex-wrap: wrap; gap: 18px 36px; justify-content: center; align-items: flex-end; }
+  .figrow figure { margin: 0; text-align: center; }
+  .figrow figcaption { font-size: 18px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+  .walk .sd .figrow { gap: 10px; }
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div class="kicker">Mr. J's Math 9 &middot; Unit 4</div>
+  <h1>Unit 4 Review Practice</h1>
+  <div class="subtitle">Measurement: Surface Area of Composite Objects</div>
+</div></header>
+<div class="wrap">
+
+  <!-- ═════════ HOME ═════════ -->
+  <div id="home">
+    <div class="card">
+      <h2>1. Pick your heat level</h2>
+      <div class="levels" id="levels"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Pick what to practise</h2>
+      <h3>Review a mix of sections</h3>
+      <div class="grid" id="reviews"></div>
+      <h3>Warm-up from Grade 8</h3>
+      <div class="grid" id="g1"></div>
+      <h3>Cubes and components (4.1 &ndash; 4.2)</h3>
+      <div class="grid" id="g2"></div>
+      <h3>Area of overlap (4.3)</h3>
+      <div class="grid" id="g3"></div>
+      <h3>Surface area of composite objects (4.4 &ndash; 4.5)</h3>
+      <div class="grid" id="g4"></div>
+    </div>
+  </div>
+
+  <!-- ═════════ PRACTICE ═════════ -->
+  <div id="practice" class="hidden">
+    <div class="topbar">
+      <button class="back" id="backBtn">← Sections</button>
+      <div class="ptitle" id="ptitle"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="minilv" id="minilv"></div>
+
+    <div class="card" id="qcard">
+      <div class="qtag" id="qtag"></div>
+      <div class="prompt" id="prompt"></div>
+      <div class="vis" id="vis"></div>
+      <div class="answer" id="answer"></div>
+      <div class="fb" id="fb"></div>
+      <div class="hint hidden" id="hint"></div>
+      <div class="walk hidden" id="walk"></div>
+      <div class="actions">
+        <button class="act walkbtn hidden" id="walkBtn">🧭 Walk me through it</button>
+        <button class="act" id="sameBtn">🔁 Try with new numbers</button>
+        <button class="act primary" id="newBtn">➡️ New question</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot"><a href="../index.html">&larr; Back to Mr. J's Math 9</a></p>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   HELPERS
+   ══════════════════════════════════════════════════════════════ */
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const r6 = n => Math.round(n * 1e6) / 1e6;
+const r1 = n => Math.round(n * 10) / 10;
+const f = n => String(r6(n)).replace('-', '−');
+const x = '×';
+
+/* answer builders */
+const num = (v, o = {}) => ({ type: 'fields', layout: 'single', f: [{ v, ...o }] });
+const list = arr => ({ type: 'fields', layout: 'list', f: arr });
+// multiple choice; wrongs = [[text, why], ...] so each wrong pick explains itself
+function mc2(correct, wrongs) {
+  const all = shuffle([[correct, null], ...wrongs.filter(w => w[0] !== correct)]);
+  return { type: 'mc', opts: all.map(a => a[0]), why: all.map(a => a[1]), c: all.findIndex(a => a[1] === null && a[0] === correct) };
+}
+
+const isUnknown = t => /^(x|y|\?|[a-z])$/.test(String(t).replace(/\s*(cm|m|km|mm|squares?)$/, ''));
+const esc = s => String(s);
+function txt(X, Y, t, o = {}) {
+  const fs = o.fs || 20, fill = o.fill || '#13213f', w = o.w || 700, anchor = o.anchor || 'middle';
+  if (o.unknown) {
+    const tw = String(t).length * fs * .62 + 14;
+    return `<rect x="${r1(X - tw / 2)}" y="${r1(Y - fs * .78)}" width="${r1(tw)}" height="${r1(fs * 1.45)}" rx="6" fill="#ffd75e" stroke="#a86b00" stroke-width="2"/>` +
+      `<text x="${r1(X)}" y="${r1(Y)}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="800" fill="#13213f">${esc(t)}</text>`;
+  }
+  return `<text x="${r1(X)}" y="${r1(Y)}" text-anchor="${anchor}" dominant-baseline="middle" font-size="${fs}" font-weight="${w}" fill="${fill}" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${esc(t)}</text>`;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3-D FIGURES (SVG). One function, fig3(), draws every object.
+   World axes: x to the right, y going back (depth), z up. Units are the
+   problem's own units, so every figure is to scale.
+   items: [{ box:[x,y,z,l,w,h] | prism:[[u,v]..], ax:'y'|'x', at:[x,y,z], len | cyl:[cx,cy,z,r,h], arc:[from,to],
+             col, hl:{top:true|'gold'|..}, patches:[{rect:[x0,y0,x1,y1,z]}|{circ:[cx,cy,z,r]}|{poly:[[x,y,z]..]}],
+             dims:[{a:[x,y,z], b:[x,y,z], t, hl, q, at}], off:[dx,dy,dz], name }]
+   opts:  { mini, az, el, maxW, maxH, seams, dims }
+   ══════════════════════════════════════════════════════════════ */
+const COL = {
+  blue:   { fill: '#dbe7ff', strong: '#a3bff5', line: '#1f4fbf', halo: '#a9c1f5' },
+  purple: { fill: '#ece3ff', strong: '#c9b2f4', line: '#5b2bb5', halo: '#cbb8f2' },
+  orange: { fill: '#ffe9cc', strong: '#f6c58c', line: '#9a4a00', halo: '#f3c58f' },
+  gray:   { fill: '#eef1f6', strong: '#c9d2e3', line: '#4a5878', halo: '#c3cde0' },
+  green:  { fill: '#dff3e6', strong: '#9fdcb5', line: '#08703f', halo: '#9fdcb5' },
+  red:    { fill: '#fde8e6', strong: '#f5b1aa', line: '#b3261e', halo: '#f3b2ab' },
+  gold:   { fill: '#fff0bf', strong: '#ffd75e', line: '#a86b00', halo: '#ffd75e' },
+};
+/* Colour meaning (same in every walkthrough): blue = the first part, purple = the second part, orange = a third part,
+   gold = the area of overlap or the unknown, green = the answer, red = a mistake. The face or edge a step uses
+   is filled in a stronger shade of its part's own colour with a thick outline. */
+const DEG = Math.PI / 180;
+const v3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], mul: (a, k) => [a[0] * k, a[1] * k, a[2] * k], len: a => Math.hypot(a[0], a[1], a[2]) };
+const avg3 = P => v3.mul(P.reduce((s, p) => v3.add(s, p), [0, 0, 0]), 1 / P.length);
+function newell(P) {
+  let n = [0, 0, 0];
+  for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; n = v3.add(n, [(a[1] - b[1]) * (a[2] + b[2]), (a[2] - b[2]) * (a[0] + b[0]), (a[0] - b[0]) * (a[1] + b[1])]); }
+  const l = v3.len(n) || 1; return v3.mul(n, 1 / l);
+}
+const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => '#' + hexRGB(a).map((v, i) => Math.round(v + (hexRGB(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+function faceName(n) {
+  if (n[2] > .99) return 'top'; if (n[2] < -.99) return 'bottom';
+  if (n[0] > .99) return 'right'; if (n[0] < -.99) return 'left';
+  if (n[1] < -.99) return 'front'; if (n[1] > .99) return 'back';
+  return 'slant';
+}
+function camera(o) {
+  const a = (o.az != null ? o.az : 32) * DEG, e = (o.el != null ? o.el : 26) * DEG;
+  const ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(e), se = Math.sin(e);
+  return {
+    P: p => { const D = -p[0] * sa + p[1] * ca; return [p[0] * ca + p[1] * sa, -(p[2] * ce + D * se)]; },
+    depth: p => (-p[0] * sa + p[1] * ca) * ce - p[2] * se,
+    g: [-sa * ce, ca * ce, -se],
+  };
+}
+function prismFaces(poly, ax, at, len, T) {
+  const P = (u, v, s) => T(ax === 'y' ? [at[0] + u, at[1] + s, at[2] + v] : [at[0] + s, at[1] + u, at[2] + v]);
+  const n = poly.length, c0 = poly.map(([u, v]) => P(u, v, 0)), c1 = poly.map(([u, v]) => P(u, v, len));
+  const F = [{ pts: c0 }, { pts: c1.slice().reverse() }];
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n; F.push({ pts: [c0[i], c0[j], c1[j], c1[i]], side: 's' + i }); }
+  const cen = avg3(c0.concat(c1));
+  F.forEach(f => { let nn = newell(f.pts); if (v3.dot(nn, v3.sub(avg3(f.pts), cen)) < 0) nn = v3.mul(nn, -1); f.n = nn; f.name = faceName(nn); });
+  return F;
+}
+const normAng = t => ((t % 360) + 360) % 360;
+function inArc(t, arc) { if (!arc) return true; const a = normAng(arc[0]), span = arc[1] - arc[0]; return normAng(t - a) <= span + 1e-6; }
+function cylParts(c, T, cam) {
+  const [cx, cy, z, r, h] = c.cyl, arc = c.arc && (c.arc[1] - c.arc[0]) < 360 ? c.arc : null;
+  const pt = (t, zz) => T([cx + r * Math.cos(t * DEG), cy + r * Math.sin(t * DEG), zz]);
+  const N = 72, angs = [];
+  if (arc) for (let i = 0; i <= N; i++) angs.push(arc[0] + (arc[1] - arc[0]) * i / N);
+  else for (let i = 0; i < N; i++) angs.push(360 * i / N);
+  const capPts = zz => arc ? [T([cx, cy, zz]), ...angs.map(t => pt(t, zz))] : angs.map(t => pt(t, zz));
+  const F = [{ pts: capPts(z + h), n: [0, 0, 1], name: 'top' }, { pts: capPts(z).reverse(), n: [0, 0, -1], name: 'bottom' }];
+  if (arc) [arc[0], arc[1]].forEach((t, k) => {
+    const q = [T([cx, cy, z]), pt(t, z), pt(t, z + h), T([cx, cy, z + h])];
+    let nn = newell(q); const mid = T([cx + r * Math.cos((arc[0] + arc[1]) / 2 * DEG), cy + r * Math.sin((arc[0] + arc[1]) / 2 * DEG), z]);
+    if (v3.dot(nn, v3.sub(avg3(q), T([cx, cy, z]))) < 0 || v3.dot(nn, v3.sub(mid, T([cx, cy, z]))) > 0) nn = v3.mul(nn, -1);
+    F.push({ pts: q, n: nn, name: 'cut' });
+  });
+  // visible part of the curved side: the half facing the viewer, clipped to the arc
+  const g = cam.g, tStar = Math.atan2(-g[1], -g[0]) / DEG;
+  const cand = [];
+  for (let i = 0; i <= 90; i++) cand.push(tStar - 90 + i * 2);
+  if (arc) [arc[0], arc[1]].forEach(t => { const d = normAng(t - (tStar - 90)); if (d <= 180) cand.push(tStar - 90 + d); });
+  cand.sort((p, q) => p - q);
+  const vis = cand.filter(t => inArc(t, arc));
+  let side = null;
+  if (vis.length > 1) {
+    const e0 = vis[0], e1 = vis[vis.length - 1];
+    side = {
+      bot: vis.map(t => pt(t, z)), top: vis.map(t => pt(t, z + h)),
+      sil0: Math.abs(e0 - (tStar - 90)) < .01, sil1: Math.abs(e1 - (tStar + 90)) < .01,
+    };
+  }
+  return { F, side };
+}
+function bbox3(P) {
+  const b = { x0: Infinity, y0: Infinity, z0: Infinity, x1: -Infinity, y1: -Infinity, z1: -Infinity };
+  P.forEach(p => { b.x0 = Math.min(b.x0, p[0]); b.x1 = Math.max(b.x1, p[0]); b.y0 = Math.min(b.y0, p[1]); b.y1 = Math.max(b.y1, p[1]); b.z0 = Math.min(b.z0, p[2]); b.z1 = Math.max(b.z1, p[2]); });
+  return b;
+}
+// back-to-front order: a part that is behind, below or left of another is drawn first
+function order3(C, cam) {
+  const n = C.length, E = 1e-6, before = Array.from({ length: n }, () => []), indeg = Array(n).fill(0);
+  const ov2 = (a, b) => !(a.X1 <= b.X0 + E || b.X1 <= a.X0 + E || a.Y1 <= b.Y0 + E || b.Y1 <= a.Y0 + E);
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    const A = C[i].bb, B = C[j].bb;
+    if (!ov2(C[i].sb, C[j].sb)) continue;
+    const seps = [];
+    if (A.y0 >= B.y1 - E) seps.push(-1); else if (B.y0 >= A.y1 - E) seps.push(1);
+    if (A.z1 <= B.z0 + E) seps.push(-1); else if (B.z1 <= A.z0 + E) seps.push(1);
+    if (A.x1 <= B.x0 + E) seps.push(-1); else if (B.x1 <= A.x0 + E) seps.push(1);
+    let s;
+    if (seps.length === 1) s = seps[0];
+    else s = cam.depth(C[i].cen) >= cam.depth(C[j].cen) ? -1 : 1;
+    if (s < 0) { before[i].push(j); indeg[j]++; } else { before[j].push(i); indeg[i]++; }
+  }
+  const out = [], q = [];
+  const pushReady = () => { for (let i = 0; i < n; i++) if (indeg[i] === 0 && !out.includes(i) && !q.includes(i)) q.push(i); };
+  pushReady();
+  while (q.length) {
+    q.sort((a, b) => cam.depth(C[b].cen) - cam.depth(C[a].cen));
+    const i = q.shift(); out.push(i); before[i].forEach(j => indeg[j]--); pushReady();
+  }
+  if (out.length < n) return C.map((c, i) => i).sort((a, b) => cam.depth(C[b].cen) - cam.depth(C[a].cen));
+  return out;
+}
+// straight edges shared by two visible faces in the same flat plane are seams: hide them so the object reads as one piece
+function seamCut(faces, extra = []) {
+  const E = 1e-6, key = f => f.n.map(v => Math.round(v * 1e4)).join(',') + '|' + Math.round(v3.dot(f.n, f.pts[0]) * 1e4) + '|' + (f.c.col || 'blue');
+  const groups = {};
+  faces.forEach(f => { (groups[key(f)] = groups[key(f)] || []).push(f); });
+  const seams = extra.slice();
+  const onLine = (p, a, u) => { const d = v3.sub(p, a), t = v3.dot(d, u); return v3.len(v3.sub(d, v3.mul(u, t))) < 1e-5 ? t : null; };
+  Object.values(groups).forEach(G => {
+    if (G.length < 2) return;
+    for (let i = 0; i < G.length; i++) for (let j = i + 1; j < G.length; j++) {
+      const A = G[i].pts, B = G[j].pts;
+      for (let a = 0; a < A.length; a++) {
+        const p = A[a], q = A[(a + 1) % A.length], L = v3.len(v3.sub(q, p)); if (L < E) continue;
+        const u = v3.mul(v3.sub(q, p), 1 / L);
+        for (let b = 0; b < B.length; b++) {
+          const t0 = onLine(B[b], p, u), t1 = onLine(B[(b + 1) % B.length], p, u);
+          if (t0 == null || t1 == null) continue;
+          const lo = Math.max(0, Math.min(t0, t1)), hi = Math.min(L, Math.max(t0, t1));
+          if (hi - lo > 1e-5) seams.push({ p: v3.add(p, v3.mul(u, lo)), q: v3.add(p, v3.mul(u, hi)) });
+        }
+      }
+    }
+  });
+  // return the visible pieces of an edge p→q
+  return (p, q) => {
+    const L = v3.len(v3.sub(q, p)); if (L < E || !seams.length) return [[p, q]];
+    const u = v3.mul(v3.sub(q, p), 1 / L); let cuts = [];
+    seams.forEach(s => { const t0 = onLine(s.p, p, u), t1 = onLine(s.q, p, u); if (t0 == null || t1 == null) return; const lo = Math.max(0, Math.min(t0, t1)), hi = Math.min(L, Math.max(t0, t1)); if (hi - lo > 1e-5) cuts.push([lo, hi]); });
+    if (!cuts.length) return [[p, q]];
+    cuts.sort((a, b) => a[0] - b[0]);
+    const out = []; let cur = 0;
+    cuts.forEach(([lo, hi]) => { if (lo > cur + 1e-5) out.push([cur, lo]); cur = Math.max(cur, hi); });
+    if (cur < L - 1e-5) out.push([cur, L]);
+    return out.map(([a, b]) => [v3.add(p, v3.mul(u, a)), v3.add(p, v3.mul(u, b))]);
+  };
+}
+let FIGN = 0;
+function fig3(items, o = {}) {
+  const mini = !!o.mini, cam = camera(o), fs = o.fs || (mini ? 17 : 20), lw = mini ? 2.5 : 3;
+  const C = items.filter(Boolean).map(c => {
+    const off = c.off || [0, 0, 0], T = p => v3.add(p, off), cc = COL[c.col || 'blue'];
+    let F, side = null;
+    if (c.box) { const [x, y, z, l, w, h] = c.box; F = prismFaces([[0, 0], [l, 0], [l, h], [0, h]], 'y', [x, y, z], w, T); }
+    else if (c.prism) F = prismFaces(c.prism, c.ax || 'y', c.at, c.len, T);
+    else { const cp = cylParts(c, T, cam); F = cp.F; side = cp.side; }
+    F.forEach(f => { f.vis = v3.dot(f.n, cam.g) < -1e-6; f.c = c; });
+    const all = F.reduce((s, f) => s.concat(f.pts), []);
+    const bb = bbox3(all), P2 = all.map(cam.P);
+    const sb = { X0: Math.min(...P2.map(p => p[0])), X1: Math.max(...P2.map(p => p[0])), Y0: Math.min(...P2.map(p => p[1])), Y1: Math.max(...P2.map(p => p[1])) };
+    return { c, cc, F, side, bb, sb, cen: avg3([[bb.x0, bb.y0, bb.z0], [bb.x1, bb.y1, bb.z1]]), T };
+  });
+  const ord = order3(C, cam);
+  const visF = C.reduce((s, k) => s.concat(k.F.filter(f => f.vis)), []);
+  // a half-cylinder joined to a flat face is smooth there: no line at its cut edges
+  const soft = [];
+  C.forEach(k => { const c = k.c; if (c.cyl && c.arc && c.arc[1] - c.arc[0] < 360) { const [cx, cy, z, r, h] = c.cyl; [c.arc[0], c.arc[1]].forEach(t => { const x = cx + r * Math.cos(t * DEG), y = cy + r * Math.sin(t * DEG); soft.push({ p: k.T([x, y, z]), q: k.T([x, y, z + h]) }); }); } });
+  const cut = o.seams ? ((p, q) => [[p, q]]) : seamCut(visF, soft);
+  // projected bounds → scale
+  let X0 = Infinity, X1 = -Infinity, Y0 = Infinity, Y1 = -Infinity;
+  C.forEach(k => { X0 = Math.min(X0, k.sb.X0); X1 = Math.max(X1, k.sb.X1); Y0 = Math.min(Y0, k.sb.Y0); Y1 = Math.max(Y1, k.sb.Y1); });
+  const maxW = o.maxW || (mini ? 300 : 560), maxH = o.maxH || (mini ? 190 : 330);
+  const s = Math.min(maxW / Math.max(X1 - X0, 1e-6), maxH / Math.max(Y1 - Y0, 1e-6));
+  const S = p => { const q = cam.P(p); return [(q[0] - X0) * s, (q[1] - Y0) * s]; };
+  const pts = P => P.map(p => S(p).map(r1).join(',')).join(' ');
+  const id = 'g' + (++FIGN);
+  let defs = '', body = '';
+  let gn = 0;
+  // shading across the whole round side, so half-cylinders match their full partner
+  const gradFor = (cc, c) => { const [cx, cy, z, r] = c.cyl, m = S((c.off ? v3.add([cx, cy, z], c.off) : [cx, cy, z])), gid = `${id}c${gn++}`; defs += `<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${r1(m[0] - r * s)}" x2="${r1(m[0] + r * s)}" y1="0" y2="0"><stop offset="0" stop-color="${mix(cc.fill, '#ffffff', .35)}"/><stop offset=".55" stop-color="${cc.fill}"/><stop offset="1" stop-color="${mix(cc.fill, cc.line, .22)}"/></linearGradient>`; return gid; };
+  const shadeOf = (f, cc) => {
+    const h = f.c.hl && (f.c.hl[f.name] || (f.side && f.c.hl[f.side]));
+    if (h) return { fill: h === true ? cc.strong : COL[h].strong, hl: h === true ? cc.line : COL[h].line };
+    const n = f.n; let fill = cc.fill;
+    if (n[2] > .5) fill = mix(cc.fill, '#ffffff', .5); else if (n[2] < -.5) fill = mix(cc.fill, cc.line, .2); else if (n[0] > .3) fill = mix(cc.fill, cc.line, .15);
+    return { fill };
+  };
+  const lines = [];   // highlighted outlines, drawn after each part
+  ord.forEach(i => {
+    const k = C[i], cc = k.cc, c = k.c;
+    let hlOut = '';
+    if (k.side) {
+      const sd = k.side, P = sd.bot.concat(sd.top.slice().reverse());
+      const h = c.hl && c.hl.side, fillS = h ? (h === true ? cc.strong : COL[h].strong) : `url(#${gradFor(cc, c)})`;
+      body += `<polygon points="${pts(P)}" fill="${fillS}" stroke="${h ? 'none' : cc.fill}" stroke-width="1"/>`;
+      const up = cam.g[2] < 0;   // looking down: bottom rim is the visible one
+      const rim = up ? sd.bot : sd.top;
+      body += `<polyline points="${pts(rim)}" fill="none" stroke="${cc.line}" stroke-width="${lw}" stroke-linejoin="round"/>`;
+      if (sd.sil0) body += `<polyline points="${pts([sd.bot[0], sd.top[0]])}" fill="none" stroke="${cc.line}" stroke-width="${lw}"/>`;
+      if (sd.sil1) body += `<polyline points="${pts([sd.bot[sd.bot.length - 1], sd.top[sd.top.length - 1]])}" fill="none" stroke="${cc.line}" stroke-width="${lw}"/>`;
+      if (h) hlOut += `<polygon points="${pts(P)}" fill="none" stroke="${h === true ? cc.line : COL[h].line}" stroke-width="${lw + 1.5}" stroke-linejoin="round"/>`;
+    }
+    k.F.filter(f => f.vis && f.name !== 'cut').forEach(f => {
+      const sh = shadeOf(f, cc);
+      body += `<polygon points="${pts(f.pts)}" fill="${sh.fill}" stroke="${sh.fill}" stroke-width="1" stroke-linejoin="round"/>`;
+      if (sh.hl) hlOut += `<polygon points="${pts(f.pts)}" fill="none" stroke="${sh.hl}" stroke-width="${lw + 1.5}" stroke-linejoin="round"/>`;
+    });
+    k.F.filter(f => f.vis && f.name !== 'cut').forEach(f => {
+      for (let a = 0; a < f.pts.length; a++) {
+        const p = f.pts[a], q = f.pts[(a + 1) % f.pts.length];
+        cut(p, q).forEach(([u, w]) => { body += `<line x1="${r1(S(u)[0])}" y1="${r1(S(u)[1])}" x2="${r1(S(w)[0])}" y2="${r1(S(w)[1])}" stroke="${cc.line}" stroke-width="${lw}" stroke-linecap="round"/>`; });
+      }
+    });
+    body += hlOut;
+    (c.patches || []).forEach(pa => {
+      let P;
+      if (pa.rect) { const [x0, y0, x1, y1, z] = pa.rect; P = [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]; }
+      else if (pa.circ) { const [x, y, z, r] = pa.circ; P = Array.from({ length: 48 }, (_, i) => [x + r * Math.cos(i / 48 * 2 * Math.PI), y + r * Math.sin(i / 48 * 2 * Math.PI), z]); }
+      else if (pa.side) { const [x0, y0, z0, x1, y1, z1] = pa.side; P = x0 === x1 ? [[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]] : [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]]; }
+      else P = pa.poly;
+      const pc = COL[pa.col || 'gold'];
+      body += `<polygon points="${pts(P.map(k.T))}" fill="${pc.strong}" stroke="${pc.line}" stroke-width="${lw}" stroke-dasharray="${pa.solid ? 'none' : '8 5'}" stroke-linejoin="round"/>`;
+    });
+  });
+  // dimension labels, on top of everything
+  const XC = (X1 - X0) * s / 2, YC = (Y1 - Y0) * s / 2;
+  const labs = [];
+  const dimList = C.reduce((acc, k) => acc.concat((k.c.dims || []).map(d => ({ d, k }))), []).concat((o.dims || []).map(d => ({ d, k: null })));
+  dimList.forEach(({ d, k }) => {
+    const T = k ? k.T : (p => p), a = S(T(d.a)), b = S(T(d.b)), cc = d.col ? COL[d.col] : (k ? k.cc : COL.gray);
+    if (d.hl) body += `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="${cc.halo}" stroke-width="${mini ? 10 : 12}" stroke-linecap="round" opacity=".9"/><line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="${cc.line}" stroke-width="${lw + 2}" stroke-linecap="round"/>`;
+    if (d.line) body += `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="${cc.line}" stroke-width="${lw}" stroke-dasharray="6 5"/>`;
+    if (d.t == null || d.t === '') return;
+    const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+    const cx0 = k ? ((k.sb.X0 + k.sb.X1) / 2 - X0) * s : XC, cy0 = k ? ((k.sb.Y0 + k.sb.Y1) / 2 - Y0) * s : YC;
+    const away = d.at ? d.at : ((m[0] - cx0) * nx + (m[1] - cy0) * ny >= 0 ? 1 : -1);
+    if (away < 0) { nx = -nx; ny = -ny; }
+    const t = String(d.t), tw = t.length * fs * .56 + 10;
+    const dist = (d.inside ? 0 : 8) + Math.abs(nx) * tw / 2 + Math.abs(ny) * fs * .62;
+    const X = d.inside ? m[0] : m[0] + nx * dist, Y = d.inside ? m[1] : m[1] + ny * dist;
+    labs.push({ X, Y, tw, h: fs * 1.3 });
+    body += txt(X, Y, t, { fs, unknown: d.q || isUnknown(t), fill: d.ink ? '#13213f' : cc.line });
+  });
+  C.forEach(k => { if (k.c.name) { const X = (k.sb.X0 + k.sb.X1) / 2, Y = k.c.nameBelow ? k.sb.Y1 : k.sb.Y0; const x = (X - X0) * s, y = (Y - Y0) * s + (k.c.nameBelow ? fs * .9 : -fs * .9); labs.push({ X: x, Y: y, tw: k.c.name.length * fs * .56 + 10, h: fs * 1.3 }); body += txt(x, y, k.c.name, { fs, fill: k.cc.line, w: 800 }); } });
+  // viewBox = drawing + labels
+  let vx0 = -4, vy0 = -4, vx1 = (X1 - X0) * s + 4, vy1 = (Y1 - Y0) * s + 4;
+  labs.forEach(L => { vx0 = Math.min(vx0, L.X - L.tw / 2 - 4); vx1 = Math.max(vx1, L.X + L.tw / 2 + 4); vy0 = Math.min(vy0, L.Y - L.h / 2 - 2); vy1 = Math.max(vy1, L.Y + L.h / 2 + 2); });
+  const W = vx1 - vx0, H = vy1 - vy0;
+  return `<svg class="fig" viewBox="${r1(vx0)} ${r1(vy0)} ${r1(W)} ${r1(H)}" width="${Math.round(W)}" height="${Math.round(H)}" role="img" aria-label="${esc(o.label || 'figure')}">${defs ? `<defs>${defs}</defs>` : ''}${body}</svg>`;
+}
+const mini3 = (items, o = {}) => fig3(items, { mini: true, ...o });
+
+/* ══════════════════════════════════════════════════════════════
+   OBJECT BUILDERS
+   ══════════════════════════════════════════════════════════════ */
+const PI = Math.PI;
+const bx = (x, y, z, l, w, h, col = 'blue', more = {}) => ({ box: [x, y, z, l, w, h], col, ...more });
+const cyl = (cx, cy, z, r, h, col = 'blue', more = {}) => ({ cyl: [cx, cy, z, r, h], col, ...more });
+const wedge = (pts, at, len, col = 'blue', more = {}) => ({ prism: pts, ax: 'y', at, len, col, ...more });
+const re = (c, o) => ({ ...c, ...o });                       // copy a part with changes (colour, highlight, offset...)
+const withD = (c, ...d) => ({ ...c, dims: (c.dims || []).concat(d.filter(Boolean)) });
+// edge labels on a box: length along the front, width (depth) along the right side, height up the left front edge
+const eL = (c, t, o = {}) => { const [x, y, z, l, w, h] = c.box, zz = o.top ? z + h : z, yy = o.back ? y + w : y; return { a: [x, yy, zz], b: [x + l, yy, zz], t, ...o }; };
+const eW = (c, t, o = {}) => { const [x, y, z, l, w, h] = c.box, zz = o.top ? z + h : z, xx = o.left ? x : x + l; return { a: [xx, y, zz], b: [xx, y + w, zz], t, ...o }; };
+const eH = (c, t, o = {}) => { const [x, y, z, l, w, h] = c.box, xx = o.right ? x + l : x, yy = o.back ? y + w : y; return { a: [xx, yy, z], b: [xx, yy, z + h], t, ...o }; };
+// labels on a cylinder: radius or diameter across the top, height up the right side
+const eR = (c, t, o = {}) => { const [cx, cy, z, r, h] = c.cyl, zz = o.bot ? z : z + h, th = (o.ang || 0) * DEG; return { a: [cx, cy, zz], b: [cx + r * Math.cos(th), cy + r * Math.sin(th), zz], t, line: true, inside: true, ink: true, ...o }; };
+const eDi = (c, t, o = {}) => { const [cx, cy, z, r, h] = c.cyl, zz = o.bot ? z : z + h; return { a: [cx - r, cy, zz], b: [cx + r, cy, zz], t, line: true, inside: true, ink: true, ...o }; };
+const eCH = (c, t, o = {}) => { const [cx, cy, z, r, h] = c.cyl, a = 32 * DEG, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); return { a: [x, y, z], b: [x, y, z + h], t, at: 1, ...o }; };
+
+const boxSA = (l, w, h) => 2 * (l * w + l * h + w * h);
+const circA = r => PI * r * r;
+const cylSA = (r, h) => 2 * PI * r * r + 2 * PI * r * h;
+const r1d = n => Math.round(n * 10) / 10;
+const nearInt = n => Math.abs(n - Math.round(n)) < 1e-9;
+// a value as shown in a step: exact numbers as they are, anything with π rounded to 1 decimal place
+const fx = n => nearInt(n * 100) ? f(n) : f(r1d(n));
+const eqx = n => nearInt(n * 100) ? `= ${f(n)}` : `≈ ${f(r1d(n))}`;
+const sq = n => `${f(n)}²`;
+const u2 = u => u + '²';
+const ar = (v, u) => `${fx(v)} ${u2(u)}`;
+// an answer that used π: rounded to the nearest whole number, and 3.14 is fine too
+const numPi = (v, u) => num(Math.round(v), { post: u2(u), tol: Math.max(1, Math.abs(v) * .003) });
+const numA = (v, u) => num(v, { post: u2(u) });
+const ROUNDQ = 'Round to the nearest whole number.';
+const figRow = (...items) => `<div class="figrow">${items.map(([svg, cap]) => `<figure>${svg}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`).join('')}</div>`;
+
+/* ══════════════════════════════════════════════════════════════
+   SECTIONS
+   ══════════════════════════════════════════════════════════════ */
+const SECTIONS = [
+  { id: 'GS', t: 'Warm-up: One Prism or Cylinder', g: 1 },
+  { id: '4.1', t: 'Exploring Cube Structures', g: 2 },
+  { id: '4.2', t: 'Composite Objects and Their Components', g: 2 },
+  { id: '4.3', t: 'Area of Overlap', g: 3 },
+  { id: '4.4', t: 'Surface Area of Composite Objects', g: 4 },
+  { id: '4.5', t: 'Solving Surface Area Problems', g: 4 },
+];
+const REVIEWS = [
+  { id: 'mid', t: 'Mid-Chapter Review', d: 'Sections 4.1 – 4.3', ids: ['4.1', '4.2', '4.3'] },
+  { id: 'unit', t: 'Full Unit Review', d: 'Everything, 4.1 – 4.5', ids: ['4.1', '4.2', '4.3', '4.4', '4.5'] },
+];
+
+/* ══════════════════════════════════════════════════════════════
+   WALKTHROUGH STEPS
+   A step is W(text, diagram). In step text, wrap a vocabulary word as
+   [[surface area]] (or [[key|shown words]]): the first time it appears in
+   a walkthrough it is defined in plain words, after that it is just
+   highlighted. Colours: ga = blue (first part), gb = purple (second part),
+   qq = gold (overlap or unknown), mk = green box (the answer), xx = red (a mistake).
+   ══════════════════════════════════════════════════════════════ */
+const VOCAB = {
+  'surface area': 'the total area of all the faces of a 3-D object.',
+  'face': 'one flat surface of a 3-D object.',
+  'rectangular prism': 'a 3-D object with 6 rectangle faces, like a box.',
+  'triangular prism': 'a 3-D object with 2 matching triangle faces joined by 3 rectangles.',
+  'cylinder': 'a 3-D object with 2 matching circle faces joined by one curved side.',
+  'radius': 'the distance from the centre of a circle to its edge. It is half the diameter.',
+  'diameter': 'the distance across a circle through its centre. It is 2 times the radius.',
+  'circumference': 'the distance around a circle: 2 × π × radius.',
+  'composite object': 'an object made by joining simpler objects, such as prisms and cylinders.',
+  'component': 'one of the simpler objects that a composite object is made of.',
+  'decompose': 'to break an object into its components.',
+  'area of overlap': 'the area where two components touch. It is hidden inside the object, so you can\'t see it from outside.',
+  'exposed face': 'a face you could touch from outside. A face glued to another cube is not exposed.',
+  'hypotenuse': 'the longest side of a right triangle, across from the right angle.',
+  'pythagorean theorem': 'in a right triangle, a² + b² = c², where c is the hypotenuse.',
+  'square metre': 'the area of a square 1 m long and 1 m wide.',
+  'rise': 'the height of one step.',
+  'tread': 'the length of one step, the part you stand on.',
+};
+// render steps 1..n: [[word]] markup becomes a highlighted word, with its definition the first time
+function renderSteps(steps, n) {
+  const seen = new Set();
+  return `<ol class="steps">${steps.slice(0, n).map((s0, i) => {
+    const s = typeof s0 === 'string' ? { t: s0 } : s0;
+    const defs = [];
+    const txt = s.t.replace(/([\d?°%)²]) ([×÷+−=≈]) (?=[\d−?(π])/g, '$1&nbsp;$2&nbsp;').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, key, shown) => {
+      const k = key.toLowerCase();
+      if (VOCAB[k] && !seen.has(k)) { seen.add(k); defs.push(`<span class="def">📘 <b>${key[0].toUpperCase() + key.slice(1)}:</b> ${VOCAB[k]}</span>`); }
+      return `<span class="vocab">${shown || key}</span>`;
+    });
+    const cls = i === steps.length - 1 ? 'final' : (i === n - 1 ? 'now' : '');
+    return `<li class="${cls}"><span class="sn">${i + 1}</span><div class="st">${txt}${defs.join('')}</div>${s.fig ? `<div class="sd">${s.fig}</div>` : ''}</li>`;
+  }).join('')}</ol>`;
+}
+/* small calculation card beside a step: sdCalc('line 1', 'line 2') */
+const sdCalc = (...lines) => `<div class="sd-calc">${lines.map(l => `<div>${l}</div>`).join('')}</div>`;
+const ga = v => `<span class="ga">${v}</span>`, gb = v => `<span class="gb">${v}</span>`, mk = v => `<mark>${v}</mark>`;
+const qq = v => `<span class="q">${v}</span>`, xx = v => `<span class="x">${v}</span>`, cc = v => `<span class="c">${v}</span>`, go = v => `<span class="go">${v}</span>`;
+/* side-by-side result cards: [{ top, main, sub, win|lose }] */
+const sdCmp = items => `<div class="sd-cmp">${items.map(i => `<div class="${i.win ? 'win' : i.lose ? 'lose' : ''}">${i.top ? `<small>${i.top}</small>` : ''}${i.main}${i.sub ? `<small>${i.sub}</small>` : ''}</div>`).join('')}</div>`;
+const W = (t, figure) => ({ t, fig: figure });      // one walkthrough step: text + the picture it uses
+
+/* ── shared walkthroughs ── */
+// surface area of one rectangular prism, one matching pair of faces per step
+function boxSAsteps(c, u, o = {}) {
+  const [, , , l, w, h] = c.box, A = l * h, B = l * w, Cc = w * h, T = 2 * (A + B + Cc);
+  const d3 = (hl, dims) => mini3([re(c, { hl, dims })]);
+  const steps = [
+    W(`A [[rectangular prism]] has 6 [[face|faces]] in 3 matching pairs. The front and back are each ${f(l)} by ${f(h)}: 2 × (${f(l)} × ${f(h)}) = ${f(2 * A)}.`, d3({ front: true }, [eL(c, f(l), { hl: 1 }), eH(c, f(h), { hl: 1 })])),
+    W(`The top and bottom are each ${f(l)} by ${f(w)}: 2 × (${f(l)} × ${f(w)}) = ${f(2 * B)}.`, d3({ top: true }, [eL(c, f(l), { top: 1, hl: 1 }), eW(c, f(w), { top: 1, hl: 1 })])),
+    W(`The two ends are each ${f(w)} by ${f(h)}: 2 × (${f(w)} × ${f(h)}) = ${f(2 * Cc)}.`, d3({ right: true }, [eW(c, f(w), { hl: 1 }), eH(c, f(h), { right: 1, hl: 1 })])),
+  ];
+  if (o.noTop) steps.push(W(`There is no top, so take one top face away: ${f(T)} − ${f(B)} = <b>${f(T - B)} ${u2(u)}</b>. That is the [[surface area]].`, mini3([re(c, { col: 'green' })])));
+  else if (o.noBottom) steps.push(W(`Add the pairs: ${f(2 * A)} + ${f(2 * B)} + ${f(2 * Cc)} = ${f(T)}. The bottom isn't counted, so take one ${f(l)} by ${f(w)} face away: ${f(T)} − ${f(B)} = <b>${f(T - B)} ${u2(u)}</b>.`, mini3([re(c, { col: 'green' })])));
+  else steps.push(W(`Add the three pairs: ${f(2 * A)} + ${f(2 * B)} + ${f(2 * Cc)} = <b>${f(T)} ${u2(u)}</b>. That is the [[surface area]].`, mini3([re(c, { col: 'green' })])));
+  return steps;
+}
+// surface area of one cylinder: two circles, then the side unrolled into a rectangle
+function cylSAsteps(c, u, o = {}) {
+  const [, , , r, h] = c.cyl, E = circA(r), C = 2 * PI * r, Sd = C * h;
+  const ends = o.noTop ? 1 : 2, T = ends * E + Sd;
+  const st = [];
+  if (o.d) st.push(W(`The [[radius]] is half the [[diameter]]: ${f(2 * r)} ÷ 2 = ${f(r)}.`, mini3([re(c, { dims: [eDi(c, f(2 * r), { hl: 1 })] })])));
+  st.push(W(`${o.noTop ? 'The bottom is a circle' : 'The top and bottom are circles'} with radius ${f(r)}. One circle: π × ${sq(r)} ${eqx(E)}.${o.noTop ? '' : ` Two of them: 2 × ${fx(E)} ${eqx(2 * E)}.`}`, mini3([re(c, { hl: { top: true }, dims: [eR(c, f(r), { hl: 1 })] })])));
+  st.push(W(`Unroll the curved side: it becomes a rectangle. Its length is the [[circumference]], 2 × π × ${f(r)} ${eqx(C)}.`, sdCalc(`2 × π × ${f(r)} ${eqx(C)}`, cc('distance around the circle'))));
+  st.push(W(`The side rectangle is ${fx(C)} long and ${f(h)} tall. Multiply, using the unrounded length: 2 × π × ${f(r)} × ${f(h)} ${eqx(Sd)}.`, mini3([re(c, { hl: { side: true }, dims: [eCH(c, f(h), { hl: 1 })] })])));
+  st.push(W(`Add the ${o.noTop ? 'bottom' : 'circles'} and the side: ${fx(ends * E)} + ${fx(Sd)} ${eqx(T)}. Rounded, the [[surface area]] is <b>${f(Math.round(T))} ${u2(u)}</b>.`, mini3([re(c, { col: 'green' })])));
+  return st;
+}
+// one line: the surface area of a box part, written out
+const boxLine = (l, w, h) => `2 × (${f(l)} × ${f(w)}) + 2 × (${f(l)} × ${f(h)}) + 2 × (${f(w)} × ${f(h)})<br>= ${f(2 * l * w)} + ${f(2 * l * h)} + ${f(2 * w * h)} = ${f(boxSA(l, w, h))}`;
+const cylLine = (r, h) => `2 × π × ${sq(r)} + 2 × π × ${f(r)} × ${f(h)}<br>${eqx(2 * circA(r))} + ${fx(2 * PI * r * h)} ${eqx(cylSA(r, h))}`;
+// finishing steps for "add the parts, then subtract twice the overlap"
+function subtractTwice(total, ov, u, finalFig, ovName = 'overlap') {
+  return [
+    W(`Each part's surface area counted the [[area of overlap]] once, so it was counted <b>twice</b>. It's hidden inside, so take it away twice: 2 × ${fx(ov)} ${eqx(2 * ov)}.`, sdCalc(`2 × ${qq(fx(ov))} ${eqx(2 * ov)}`, cc(`once for each part that touches`))),
+    W(`${fx(total)} − ${fx(2 * ov)} ${eqx(total - 2 * ov)}. The [[surface area]] of the object is <b>${nearInt(total - 2 * ov) ? f(total - 2 * ov) : f(Math.round(total - 2 * ov))} ${u2(u)}</b>.`, finalFig),
+  ];
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CUBE STRUCTURES (4.1)
+   A structure is a height map: columns of cubes on the table, no gaps
+   under any cube. With two rows, the back row is never lower than the
+   front row, so every column can be seen.
+   ══════════════════════════════════════════════════════════════ */
+function heightMap(n, rows) {
+  for (let tries = 0; tries < 200; tries++) {
+    const Wd = 4, Hm = 3, H = Array.from({ length: Wd }, () => Array(rows).fill(0));
+    H[0][rows - 1] = 1; let placed = 1, guard = 0;
+    while (placed < n && guard++ < 400) {
+      const x = ri(0, Wd - 1), y = ri(0, rows - 1);
+      const has = H[x][y] > 0, nb = [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].some(([a, b]) => a >= 0 && a < Wd && b >= 0 && b < rows && H[a][b] > 0);
+      if (!has && !nb) continue;
+      if (H[x][y] >= Hm) continue;
+      if (rows === 2 && y === 0 && H[x][0] + 1 > H[x][1]) continue;
+      H[x][y]++; placed++;
+    }
+    if (placed !== n) continue;
+    // keep it compact: drop empty columns on the left
+    while (H[0].every(v => v === 0)) { H.shift(); H.push(Array(rows).fill(0)); }
+    const V = [];
+    H.forEach((col, x) => col.forEach((h, y) => { for (let z = 0; z < h; z++) V.push([x, y, z]); }));
+    if (rows === 2 && !H.some(c => c[0] > 0)) continue;
+    if (Math.max(...H.map(c => Math.max(...c))) < 2) continue;
+    return V;
+  }
+  return [[0, 0, 0], [1, 0, 0], [1, 0, 1], [2, 0, 0]].slice(0, n);
+}
+const DIRS = { up: [0, 0, 1], down: [0, 0, -1], front: [0, -1, 0], back: [0, 1, 0], right: [1, 0, 0], left: [-1, 0, 0] };
+function cubeInfo(V) {
+  const has = (x, y, z) => V.some(p => p[0] === x && p[1] === y && p[2] === z);
+  const cnt = {}; let contacts = 0;
+  Object.entries(DIRS).forEach(([k, d]) => { cnt[k] = V.filter(p => !has(p[0] + d[0], p[1] + d[1], p[2] + d[2])).length; });
+  V.forEach(p => { if (has(p[0] + 1, p[1], p[2])) contacts++; if (has(p[0], p[1] + 1, p[2])) contacts++; if (has(p[0], p[1], p[2] + 1)) contacts++; });
+  const exposed = Object.values(cnt).reduce((a, b) => a + b, 0);
+  return { n: V.length, cnt, contacts, exposed, has };
+}
+// draw cubes; hlDir highlights every exposed face pointing that way
+function cubes(V, o = {}) {
+  const I = cubeInfo(V), nm = { up: 'top', front: 'front', right: 'right', down: 'bottom', back: 'back', left: 'left' };
+  return fig3(V.map(p => {
+    const hl = {};
+    (o.hl || []).forEach(dn => { const d = DIRS[dn]; if (!I.has(p[0] + d[0], p[1] + d[1], p[2] + d[2])) hl[nm[dn]] = o.hlCol || true; });
+    return bx(p[0], p[1], p[2], 1, 1, 1, o.col || 'blue', { hl });
+  }), { seams: true, mini: o.mini, maxW: o.maxW || (o.mini ? 260 : 420), maxH: o.maxH || (o.mini ? 170 : 260), el: o.el, az: o.az });
+}
+function cubeSteps(V, s, o = {}) {
+  const I = cubeInfo(V), U = I.cnt.up, F = I.cnt.front, R = I.cnt.right, N = I.exposed;
+  const st = [
+    W(`Count the [[exposed face|exposed faces]] pointing up: <b>${U}</b>. Every face pointing up has a matching face pointing down, so there are ${U} on the bottom too.`, cubes(V, { mini: 1, hl: ['up'] })),
+    W(`Count the exposed faces pointing to the front: <b>${F}</b>. The back has the same number: ${F}.`, cubes(V, { mini: 1, hl: ['front'] })),
+    W(`Count the exposed faces pointing right: <b>${R}</b>. The left side has the same number: ${R}.`, cubes(V, { mini: 1, hl: ['right'] })),
+  ];
+  if (o.noBottom) {
+    st.push(W(`Add all six directions: 2 × (${U} + ${F} + ${R}) = ${N}. The ${U} bottom faces sit on the table, so take them away: ${N} − ${U} = <b>${N - U}</b>${s ? '' : ' faces'}.`, sdCalc(`2 × (${U} + ${F} + ${R}) = ${N}`, `${N} − ${U} = ${s ? N - U : mk(N - U)}`)));
+    if (s) st.push(W(`Each face is ${s} cm by ${s} cm, so it has an area of ${s} × ${s} = ${s * s} cm². Total: ${N - U} × ${s * s} = <b>${(N - U) * s * s} cm²</b>.`, sdCalc(`${N - U} × ${s * s} = ${mk((N - U) * s * s)}`, cc('faces × area of one face'))));
+  } else {
+    st.push(W(`Add all six directions: 2 × (${U} + ${F} + ${R}) = <b>${N}</b> exposed faces.`, sdCalc(`2 × (${U} + ${F} + ${R}) = ${s ? N : mk(N)}`, cc('up and down, front and back, left and right'))));
+    if (s) st.push(W(`Each face is ${s} cm by ${s} cm, so it has an area of ${s} × ${s} = ${s * s} cm². The [[surface area]] is ${N} × ${s * s} = <b>${N * s * s} cm²</b>.`, sdCalc(`${N} × ${s * s} = ${mk(N * s * s)}`, cc('faces × area of one face'))));
+  }
+  return st;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   GENERATORS
+   each returns { q, vis?, ans, hint, steps, trap?, help? }
+   ══════════════════════════════════════════════════════════════ */
+const G = {};
+
+/* ───────── Warm-up: surface area of one object ───────── */
+G['GS'] = {
+  mild: [
+    () => { // rectangular prism
+      let l, w, h; do { l = pick([8, 10, 12, 15, 20]); w = pick([4, 5, 6, 8, 10]); h = pick([3, 4, 5, 6, 10]); } while (l === w || w === h || l === h);
+      const c = bx(0, 0, 0, l, w, h), T = boxSA(l, w, h);
+      return {
+        q: `What is the <b>surface area</b> of this rectangular prism? Count every face.`,
+        vis: fig3([withD(c, eL(c, l + ' cm'), eW(c, w + ' cm'), eH(c, h + ' cm'))]),
+        ans: numA(T, 'cm'),
+        hint: `A rectangular prism has 6 faces in 3 matching pairs: front and back, top and bottom, left and right. Find one face from each pair, double it, then add.`,
+        trap: v => l * w * h !== T && near(v[0], l * w * h, 1e-6) ? `${f(l * w * h)} is ${l} × ${w} × ${h}, the <i>volume</i>. Surface area adds up the areas of the faces.` :
+          near(v[0], T / 2, 1e-6) ? `You found one face from each pair. Every face has a matching face on the opposite side, so double it.` :
+          near(v[0], T - l * w, 1e-6) ? `That leaves out one face. The question says count every face, bottom included.` : null,
+        steps: boxSAsteps(c, 'cm'),
+      };
+    },
+    () => { // area of one circle face, given the diameter
+      const d = pick([6, 8, 10, 12, 14, 16, 20]), r = d / 2, h = pick([8, 10, 12, 15]);
+      const c = cyl(0, 0, 0, r, h), A = circA(r);
+      return {
+        q: `The top of this can is a circle. What is the <b>area of the top</b>? ${ROUNDQ}`,
+        vis: fig3([withD(re(c, { hl: { top: 'gold' } }), eDi(c, `d = ${d} cm`), eCH(c, h + ' cm'))], { maxH: 300 }),
+        ans: numPi(A, 'cm'),
+        hint: `The area of a circle is π × radius × radius. The radius is half of the diameter.`,
+        trap: v => near(v[0], PI * d * d, 2) ? `You used the diameter, ${d}, in place of the radius. The radius is half of it: ${r}.` :
+          near(v[0], PI * d, 1) ? `π × ${d} is the circumference, the distance around the circle. Area needs π × radius × radius.` :
+          near(v[0], 2 * PI * r, 1) && d !== 4 ? `2 × π × r is the circumference. Area is π × r × r.` : null,
+        steps: [
+          W(`The [[radius]] is half the [[diameter]]: ${d} ÷ 2 = ${r}.`, mini3([re(c, { dims: [eDi(c, String(d), { hl: 1 })] })])),
+          W(`Area of a circle = π × radius × radius: π × ${sq(r)} = π × ${r * r} ${eqx(A)}.`, mini3([re(c, { hl: { top: true }, dims: [eR(c, String(r), { hl: 1 })] })])),
+          W(`Rounded, the top has an area of <b>${Math.round(A)} cm²</b>.`, mini3([re(c, { col: 'green', hl: { top: true } })])),
+        ],
+      };
+    },
+  ],
+  medium: [
+    () => { // closed cylinder
+      const r = pick([3, 4, 5, 6, 8, 10]), h = pick([5, 8, 10, 12, 15, 20]), useD = Math.random() < .5;
+      const c = cyl(0, 0, 0, r, h), T = cylSA(r, h);
+      return {
+        q: `What is the <b>surface area</b> of this closed cylinder? ${ROUNDQ}`,
+        vis: fig3([withD(c, useD ? eDi(c, `d = ${2 * r} cm`) : eR(c, `r = ${r} cm`), eCH(c, h + ' cm'))], { maxH: 300 }),
+        ans: numPi(T, 'cm'),
+        hint: `A closed cylinder has two circles and one curved side. The side unrolls into a rectangle: its length is the circumference and its width is the height.`,
+        trap: v => near(v[0], circA(r) + 2 * PI * r * h, 1.5) ? `You counted one circle. A closed cylinder has a top <i>and</i> a bottom.` :
+          near(v[0], 2 * PI * r * h, 1.5) ? `That's only the curved side. Add the two circles.` :
+          near(v[0], cylSA(2 * r, h), 2) ? `You used the diameter as the radius. The radius is ${r}.` :
+          near(v[0], PI * r * r * h, 1.5) ? `π × r² × h is the volume. Surface area adds the areas of the circles and the side.` : null,
+        steps: cylSAsteps(c, 'cm', { d: useD }),
+      };
+    },
+    () => { // right triangular prism (wedge)
+      const [a0, b0, c0] = pick([[4, 3, 5], [8, 6, 10], [12, 5, 13], [12, 9, 15], [15, 8, 17]]);
+      const L = pick([10, 12, 15, 20, 25]);
+      const P = wedge([[0, 0], [a0, 0], [a0, b0]], [0, 0, 0], L), tri = a0 * b0 / 2, T = 2 * tri + (a0 + b0 + c0) * L;
+      const D = [{ a: [0, 0, 0], b: [a0, 0, 0], t: a0 + ' cm' }, { a: [a0, 0, 0], b: [a0, 0, b0], t: b0 + ' cm', at: 1 }, { a: [0, 0, 0], b: [a0, 0, b0], t: c0 + ' cm', at: -1 }, { a: [a0, 0, 0], b: [a0, L, 0], t: L + ' cm' }];
+      const m = (hl, dims) => mini3([re(P, { hl, dims })]);
+      return {
+        q: `What is the <b>surface area</b> of this right triangular prism?`,
+        vis: fig3([re(P, { dims: D })]),
+        ans: numA(T, 'cm'),
+        hint: `A triangular prism has 2 triangles and 3 rectangles. Each triangle is base × height ÷ 2. Each rectangle is one side of the triangle × ${L}.`,
+        trap: v => near(v[0], 2 * a0 * b0 + (a0 + b0 + c0) * L, 1e-6) ? `You found each triangle as ${a0} × ${b0}. That's a rectangle. A triangle is half of it: ${a0} × ${b0} ÷ 2.` :
+          near(v[0], tri + (a0 + b0 + c0) * L, 1e-6) ? `You counted one triangle. There's one on each end, so count two.` :
+          near(v[0], 2 * tri + (a0 + b0) * L, 1e-6) ? `You left out the slanted rectangle, ${c0} × ${L}.` : null,
+        steps: [
+          W(`A right [[triangular prism]] has 2 triangle [[face|faces]]. Each is ${a0} × ${b0} ÷ 2 = ${f(tri)}. Two triangles: 2 × ${f(tri)} = ${f(2 * tri)}.`, m({ front: true }, [{ ...D[0], t: a0, hl: 1 }, { ...D[1], t: b0, hl: 1 }])),
+          W(`The bottom rectangle is ${a0} × ${L} = ${a0 * L}.`, m({ bottom: true, s0: true }, [{ ...D[0], t: a0 }, { ...D[3], t: L, hl: 1 }])),
+          W(`The upright rectangle is ${b0} × ${L} = ${b0 * L}.`, m({ right: true }, [{ ...D[1], t: b0 }, { ...D[3], t: L, hl: 1 }])),
+          W(`The slanted rectangle is ${c0} × ${L} = ${c0 * L}.`, m({ slant: true }, [{ ...D[2], t: c0 }, { ...D[3], t: L, hl: 1 }])),
+          W(`Add them: ${f(2 * tri)} + ${a0 * L} + ${b0 * L} + ${c0 * L} = <b>${f(T)} cm²</b>.`, mini3([re(P, { col: 'green' })])),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { // error analysis: forgot to double the pairs
+      let l, w, h; do { l = pick([10, 12, 15, 20, 25]); w = pick([4, 5, 6, 8]); h = pick([3, 5, 6, 10]); } while (w === h);
+      const c = bx(0, 0, 0, l, w, h), T = boxSA(l, w, h), wrong = l * w + l * h + w * h;
+      return {
+        q: `Priya found the surface area of this box like this: <b>${l} × ${w} + ${l} × ${h} + ${w} × ${h} = ${wrong} cm²</b>. Is she right? <b>Fix it:</b> what is the surface area?`,
+        vis: fig3([withD(c, eL(c, l + ' cm'), eW(c, w + ' cm'), eH(c, h + ' cm'))]),
+        ans: numA(T, 'cm'),
+        hint: `Count Priya's faces. She has 3. How many faces does a box have?`,
+        trap: v => near(v[0], wrong, 1e-6) ? `That's Priya's answer. She found 3 faces, but a box has 6.` :
+          l * w * h !== T && near(v[0], l * w * h, 1e-6) ? `${l} × ${w} × ${h} is the volume, not the surface area.` :
+          near(v[0], 4 * wrong, 1e-6) ? `Each face has <i>one</i> matching face, so double Priya's total, don't multiply by 4.` : null,
+        steps: [
+          W(`Priya found one face from each pair: front, top and end. A box has 6 [[face|faces]], so she missed the back, bottom and other end. She is not right.`, mini3([re(c, { col: 'red', hl: { front: 'red', top: 'red', right: 'red' } })])),
+          ...boxSAsteps(c, 'cm').slice(0, 3),
+          W(`Add the three pairs: ${f(2 * l * h)} + ${f(2 * l * w)} + ${f(2 * w * h)} = <b>${f(T)} cm²</b>. That is double Priya's answer.`, mini3([re(c, { col: 'green' })])),
+        ],
+      };
+    },
+    () => { // open-top box or cylinder
+      if (Math.random() < .5) {
+        let l, w, h; do { l = pick([30, 40, 50, 60]); w = pick([20, 25, 30]); h = pick([15, 20, 25, 30]); } while (w === h || l === w);
+        const c = bx(0, 0, 0, l, w, h, 'orange'), T = boxSA(l, w, h) - l * w;
+        return {
+          q: `A planter box has <b>no top</b>. How much wood is needed to build it? (Find the surface area.)`,
+          vis: fig3([withD(re(c, { hl: { top: 'gold' } }), eL(c, l + ' cm'), eW(c, w + ' cm'), eH(c, h + ' cm'))]),
+          ans: numA(T, 'cm'),
+          hint: `Find the area of all 6 faces, then take away the face that isn't there.`,
+          trap: v => near(v[0], T + l * w, 1e-6) ? `That includes a top. The planter is open, so leave the top out.` :
+            near(v[0], T - l * w, 1e-6) ? `That leaves out the top <i>and</i> the bottom. The planter has a bottom.` :
+            near(v[0], l * w * h, 1e-6) ? `That's the volume: how much soil fits inside. Wood covers the faces.` : null,
+          steps: boxSAsteps(c, 'cm', { noTop: true }),
+        };
+      }
+      const r = pick([4, 5, 6, 8, 10]), h = pick([8, 10, 12, 15, 20]);
+      const c = cyl(0, 0, 0, r, h, 'orange'), T = circA(r) + 2 * PI * r * h;
+      return {
+        q: `A metal can has a bottom but <b>no lid</b>. How much metal is used to make it? ${ROUNDQ}`,
+        vis: fig3([withD(c, eR(c, `r = ${r} cm`), eCH(c, h + ' cm'))], { maxH: 300 }),
+        ans: numPi(T, 'cm'),
+        hint: `There is one circle (the bottom) and the curved side. The side unrolls into a rectangle: circumference × height.`,
+        trap: v => near(v[0], cylSA(r, h), 1.5) ? `That includes a lid. The can is open, so count only one circle.` :
+          near(v[0], 2 * PI * r * h, 1.5) ? `That's only the side. Add the bottom circle.` :
+          near(v[0], PI * r * r * h, 1.5) ? `That's the volume. Count the metal on the surfaces.` : null,
+        steps: cylSAsteps(c, 'cm', { noTop: true }),
+      };
+    },
+  ],
+};
+
+/* ───────── 4.1 Exploring Cube Structures ───────── */
+G['4.1'] = {
+  mild: [
+    () => { // count exposed faces
+      const n = ri(4, 6), V = heightMap(n, 1), I = cubeInfo(V);
+      return {
+        q: `This structure is made of <b>${n} cubes</b>. Every cube sits on the table or on another cube. How many square faces of the cubes are <b>exposed</b> (on the outside), including the bottom?`,
+        vis: cubes(V),
+        ans: num(I.exposed, { post: 'faces' }),
+        hint: `Count by direction: faces pointing up, to the front and to the right. Each one has a matching face on the opposite side.`,
+        trap: v => near(v[0], 6 * n, 1e-6) ? `6 × ${n} counts every face of every cube, even the faces glued together inside.` :
+          near(v[0], 6 * n - I.contacts, 1e-6) ? `Each place where two cubes touch hides <i>two</i> faces, one on each cube.` :
+          near(v[0], I.exposed - I.cnt.down, 1e-6) ? `That leaves out the bottom. The question says include the faces on the table.` : null,
+        steps: cubeSteps(V, 0),
+      };
+    },
+    () => { // a row of cubes, surface area in cm²
+      const n = ri(3, 6), s = pick([2, 3, 4]), V = Array.from({ length: n }, (_, i) => [i, 0, 0]), N = 4 * n + 2;
+      return {
+        q: `${n} cubes are joined in a row. Each cube has edges <b>${s} cm</b> long. What is the surface area of the row?`,
+        vis: cubes(V) + `<div class="note">Each edge is ${s} cm.</div>`,
+        ans: numA(N * s * s, 'cm'),
+        hint: `Count the exposed faces first. Then find the area of one face: ${s} cm × ${s} cm.`,
+        trap: v => near(v[0], 6 * n * s * s, 1e-6) ? `That counts every face of every cube, even the ${2 * (n - 1)} faces glued together.` :
+          near(v[0], N * s, 1e-6) ? `Each face is a square, so its area is ${s} × ${s}, not ${s}.` :
+          near(v[0], N, 1e-6) ? `${N} is the number of faces. Multiply by the area of one face.` : null,
+        steps: cubeSteps(V, s),
+      };
+    },
+  ],
+  medium: [
+    () => { // two-row structure, surface area
+      const n = ri(6, 9), s = pick([2, 3]), V = heightMap(n, 2), I = cubeInfo(V);
+      return {
+        q: `This structure is made of <b>${n} cubes</b> with ${s} cm edges. No cube is hidden in a gap. What is its surface area, including the bottom?`,
+        vis: cubes(V),
+        ans: numA(I.exposed * s * s, 'cm'),
+        hint: `Count the exposed faces pointing up, to the front and to the right. Double the total for the opposite sides. Then multiply by the area of one face.`,
+        trap: v => near(v[0], 6 * n * s * s, 1e-6) ? `6 × ${n} faces counts the hidden faces where cubes touch.` :
+          near(v[0], (6 * n - I.contacts) * s * s, 1e-6) ? `Each place where two cubes touch hides <i>two</i> faces, one on each cube.` :
+          near(v[0], I.exposed * s, 1e-6) ? `One face has an area of ${s} × ${s} = ${s * s} cm², not ${s}.` :
+          near(v[0], I.exposed, 1e-6) ? `That's the number of faces. Multiply by the area of one face.` : null,
+        steps: cubeSteps(V, s),
+      };
+    },
+    () => { // which uses more mirrors
+      const n = pick([6, 7, 8]); let A, B, IA, IB, t = 0;
+      do { A = heightMap(n, pick([1, 2])); B = heightMap(n, pick([1, 2])); IA = cubeInfo(A); IB = cubeInfo(B); } while ((IA.exposed === IB.exposed && Math.random() < .7 || JSON.stringify(A) === JSON.stringify(B)) && t++ < 50);
+      const mA = IA.exposed - IA.cnt.down, mB = IB.exposed - IB.cnt.down;
+      const right = mA > mB ? 'Table A' : mB > mA ? 'Table B' : 'They need the same number';
+      const all = ['Table A', 'Table B', 'They need the same number'];
+      const why = { 'Table A': `Count Table A's exposed faces, not counting the bottom: ${mA}. Table B has ${mB}.`, 'Table B': `Count Table B's exposed faces, not counting the bottom: ${mB}. Table A has ${mA}.`, 'They need the same number': `Both use ${n} cubes, but the cubes touch in different places. Table A needs ${mA} mirrors and Table B needs ${mB}.` };
+      return {
+        q: `Shelby builds tables from ${n} cubes and puts a mirror on every exposed face <b>except the bottom</b>. Which table needs <b>more mirrors</b>?`,
+        vis: figRow([cubes(A, { maxW: 340, maxH: 220 }), 'Table A'], [cubes(B, { maxW: 340, maxH: 220 }), 'Table B']),
+        ans: mc2(right, all.filter(a => a !== right).map(a => [a, why[a]])),
+        hint: `Every time two cubes touch, two faces get hidden. Count the exposed faces of each table, leaving out the bottom.`,
+        steps: [
+          W(`Table A: up ${IA.cnt.up}, front ${IA.cnt.front}, right ${IA.cnt.right}. All six directions: 2 × (${IA.cnt.up} + ${IA.cnt.front} + ${IA.cnt.right}) = ${IA.exposed}. Leave out the ${IA.cnt.down} bottom faces: ${IA.exposed} − ${IA.cnt.down} = ${mA}.`, cubes(A, { mini: 1, hl: ['up', 'front', 'right'] })),
+          W(`Table B: up ${IB.cnt.up}, front ${IB.cnt.front}, right ${IB.cnt.right}. All six directions: 2 × (${IB.cnt.up} + ${IB.cnt.front} + ${IB.cnt.right}) = ${IB.exposed}. Leave out the ${IB.cnt.down} bottom faces: ${IB.exposed} − ${IB.cnt.down} = ${mB}.`, cubes(B, { mini: 1, hl: ['up', 'front', 'right'], col: 'purple' })),
+          W(mA === mB ? `Both need <b>${mA} mirrors</b>, so they need the same number.` : `${Math.max(mA, mB)} is more than ${Math.min(mA, mB)}, so <b>${right}</b> needs more mirrors. The more the cubes touch, the fewer mirrors a table needs.`, sdCmp([{ top: 'Table A', main: mA + ' mirrors', win: mA >= mB }, { top: 'Table B', main: mB + ' mirrors', win: mB >= mA }])),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { // error analysis: 6n − contacts
+      const n = ri(5, 8), V = heightMap(n, pick([1, 2])), I = cubeInfo(V), kai = 6 * n - I.contacts;
+      return {
+        q: `Kai says: "${n} cubes have 6 × ${n} = ${6 * n} faces. The cubes touch in ${I.contacts} places, so ${6 * n} − ${I.contacts} = ${kai} faces are exposed." Is he right? <b>Fix it:</b> how many faces are exposed, including the bottom?`,
+        vis: cubes(V),
+        ans: num(I.exposed, { post: 'faces' }),
+        hint: `Picture two cubes glued together. How many faces disappear where they touch: one or two?`,
+        trap: v => near(v[0], kai, 1e-6) ? `That's Kai's answer. Where two cubes touch, a face on <i>each</i> cube is hidden.` :
+          near(v[0], 6 * n, 1e-6) ? `That's every face, including the hidden ones.` : null,
+        steps: [
+          W(`Where two cubes touch, <b>two</b> faces are hidden: one on each cube. Kai only took away one for each place they touch, so he is not right.`, mini3([bx(0, 0, 0, 1, 1, 1, 'blue', { hl: { right: 'gold' } }), bx(1, 0, 0, 1, 1, 1, 'purple', { off: [.8, 0, 0], hl: { left: 'gold' } })], { seams: true, az: 20 })),
+          W(`Fix it: ${I.contacts} places × 2 hidden faces = ${2 * I.contacts}. Then ${6 * n} − ${2 * I.contacts} = ${I.exposed}.`, sdCalc(`${6 * n} − 2 × ${I.contacts} = ${I.exposed}`, `${xx(kai)} &nbsp;→&nbsp; ${I.exposed}`)),
+          W(`Check by counting directions: up ${I.cnt.up}, front ${I.cnt.front}, right ${I.cnt.right}. 2 × (${I.cnt.up} + ${I.cnt.front} + ${I.cnt.right}) = <b>${I.exposed}</b> [[exposed face|exposed faces]].`, cubes(V, { mini: 1, hl: ['up', 'front', 'right'], col: 'green' })),
+        ],
+      };
+    },
+    () => { // mirrors, not the bottom, in cm²
+      const n = ri(6, 8), s = pick([2, 3, 4]), V = heightMap(n, 2), I = cubeInfo(V), m = I.exposed - I.cnt.down;
+      return {
+        q: `This table is built from ${n} cubes with <b>${s} cm</b> edges. A mirror covers every exposed face <b>except the bottom</b>, which sits on the floor. What area of mirror is needed?`,
+        vis: cubes(V),
+        ans: numA(m * s * s, 'cm'),
+        hint: `Count all exposed faces, take away the bottom faces, then multiply by the area of one face.`,
+        trap: v => near(v[0], I.exposed * s * s, 1e-6) ? `That includes the bottom. The bottom sits on the floor and gets no mirror.` :
+          near(v[0], m * s, 1e-6) ? `Each face has an area of ${s} × ${s} = ${s * s} cm².` :
+          near(v[0], (6 * n - I.cnt.down) * s * s, 1e-6) ? `That still counts the hidden faces where cubes touch.` : null,
+        steps: cubeSteps(V, s, { noBottom: true }),
+      };
+    },
+  ],
+};
+
+/* ───────── 4.2 Composite Objects and Their Components ───────── */
+G['4.2'] = {
+  mild: [
+    () => { // missing length in a step shape
+      const a = pick([20, 25, 30, 40]), b = pick([15, 20, 35, 45]), Wd = pick([20, 25, 30]), H = pick([30, 40, 50]), h = pick([10, 15, 20]);
+      const L = a + b, T = bx(0, 0, 0, a, Wd, H), Sh = bx(a, 0, 0, b, Wd, h);
+      return {
+        q: `This object is made of two rectangular prisms. How long is the <b>shorter prism</b>?`,
+        vis: fig3([withD(T, eH(T, H + ' cm')), withD(Sh, eW(Sh, Wd + ' cm', { top: 1 }))], { dims: [{ a: [0, -Wd * .45, 0], b: [L, -Wd * .45, 0], t: L + ' cm', line: 1, at: 1 }, { a: [0, 0, H], b: [a, 0, H], t: a + ' cm' }, { a: [a, 0, 0], b: [L, 0, 0], t: '?', hl: 1, inside: 1, col: 'gold' }] }),
+        ans: num(b, { post: 'cm' }),
+        hint: `The bottom edge of the whole object is ${L} cm. The tall prism takes up ${a} cm of it.`,
+        trap: v => near(v[0], L + a, 1e-6) ? `Adding makes it longer than the whole object. The tall prism uses part of the ${L} cm, so subtract.` :
+          near(v[0], L, 1e-6) ? `${L} cm is the length of the whole object, both prisms together.` : null,
+        steps: [
+          W(`[[decompose|Decompose]] the [[composite object]] into its 2 [[component|components]]: a tall prism and a short prism.`, mini3([re(T, { off: [-6, 0, 0] }), re(Sh, { col: 'purple' })])),
+          W(`The whole bottom edge is ${L}. The tall prism is ${a} of it, so the short prism is ${L} − ${a} = ${b}.`, sdCalc(`${L} − ${ga(a)} = ${mk(b)}`, cc('whole − tall prism'))),
+          W(`The shorter prism is <b>${b} cm</b> long.`, mini3([T, withD(re(Sh, { col: 'green' }), eL(Sh, String(b), { hl: 1 }))])),
+        ],
+      };
+    },
+    () => { // which components?
+      const kind = pick(['house', 'lamp', 'stand', 'post']);
+      const opts = {
+        house: ['A rectangular prism and a triangular prism', [bx(0, 0, 0, 6, 8, 3), wedge([[0, 0], [6, 0], [3, 3]], [0, 0, 3], 8)]],
+        lamp: ['Two rectangular prisms and a cylinder', [bx(0, 0, 0, 30, 20, 4), bx(9, 4, 4, 12, 12, 3), cyl(15, 10, 7, 3, 8)]],
+        stand: ['A rectangular prism and two half-cylinders', [cyl(3, 3, 0, 3, 7, 'blue', { arc: [90, 270] }), bx(3, 0, 0, 9, 6, 7), cyl(12, 3, 0, 3, 7, 'blue', { arc: [-90, 90] })]],
+        post: ['A cylinder on a rectangular prism', [bx(0, 0, 0, 20, 20, 4), cyl(10, 10, 4, 3, 18)]],
+      };
+      const [right, parts] = opts[kind];
+      const wrongs = Object.keys(opts).filter(k => k !== kind).map(k => [opts[k][0], ({
+        house: 'Look for a triangle-shaped end: that is a triangular prism. Is there one here?',
+        lamp: 'Count the parts. Is there a cylinder sitting on two stacked boxes?',
+        stand: 'Half-cylinders give round ends. Does this object have round ends?',
+        post: 'Is there one tall cylinder standing on a single flat box?',
+      })[k]]);
+      const cols = ['blue', 'purple', 'orange'];
+      const pc = kind === 'stand' ? ['purple', 'blue', 'purple'] : cols;
+      const ex = parts.map((p, i) => re(p, { col: pc[i], off: kind === 'stand' ? [(i - 1) * 1.5, 0, 0] : [0, 0, i * (kind === 'lamp' ? 4 : 2.5)] }));
+      return {
+        q: `Which components make up this composite object?`,
+        vis: fig3(parts, { maxH: 260 }),
+        ans: mc2(right, wrongs.slice(0, 3)),
+        hint: `Picture pulling the object apart. Look for boxes (rectangular prisms), triangle-shaped ends (triangular prisms) and round parts (cylinders).`,
+        steps: [
+          W(`[[decompose|Decompose]] the [[composite object]]: pull the parts apart so each [[component]] is on its own.`, mini3(ex, { maxH: 200 })),
+          W(`Name each part by its shape: <b>${right}</b>.`, mini3(ex.map(p => re(p, { col: 'green' })), { maxH: 200 })),
+        ],
+      };
+    },
+  ],
+  medium: [
+    () => { // pet stairs: rise and tread
+      const n = pick([3, 4, 5]), rise = pick([12, 15, 18, 20]), tread = pick([20, 25, 30]), Wd = pick([50, 60]);
+      const H = n * rise, L = n * tread;
+      const steps3 = Array.from({ length: n }, (_, i) => bx(i * tread, 0, 0, tread, Wd, H - i * rise));
+      return {
+        q: `These pet stairs have ${n} equal steps. Find the <b>rise</b> (height) and the <b>tread</b> (length) of each step.`,
+        vis: fig3(steps3, { dims: [{ a: [0, 0, 0], b: [0, 0, H], t: H + ' cm' }, { a: [0, 0, 0], b: [L, 0, 0], t: L + ' cm' }, { a: [L, 0, 0], b: [L, Wd, 0], t: Wd + ' cm' }] }),
+        ans: list([{ v: rise, lab: 'rise =', post: 'cm' }, { v: tread, lab: 'tread =', post: 'cm' }]),
+        hint: `The ${n} rises stack up to the total height, ${H} cm. The ${n} treads line up along the total length, ${L} cm.`,
+        trap: v => near(v[0], tread, 1e-6) && near(v[1], rise, 1e-6) ? `Your answers are switched: the rise goes up, the tread goes along.` :
+          near(v[0], H / (n - 1), 1e-6) || near(v[1], L / (n - 1), 1e-6) ? `There are ${n} steps, so divide by ${n}, not ${n - 1}.` :
+          near(v[0], H, 1e-6) ? `${H} cm is the height of all ${n} steps together.` : null,
+        steps: [
+          W(`The stairs [[decompose]] into ${n} rectangular prisms side by side, one per step.`, mini3(steps3.map((p, i) => re(p, { col: i % 2 ? 'purple' : 'blue', off: [i * tread * .25, 0, 0] })))),
+          W(`The ${n} [[rise|rises]] stack up to ${H}: ${H} ÷ ${n} = ${rise}.`, mini3(steps3, { dims: [{ a: [0, 0, 0], b: [0, 0, H], t: String(H), hl: 1 }, { a: [L - tread, 0, 0], b: [L - tread, 0, rise], t: String(rise), col: 'green', hl: 1 }] })),
+          W(`The ${n} [[tread|treads]] line up along ${L}: ${L} ÷ ${n} = ${tread}.`, mini3(steps3, { dims: [{ a: [0, 0, 0], b: [L, 0, 0], t: String(L), hl: 1 }, { a: [L - tread, 0, rise], b: [L, 0, rise], t: String(tread), col: 'green', hl: 1 }] })),
+          W(`Each step has a rise of <b>${rise} cm</b> and a tread of <b>${tread} cm</b>.`, sdCmp([{ top: 'rise', main: rise + ' cm', win: 1 }, { top: 'tread', main: tread + ' cm', win: 1 }])),
+        ],
+      };
+    },
+    () => { // rounded stand: radius and middle length
+      const Wd = pick([40, 50, 60, 80]), mid = pick([60, 70, 90, 100]), H = pick([40, 60, 80]), r = Wd / 2, L = mid + Wd;
+      const parts = [cyl(r, r, 0, r, H, 'blue', { arc: [90, 270] }), bx(r, 0, 0, mid, Wd, H), cyl(r + mid, r, 0, r, H, 'blue', { arc: [-90, 90] })];
+      const top = fig3(parts, { el: 90, az: 0, maxW: 300, maxH: 150, mini: 1, dims: [{ a: [0, 0, H], b: [L, 0, H], t: L + ' cm' }, { a: [L, 0, H], b: [L, Wd, H], t: Wd + ' cm' }] });
+      return {
+        q: `This aquarium stand has round ends. It decomposes into a rectangular prism and two half-cylinders. Find the <b>radius</b> of each half-cylinder and the <b>length</b> of the rectangular prism.`,
+        vis: figRow([fig3(parts, { maxH: 260, dims: [{ a: [L + r * .53, r * .15, 0], b: [L + r * .53, r * .15, H], t: H + ' cm', at: 1 }] }), ''], [top, 'top view']),
+        ans: list([{ v: r, lab: 'radius =', post: 'cm' }, { v: mid, lab: 'prism length =', post: 'cm' }]),
+        hint: `The width of the stand is the diameter of each round end. The whole length is one radius + the prism + one radius.`,
+        trap: v => near(v[0], Wd, 1e-6) ? `${Wd} cm is the diameter, all the way across. The radius is half.` :
+          near(v[1], L - r, 1e-6) ? `There is a round end on <i>both</i> sides, so subtract a radius twice.` :
+          near(v[1], L, 1e-6) ? `${L} cm is the whole stand, round ends included.` : null,
+        steps: [
+          W(`Look at the top view. The width, ${Wd}, goes straight across a round end, so it's the [[diameter]]. The [[radius]] is ${Wd} ÷ 2 = ${r}.`, mini3(parts, { el: 90, az: 0, dims: [{ a: [L, 0, H], b: [L, Wd, H], t: String(Wd), hl: 1 }, { a: [r, r, H], b: [0, r, H], t: String(r), col: 'green', line: 1, inside: 1, ink: 1 }] })),
+          W(`The whole length is ${L}. Each round end sticks out one radius, so subtract ${r} twice: ${L} − ${r} − ${r} = ${mid}.`, sdCalc(`${L} − ${r} − ${r} = ${mk(mid)}`, cc('one radius for each end'))),
+          W(`Each half-cylinder has a radius of <b>${r} cm</b>, and the prism is <b>${mid} cm</b> long.`, mini3([re(parts[0], { col: 'purple', off: [-r * .4, 0, 0] }), re(parts[1], { col: 'green' }), re(parts[2], { col: 'purple', off: [r * .4, 0, 0] })], { el: 90, az: 0, dims: [{ a: [r, 0, H], b: [r + mid, 0, H], t: String(mid) }] })),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { // error analysis: triangular prism height and length (Bay's object)
+      const Lb = pick([60, 70, 80]), Lt = pick([30, 40, 50]), H = pick([60, 65, 70]), h = pick([35, 40, 45]), Wd = pick([40, 50]);
+      const th = H - h, big = bx(0, 0, 0, Lb, Wd, H), sm = bx(Lb, 0, 0, Lt, Wd, h, 'blue'), wd = wedge([[0, 0], [Lt, 0], [0, th]], [Lb, 0, h], Wd);
+      const parts = [big, sm, wd];
+      return {
+        q: `This object decomposes into two rectangular prisms and a triangular prism. Jordan says the triangular prism is <b>${H} cm tall</b> and <b>${Lb + Lt} cm long</b>. Is he right? <b>Fix it:</b> find the height and length of the triangular prism.`,
+        vis: fig3(parts, { dims: [{ a: [0, 0, 0], b: [0, 0, H], t: H + ' cm' }, { a: [Lb + Lt, 0, 0], b: [Lb + Lt, 0, h], t: h + ' cm', at: 1 }, { a: [0, 0, 0], b: [Lb + Lt, 0, 0], t: (Lb + Lt) + ' cm' }, { a: [0, 0, H], b: [Lb, 0, H], t: Lb + ' cm' }, { a: [Lb + Lt, 0, 0], b: [Lb + Lt, Wd, 0], t: Wd + ' cm' }] }),
+        ans: list([{ v: th, lab: 'height =', post: 'cm' }, { v: Lt, lab: 'length =', post: 'cm' }]),
+        hint: `The triangular prism sits on top of the short prism. Its height is what's left of ${H} cm above the short prism. Its length is what's left of ${Lb + Lt} cm past the tall prism.`,
+        trap: v => near(v[0], H, 1e-6) ? `${H} cm is the height of the whole object. The triangular prism starts on top of the short prism, ${h} cm up.` :
+          near(v[1], Lb + Lt, 1e-6) ? `${Lb + Lt} cm is the length of the whole object. The tall prism takes up ${Lb} cm of it.` :
+          h !== th && near(v[0], h, 1e-6) ? `${h} cm is the short prism's height. The triangle sits on top of it.` : null,
+        steps: [
+          W(`[[decompose|Decompose]] the object. The triangular prism sits on top of the short prism and leans on the tall one. Jordan used the whole object's height and length, so he is not right.`, mini3([big, re(sm, { col: 'purple', off: [8, 0, 0] }), re(wd, { col: 'orange', off: [8, 0, 10] })])),
+          W(`Height: the whole object is ${H} tall, and the short prism is ${h} of that. ${H} − ${h} = ${th}.`, mini3([big, sm, re(wd, { col: 'orange' })], { dims: [{ a: [0, 0, 0], b: [0, 0, H], t: String(H), hl: 1 }, { a: [Lb + Lt, 0, 0], b: [Lb + Lt, 0, h], t: String(h), at: 1 }, { a: [Lb, 0, h], b: [Lb, 0, H], t: String(th), col: 'green', hl: 1, at: 1 }] })),
+          W(`Length: the whole object is ${Lb + Lt} long, and the tall prism is ${Lb} of that. ${Lb + Lt} − ${Lb} = ${Lt}.`, mini3([big, sm, re(wd, { col: 'orange' })], { dims: [{ a: [0, 0, 0], b: [Lb + Lt, 0, 0], t: String(Lb + Lt), hl: 1 }, { a: [Lb, 0, h], b: [Lb + Lt, 0, h], t: String(Lt), col: 'green', hl: 1 }] })),
+          W(`The triangular prism is <b>${th} cm</b> tall and <b>${Lt} cm</b> long.`, sdCmp([{ top: 'Jordan', main: xx(`${H} and ${Lb + Lt}`), lose: 1 }, { top: 'fixed', main: `${th} and ${Lt}`, win: 1 }])),
+        ],
+      };
+    },
+    () => { // picture frame made of 4 prisms
+      const Lo = pick([25, 30, 35, 40]), Ho = pick([20, 24, 28]), t = pick([2, 3, 4]), d = 2;
+      const parts = [bx(0, 0, 0, Lo, d, t), bx(0, 0, Ho - t, Lo, d, t), bx(0, 0, t, t, d, Ho - 2 * t), bx(Lo - t, 0, t, t, d, Ho - 2 * t)];
+      return {
+        q: `A picture frame is made of 4 rectangular prisms: a long piece on the top and bottom, and a short piece on each side. The frame is ${Lo} cm wide and ${Ho} cm tall, and each piece is <b>${t} cm</b> thick. How long is each <b>short side piece</b>, and how wide is the <b>window</b>?`,
+        vis: fig3(parts, { el: 12, az: 18, dims: [{ a: [0, 0, 0], b: [Lo, 0, 0], t: Lo + ' cm' }, { a: [0, 0, 0], b: [0, 0, Ho], t: Ho + ' cm' }, { a: [Lo, 0, Ho], b: [Lo, 0, Ho - t], t: t + ' cm', at: 1 }] }),
+        ans: list([{ v: Ho - 2 * t, lab: 'short piece =', post: 'cm' }, { v: Lo - 2 * t, lab: 'window width =', post: 'cm' }]),
+        hint: `The short pieces fit between the top and bottom pieces. The window fits between the two side pieces. Each time, take away a thickness on <i>both</i> ends.`,
+        trap: v => near(v[0], Ho - t, 1e-6) || near(v[1], Lo - t, 1e-6) ? `There's a ${t} cm piece on <i>both</i> ends, so subtract ${t} twice.` :
+          near(v[0], Ho, 1e-6) ? `${Ho} cm is the whole frame, top and bottom pieces included.` : null,
+        steps: [
+          W(`[[decompose|Decompose]] the frame into its 4 [[component|components]]: long pieces on top and bottom, short pieces on the sides.`, mini3([re(parts[0], { off: [0, 0, -2] }), re(parts[1], { off: [0, 0, 2] }), re(parts[2], { col: 'purple', off: [-2, 0, 0] }), re(parts[3], { col: 'purple', off: [2, 0, 0] })], { el: 12, az: 18 })),
+          W(`A short piece fits between the top and bottom pieces: ${Ho} − ${t} − ${t} = ${Ho - 2 * t}.`, mini3(parts.map((p, i) => re(p, { col: i < 2 ? 'blue' : 'purple' })), { el: 12, az: 18, dims: [{ a: [Lo, 0, t], b: [Lo, 0, Ho - t], t: String(Ho - 2 * t), col: 'green', hl: 1, at: 1 }] })),
+          W(`The window fits between the side pieces: ${Lo} − ${t} − ${t} = ${Lo - 2 * t}.`, mini3(parts.map((p, i) => re(p, { col: i < 2 ? 'blue' : 'purple' })), { el: 12, az: 18, dims: [{ a: [t, 0, t], b: [Lo - t, 0, t], t: String(Lo - 2 * t), col: 'green', hl: 1, at: -1 }] })),
+          W(`Each short piece is <b>${Ho - 2 * t} cm</b> long and the window is <b>${Lo - 2 * t} cm</b> wide.`, sdCmp([{ top: 'short piece', main: (Ho - 2 * t) + ' cm', win: 1 }, { top: 'window width', main: (Lo - 2 * t) + ' cm', win: 1 }])),
+        ],
+      };
+    },
+  ],
+};
+
+/* ───────── 4.3 Area of Overlap ───────── */
+// a small box centred on a big box
+function stackPair(L, Wd, H, l, w, h) { return [bx(0, 0, 0, L, Wd, H), bx((L - l) / 2, (Wd - w) / 2, H, l, w, h)]; }
+function overlapPic(big, small, gap, patch) {
+  const [x, y, z, l, w] = small.box;
+  return mini3([re(big, { patches: [patch || { rect: [x, y, x + l, y + w, z] }] }), re(small, { col: 'purple', off: [0, 0, gap] })]);
+}
+G['4.3'] = {
+  mild: [
+    () => { // small box on big box
+      let L, Wd, H, l, w, h; do { L = pick([40, 50, 60]); Wd = pick([30, 40]); H = pick([10, 15, 20]); l = pick([15, 20, 25, 30]); w = pick([10, 15, 20]); h = pick([15, 20, 30]); } while (l >= L || w >= Wd || l === w);
+      const [B, Sm] = stackPair(L, Wd, H, l, w, h);
+      return {
+        q: `A small rectangular prism is glued on top of a big one. What is the <b>area of overlap</b>, where the two prisms touch?`,
+        vis: fig3([withD(B, eL(B, L + ' cm'), eW(B, Wd + ' cm'), eH(B, H + ' cm')), withD(Sm, eL(Sm, l + ' cm', { top: 1, back: 1 }), eW(Sm, w + ' cm', { top: 1 }), eH(Sm, h + ' cm'))]),
+        ans: numA(l * w, 'cm'),
+        hint: `Picture lifting the small prism off. The glued area is the size of the small prism's bottom face.`,
+        trap: v => near(v[0], L * Wd, 1e-6) ? `That's the whole top of the big prism. Only the part under the small prism is covered.` :
+          near(v[0], 2 * l * w, 1e-6) ? `The area of overlap is one area: ${l} × ${w}. (You'll subtract it twice later when you find surface area.)` :
+          near(v[0], l * w * h, 1e-6) ? `That's the small prism's volume. The overlap is a flat area.` : null,
+        steps: [
+          W(`Lift the small prism off. The [[area of overlap]] is where it was touching the big prism: the gold rectangle.`, overlapPic(B, Sm, 14)),
+          W(`It's the size of the small prism's bottom face: ${l} × ${w} = ${l * w}.`, mini3([re(B, { patches: [{ rect: [Sm.box[0], Sm.box[1], Sm.box[0] + l, Sm.box[1] + w, H], col: 'gold' }] }), withD(re(Sm, { col: 'purple', off: [0, 0, 14] }), eL(Sm, String(l), { hl: 1 }), eW(Sm, String(w), { hl: 1 }))])),
+          W(`The area of overlap is <b>${l * w} cm²</b>.`, overlapPic(B, Sm, 14, { rect: [Sm.box[0], Sm.box[1], Sm.box[0] + l, Sm.box[1] + w, H], col: 'green' })),
+        ],
+      };
+    },
+    () => { // cylinder on a box
+      const d = pick([6, 8, 10, 12]), r = d / 2, L = pick([30, 40]), Wd = pick([20, 30]), H = pick([4, 5, 6]), h = pick([15, 20, 25]);
+      const B = bx(0, 0, 0, L, Wd, H), Cy = cyl(L / 2, Wd / 2, H, r, h, 'purple'), A = circA(r);
+      return {
+        q: `A wooden cylinder stands on a rectangular base. What is the <b>area of overlap</b> between them? ${ROUNDQ}`,
+        vis: fig3([withD(B, eL(B, L + ' cm'), eW(B, Wd + ' cm'), eH(B, H + ' cm')), withD(Cy, eDi(Cy, `d = ${d} cm`), eCH(Cy, h + ' cm'))]),
+        ans: numPi(A, 'cm'),
+        hint: `The cylinder touches the base with its bottom circle. Find the area of that circle.`,
+        trap: v => near(v[0], L * Wd, 1e-6) ? `That's the whole top of the base. Only the circle under the cylinder is covered.` :
+          near(v[0], PI * d * d, 2) ? `You used the diameter, ${d}, as the radius. The radius is ${r}.` :
+          near(v[0], PI * d, 1) ? `π × ${d} is the circumference. Area of a circle is π × r × r.` : null,
+        steps: [
+          W(`Lift the [[cylinder]] off. The [[area of overlap]] is its bottom circle, shown in gold.`, mini3([re(B, { patches: [{ circ: [L / 2, Wd / 2, H, r] }] }), re(Cy, { off: [0, 0, 8] })])),
+          W(`The [[radius]] is half the [[diameter]]: ${d} ÷ 2 = ${r}.`, mini3([B, re(Cy, { dims: [eDi(Cy, String(d), { hl: 1 })] })])),
+          W(`Area of the circle: π × ${sq(r)} ${eqx(A)}. Rounded, the area of overlap is <b>${Math.round(A)} cm²</b>.`, mini3([re(B, { patches: [{ circ: [L / 2, Wd / 2, H, r], col: 'green' }] }), re(Cy, { off: [0, 0, 8] })])),
+        ],
+      };
+    },
+  ],
+  medium: [
+    () => { // step shape: shorter prism against the taller one's side
+      const a = pick([20, 30, 40]), b = pick([20, 30, 40]), Wd = pick([15, 20, 25]), H = pick([40, 50, 60]), h = pick([15, 20, 25]);
+      const T = bx(0, 0, 0, a, Wd, H), Sh = bx(a, 0, 0, b, Wd, h, 'blue');
+      return {
+        q: `Two rectangular prisms are joined side by side. What is the <b>area of overlap</b>?`,
+        vis: fig3([withD(T, eL(T, a + ' cm'), eH(T, H + ' cm')), withD(Sh, eL(Sh, b + ' cm'), eW(Sh, Wd + ' cm', { top: 1 }), eH(Sh, h + ' cm', { right: 1 }))]),
+        ans: numA(h * Wd, 'cm'),
+        hint: `The short prism covers only the lower part of the tall prism's side. Which face of the short prism is glued on?`,
+        trap: v => near(v[0], H * Wd, 1e-6) ? `That's the tall prism's whole side. The short prism only covers the bottom ${h} cm of it.` :
+          b !== h && near(v[0], b * Wd, 1e-6) ? `That's the bottom of the short prism, which sits on the table. The overlap is where the two prisms touch.` :
+          b !== Wd && near(v[0], h * b, 1e-6) ? `That's the front of the short prism. The glued face is its end: ${h} by ${Wd}.` : null,
+        steps: [
+          W(`Slide the short prism away. The [[area of overlap]] is on the side of the tall prism, where the short prism was: the gold rectangle.`, mini3([re(T, { patches: [{ side: [a, 0, 0, a, Wd, h] }] }), re(Sh, { col: 'purple', off: [b * .5, 0, 0] })])),
+          W(`It's the size of the short prism's end: ${h} tall and ${Wd} deep. ${h} × ${Wd} = ${h * Wd}.`, mini3([T, withD(re(Sh, { col: 'purple', off: [b * .5, 0, 0] }), eH(Sh, String(h), { right: 1, hl: 1 }), eW(Sh, String(Wd), { hl: 1 }))])),
+          W(`The area of overlap is <b>${h * Wd} cm²</b>, not the tall prism's whole side.`, mini3([re(T, { patches: [{ side: [a, 0, 0, a, Wd, h], col: 'green' }] }), re(Sh, { col: 'purple', off: [b * .5, 0, 0] })])),
+        ],
+      };
+    },
+    () => { // lamp: box + box + cylinder
+      const L = pick([30, 36, 40]), Wd = pick([24, 30]), l = pick([12, 16, 18]), w = pick([10, 12, 14]), r = pick([3, 4]), H = 4, h = 4, hc = 10;
+      const B = bx(0, 0, 0, L, Wd, H), M = bx((L - l) / 2, (Wd - w) / 2, H, l, w, h, 'purple'), Cy = cyl(L / 2, Wd / 2, H + h, r, hc, 'orange');
+      const A1 = l * w, A2 = circA(r), T = A1 + A2;
+      return {
+        q: `A lamp base is made of two rectangular prisms and a cylinder, stacked as shown. What is the <b>total area of overlap</b>? ${ROUNDQ}`,
+        vis: fig3([withD(B, eL(B, L + ' cm'), eW(B, Wd + ' cm')), withD(M, eL(M, l + ' cm', { top: 1, back: 1 }), eW(M, w + ' cm', { top: 1 })), withD(Cy, eR(Cy, `r = ${r} cm`))]),
+        ans: numPi(T, 'cm'),
+        hint: `There are two places where parts touch: the small prism on the big one, and the cylinder on the small prism. Add both areas.`,
+        trap: v => near(v[0], A1, 1) ? `That's only where the two prisms touch. The cylinder also touches the small prism.` :
+          near(v[0], A2, 1) ? `That's only the circle under the cylinder. The two prisms also touch.` :
+          near(v[0], L * Wd + A2, 1) ? `The big prism's whole top isn't covered, only the part under the small prism.` : null,
+        steps: [
+          W(`Pull the parts apart. There are two [[area of overlap|areas of overlap]]: under the small prism and under the [[cylinder]].`, mini3([re(B, { patches: [{ rect: [M.box[0], M.box[1], M.box[0] + l, M.box[1] + w, H] }] }), re(M, { off: [0, 0, 6], patches: [{ circ: [L / 2, Wd / 2, H + h, r] }] }), re(Cy, { off: [0, 0, 12] })])),
+          W(`Small prism on big prism: ${l} × ${w} = ${A1}.`, sdCalc(`${gb(l)} × ${gb(w)} = ${qq(A1)}`, cc('bottom of the small prism'))),
+          W(`Cylinder on small prism: π × ${sq(r)} ${eqx(A2)}.`, sdCalc(`π × ${sq(r)} ${eqx(A2)}`, cc('bottom circle of the cylinder'))),
+          W(`Add: ${A1} + ${fx(A2)} ${eqx(T)}. Rounded, the total area of overlap is <b>${Math.round(T)} cm²</b>.`, sdCalc(`${A1} + ${fx(A2)} ${eqx(T)}`, `≈ ${mk(Math.round(T) + ' cm²')}`)),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { // layered square cake
+      const n = pick([3, 4]), dlt = pick([5, 6]), s0 = pick([30, 32, 36, 40]), h = 8;
+      const sides = Array.from({ length: n }, (_, i) => s0 - i * dlt);
+      const layers = sides.map((s, i) => bx((s0 - s) / 2, (s0 - s) / 2, i * h, s, s, h, i % 2 ? 'purple' : 'blue'));
+      const ovs = sides.slice(1).map(s => s * s), T = ovs.reduce((a, b) => a + b, 0);
+      return {
+        q: `A cake has ${n} square layers. The bottom layer is ${s0} cm on each side, and each layer is <b>${dlt} cm shorter</b> on each side than the layer below it. What is the <b>total area of overlap</b>?`,
+        vis: fig3(layers.map((c, i) => i === 0 ? withD(re(c, { col: 'orange' }), eL(c, s0 + ' cm'), eW(c, s0 + ' cm')) : re(c, { col: 'orange' })), { maxH: 300 }),
+        ans: numA(T, 'cm'),
+        hint: `Each layer above the bottom one sits on the layer below it. The overlap is the bottom of each upper layer.`,
+        trap: v => near(v[0], T + s0 * s0, 1e-6) ? `The bottom layer sits on the plate, not on another layer. Only count the layers that sit on top of another layer.` :
+          near(v[0], sides.reduce((a, s) => a + s * s, 0) - sides[n - 1] ** 2, 1e-6) ? `Use the <i>smaller</i> layer each time: the top of a bigger layer is only partly covered.` :
+          near(v[0], 2 * T, 1e-6) ? `Count each area of overlap once here. Doubling only happens when you subtract it from a surface area.` : null,
+        steps: [
+          W(`Find each layer's side: ${sides.join(', ')}. (Take away ${dlt} each time.)`, sdCalc(sides.map((s, i) => i ? `${sides[i - 1]} − ${dlt} = ${s}` : `${s}`).join('<br>'))),
+          ...sides.slice(1).map((s, i) => W(`${i === 0 ? 'Each upper layer sits on the one below. The [[area of overlap]] is the bottom of the <b>smaller</b> layer. ' : ''}Layer ${i + 2} on layer ${i + 1}: ${s} × ${s} = ${s * s}.`, mini3(layers.slice(0, i + 2).map((c, j) => j === i ? re(c, { patches: [{ rect: [(s0 - s) / 2, (s0 - s) / 2, (s0 - s) / 2 + s, (s0 - s) / 2 + s, (i + 1) * h] }] }) : j === i + 1 ? re(c, { off: [0, 0, 8] }) : c), { maxH: 170 }))),
+          W(`Add the overlaps: ${ovs.join(' + ')} = <b>${T} cm²</b>.`, sdCalc(`${ovs.map(qq).join(' + ')} = ${mk(T + ' cm²')}`)),
+        ],
+      };
+    },
+    () => { // washer and screw head (ring)
+      const R = pick([7, 8, 9, 10]), rH = pick([2, 3]), Rw = R + pick([2, 3, 4]);
+      const A = PI * (R * R - rH * rH);
+      const ring = (hlW, hlS, ans) => {
+        const S2 = 9, c = 130, wR = Rw * S2;
+        return `<svg class="fig" viewBox="0 0 260 260" width="${hlW === 'mini' ? 180 : 250}" height="${hlW === 'mini' ? 180 : 250}">
+          <circle cx="${c}" cy="${c}" r="${wR}" fill="#eef1f6" stroke="#4a5878" stroke-width="3"/>
+          <circle cx="${c}" cy="${c}" r="${R * S2}" fill="${ans ? '#9fdcb5' : '#ffd75e'}" stroke="${ans ? '#08703f' : '#a86b00'}" stroke-width="4"/>
+          <circle cx="${c}" cy="${c}" r="${rH * S2}" fill="#ffffff" stroke="#4a5878" stroke-width="3"/>
+          ${hlS ? `<line x1="${c}" y1="${c}" x2="${c + R * S2}" y2="${c}" stroke="#1f4fbf" stroke-width="4"/>` + txt(c + R * S2 / 2 + 6, c - 14, hlS === 2 ? '' : String(R), { fs: 18, fill: '#1f4fbf' }) : ''}
+          ${hlS === 2 || hlS === 3 ? `<line x1="${c}" y1="${c}" x2="${c}" y2="${c + rH * S2}" stroke="#5b2bb5" stroke-width="4"/>` + txt(c - 14, c + rH * S2 / 2 + 2, String(rH), { fs: 18, fill: '#5b2bb5' }) : ''}
+        </svg>`;
+      };
+      const w3 = cyl(0, 0, 0, Rw, 1.5, 'gray'), head = cyl(0, 0, 1.5, R, 3, 'blue');
+      return {
+        q: `A screw goes through a washer. The screw head has a radius of <b>${R} mm</b>. The hole in the washer has a radius of <b>${rH} mm</b>, and the washer's outer radius is ${Rw} mm. What is the <b>area of overlap</b> between the washer and the screw head? ${ROUNDQ}`,
+        vis: figRow([fig3([w3, head], { maxW: 300, maxH: 200 }), 'side'], [ring(), 'top view: the gold ring is the overlap']),
+        ans: numPi(A, 'mm'),
+        hint: `The screw head covers a circle of radius ${R} mm, but there's a hole in the middle of the washer. Take the hole's area away.`,
+        trap: v => near(v[0], circA(R), 1) ? `That's the whole circle under the screw head. The washer has a hole there, so take away the hole's area.` :
+          near(v[0], PI * (R - rH) ** 2, 1) ? `You subtracted the radii first. Find each circle's area, then subtract the areas.` :
+          near(v[0], PI * (Rw * Rw - rH * rH), 1) ? `That's the whole washer. Only the part under the screw head overlaps.` : null,
+        steps: [
+          W(`Look from the top. The screw head covers a circle, but the washer has a hole in the middle. The [[area of overlap]] is the gold ring between them.`, ring('mini')),
+          W(`Area under the screw head: π × ${sq(R)} ${eqx(circA(R))}.`, ring('mini', 1)),
+          W(`Area of the hole: π × ${sq(rH)} ${eqx(circA(rH))}.`, ring('mini', 3)),
+          W(`Subtract the areas: ${fx(circA(R))} − ${fx(circA(rH))} ${eqx(A)}. Rounded, the overlap is <b>${Math.round(A)} mm²</b>.`, ring('mini', 0, 1)),
+        ],
+      };
+    },
+    () => { // error analysis: stairs, used the taller heights
+      const n = pick([3, 4]), rise = pick([10, 12, 15]), tread = pick([20, 25]), Wd = pick([30, 40]);
+      const H = n * rise, P = Array.from({ length: n }, (_, i) => bx(i * tread, 0, 0, tread, Wd, H - i * rise));
+      const shorter = Array.from({ length: n - 1 }, (_, i) => H - (i + 1) * rise), taller = Array.from({ length: n - 1 }, (_, i) => H - i * rise);
+      const T = shorter.reduce((a, b) => a + b, 0) * Wd, nia = taller.reduce((a, b) => a + b, 0) * Wd;
+      return {
+        q: `These stairs are ${n} rectangular prisms side by side, each ${tread} cm long and ${Wd} cm deep. Each step is ${rise} cm lower than the one before it. Nia says the total area of overlap is ${taller.map(t => `${t} × ${Wd}`).join(' + ')} = <b>${nia} cm²</b>. Is she right? <b>Fix it.</b>`,
+        vis: fig3(P, { dims: [{ a: [0, 0, 0], b: [0, 0, H], t: H + ' cm' }, { a: [n * tread, 0, 0], b: [n * tread, Wd, 0], t: Wd + ' cm' }, { a: [(n - 1) * tread, 0, rise], b: [n * tread, 0, rise], t: tread + ' cm', top: 1 }, { a: [n * tread, 0, 0], b: [n * tread, 0, rise], t: rise + ' cm', at: 1 }] }),
+        ans: numA(T, 'cm'),
+        hint: `Where a tall prism meets a shorter one, does the shorter one cover the tall prism's whole side?`,
+        trap: v => near(v[0], nia, 1e-6) ? `That's Nia's answer. Each overlap is only as tall as the <i>shorter</i> prism.` :
+          near(v[0], shorter.reduce((a, b) => a + b, 0) * tread, 1e-6) ? `Each overlap is ${Wd} cm deep: the prisms are joined along their ends, not their fronts.` : null,
+        steps: [
+          W(`Nia used the taller prism's height each time, so she is not right. A shorter prism only covers part of the taller prism's side.`, mini3(P.map((p, i) => re(p, { col: i % 2 ? 'purple' : 'blue', off: [i * tread * .35, 0, 0], patches: i < n - 1 ? [{ side: [(i + 1) * tread, 0, 0, (i + 1) * tread, Wd, H - i * rise], col: 'red' }] : [] })))),
+          ...shorter.map((s, i) => W(`Prism ${i + 1} meets prism ${i + 2}. The shorter one is ${s} tall: ${s} × ${Wd} = ${s * Wd}.`, mini3(P.map((p, j) => re(p, { col: j % 2 ? 'purple' : 'blue', off: [j * tread * .35, 0, 0], patches: j === i ? [{ side: [(i + 1) * tread, 0, 0, (i + 1) * tread, Wd, s] }] : [] }))))),
+          W(`Add the overlaps: ${shorter.map(s => s * Wd).join(' + ')} = <b>${T} cm²</b>.`, sdCalc(`${shorter.map(s => qq(s * Wd)).join(' + ')} = ${mk(T + ' cm²')}`, `Nia: ${xx(nia)}`)),
+        ],
+      };
+    },
+  ],
+};
+
+/* ───────── 4.4 Surface Area of Composite Objects ───────── */
+G['4.4'] = {
+  mild: [
+    () => { // given the parts' surface areas and the overlap
+      const s1 = pick([1800, 2200, 2600, 3000, 3400]), s2 = pick([600, 700, 800, 900]), ov = pick([100, 150, 200, 250]);
+      const B = bx(0, 0, 0, 40, 30, 10), Sm = bx(12, 8, 10, 16, 14, 14, 'purple'), T = s1 + s2 - 2 * ov;
+      return {
+        q: `The big prism has a surface area of <b>${s1} cm²</b>. The small prism has a surface area of <b>${s2} cm²</b>. The area of overlap is <b>${ov} cm²</b>. What is the surface area of the composite object?`,
+        vis: figRow([fig3([re(B, { name: `${s1} cm²`, nameBelow: 1 }), re(Sm, { name: `${s2} cm²`, off: [0, 0, 16] })], { maxH: 260 }), 'the parts'], [fig3([B, re(Sm, { col: 'blue' })], { maxH: 220 }), 'joined']),
+        ans: numA(T, 'cm'),
+        hint: `When the prisms are joined, the overlap is hidden on <i>both</i> prisms: the top of the big one and the bottom of the small one.`,
+        trap: v => near(v[0], s1 + s2 - ov, 1e-6) ? `The overlap is hidden on both prisms, so subtract it twice.` :
+          near(v[0], s1 + s2, 1e-6) ? `That counts the hidden faces where the prisms touch. Subtract the overlap twice.` :
+          near(v[0], s1 + s2 + 2 * ov, 1e-6) ? `Hidden faces are taken away, not added.` : null,
+        steps: [
+          W(`Add the surface areas of the [[component|components]]: ${s1} + ${s2} = ${s1 + s2}.`, sdCalc(`${ga(s1)} + ${gb(s2)} = ${s1 + s2}`)),
+          W(`The [[area of overlap]] is hidden twice: on the top of the big prism and on the bottom of the small one.`, mini3([re(B, { patches: [{ rect: [12, 8, 28, 22, 10] }] }), re(Sm, { off: [0, 0, 14], hl: { bottom: 'gold' } })], { el: 8 })),
+          ...subtractTwice(s1 + s2, ov, 'cm', mini3([re(B, { col: 'green' }), re(Sm, { col: 'green' })])),
+        ],
+      };
+    },
+    () => { // small box on big box
+      let L, Wd, H, l, w, h; do { L = pick([30, 40, 50]); Wd = pick([20, 30]); H = pick([10, 15, 20]); l = pick([10, 15, 20]); w = pick([10, 15]); h = pick([10, 15, 20]); } while (l >= L || w >= Wd);
+      const [B, Sm] = stackPair(L, Wd, H, l, w, h), s1 = boxSA(L, Wd, H), s2 = boxSA(l, w, h), ov = l * w, T = s1 + s2 - 2 * ov;
+      return {
+        q: `What is the <b>surface area</b> of this composite object? Include the bottom.`,
+        vis: fig3([withD(B, eL(B, L + ' cm'), eW(B, Wd + ' cm'), eH(B, H + ' cm')), withD(re(Sm, { col: 'blue' }), eL(Sm, l + ' cm', { top: 1, back: 1 }), eW(Sm, w + ' cm', { top: 1 }), eH(Sm, h + ' cm'))]),
+        ans: numA(T, 'cm'),
+        hint: `Find the surface area of each prism. Then subtract the area of overlap twice: once for each prism.`,
+        trap: v => near(v[0], s1 + s2 - ov, 1e-6) ? `The overlap is hidden on both prisms, so subtract ${ov} twice, not once.` :
+          near(v[0], s1 + s2, 1e-6) ? `That includes the hidden faces where the prisms are glued. Subtract the overlap twice.` :
+          near(v[0], s1 + s2 - 2 * L * Wd, 1e-6) ? `Only the part under the small prism is hidden, not the big prism's whole top.` : null,
+        steps: [
+          W(`[[decompose|Decompose]] the object into two [[rectangular prism|rectangular prisms]].`, mini3([B, re(Sm, { col: 'purple', off: [0, 0, 10] })])),
+          W(`Big prism: ${boxLine(L, Wd, H)}.`, mini3([withD(B, eL(B, String(L)), eW(B, String(Wd)), eH(B, String(H))), re(Sm, { col: 'purple', off: [0, 0, 10] })])),
+          W(`Small prism: ${boxLine(l, w, h)}.`, mini3([B, withD(re(Sm, { col: 'purple', off: [0, 0, 10] }), eL(Sm, String(l), { top: 1 }), eW(Sm, String(w), { top: 1 }), eH(Sm, String(h), { right: 1 }))])),
+          W(`Both together: ${s1} + ${s2} = ${s1 + s2}. The [[area of overlap]] is the small prism's bottom: ${l} × ${w} = ${ov}.`, overlapPic(B, Sm, 10)),
+          ...subtractTwice(s1 + s2, ov, 'cm', mini3([re(B, { col: 'green' }), re(Sm, { col: 'green' })])),
+        ],
+      };
+    },
+  ],
+  medium: [
+    () => { // cylinder on a box
+      const L = pick([20, 24, 30]), Wd = pick([20, 24]), H = pick([4, 5, 6]), r = pick([3, 4, 5]), h = pick([12, 15, 20]);
+      const B = bx(0, 0, 0, L, Wd, H), Cy = cyl(L / 2, Wd / 2, H, r, h), s1 = boxSA(L, Wd, H), s2 = cylSA(r, h), ov = circA(r), T = s1 + s2 - 2 * ov;
+      return {
+        q: `A trophy is a cylinder glued on a rectangular base. What is its <b>surface area</b>, including the bottom? ${ROUNDQ}`,
+        vis: fig3([withD(B, eL(B, L + ' cm'), eW(B, Wd + ' cm'), eH(B, H + ' cm')), withD(Cy, eR(Cy, `r = ${r} cm`), eCH(Cy, h + ' cm'))], { maxH: 320 }),
+        ans: numPi(T, 'cm'),
+        hint: `Find the surface area of the base and of the whole cylinder. The circle where they touch is hidden on both, so subtract it twice.`,
+        trap: v => near(v[0], s1 + s2 - ov, 2) ? `The circle is hidden on both parts: the bottom of the cylinder and the top of the base. Subtract it twice.` :
+          near(v[0], s1 + s2, 2) ? `That includes the hidden circle where the parts touch, twice. Take it away twice.` :
+          near(v[0], s1 + 2 * PI * r * h - circA(r), 2) ? `The cylinder's top circle is still showing, so it counts.` : null,
+        steps: [
+          W(`[[decompose|Decompose]] the trophy: a [[rectangular prism]] base and a [[cylinder]].`, mini3([B, re(Cy, { col: 'purple', off: [0, 0, 6] })])),
+          W(`Base: ${boxLine(L, Wd, H)}.`, mini3([withD(B, eL(B, String(L)), eW(B, String(Wd)), eH(B, String(H))), re(Cy, { col: 'purple', off: [0, 0, 6] })])),
+          W(`Cylinder: two circles plus the side. ${cylLine(r, h)}.`, mini3([B, withD(re(Cy, { col: 'purple', off: [0, 0, 6] }), eR(Cy, String(r)), eCH(Cy, String(h)))])),
+          W(`Both together: ${s1} + ${fx(s2)} ${eqx(s1 + s2)}. The [[area of overlap]] is the circle under the cylinder: π × ${sq(r)} ${eqx(ov)}.`, mini3([re(B, { patches: [{ circ: [L / 2, Wd / 2, H, r] }] }), re(Cy, { col: 'purple', off: [0, 0, 6] })])),
+          ...subtractTwice(s1 + s2, ov, 'cm', mini3([re(B, { col: 'green' }), re(Cy, { col: 'green' })])),
+        ],
+      };
+    },
+    () => { // step shape, side by side
+      const a = pick([20, 30, 40]), b = pick([20, 30]), Wd = pick([20, 25, 30]), H = pick([30, 40, 50]), h = pick([10, 15, 20]);
+      const T = bx(0, 0, 0, a, Wd, H), Sh = bx(a, 0, 0, b, Wd, h), s1 = boxSA(a, Wd, H), s2 = boxSA(b, Wd, h), ov = h * Wd, tot = s1 + s2 - 2 * ov;
+      return {
+        q: `This bench is made of two rectangular prisms joined side by side. What is its <b>surface area</b>, including the bottom?`,
+        vis: fig3([withD(T, eL(T, a + ' cm'), eH(T, H + ' cm')), withD(Sh, eL(Sh, b + ' cm'), eW(Sh, Wd + ' cm', { top: 1 }), eH(Sh, h + ' cm', { right: 1 }))]),
+        ans: numA(tot, 'cm'),
+        hint: `Find each prism's surface area. The area of overlap is the short prism's end, ${h} by ${Wd}. Subtract it twice.`,
+        trap: v => near(v[0], s1 + s2 - ov, 1e-6) ? `The overlap is hidden on both prisms, so subtract it twice.` :
+          near(v[0], s1 + s2 - 2 * H * Wd, 1e-6) ? `The overlap is only ${h} cm tall: the short prism doesn't cover the tall prism's whole side.` :
+          near(v[0], s1 + s2, 1e-6) ? `That counts the glued faces. Subtract the area of overlap twice.` : null,
+        steps: [
+          W(`Tall prism: ${boxLine(a, Wd, H)}.`, mini3([withD(T, eL(T, String(a)), eW(T, String(Wd)), eH(T, String(H))), re(Sh, { col: 'purple', off: [b * .5, 0, 0] })])),
+          W(`Short prism: ${boxLine(b, Wd, h)}.`, mini3([T, withD(re(Sh, { col: 'purple', off: [b * .5, 0, 0] }), eL(Sh, String(b)), eW(Sh, String(Wd)), eH(Sh, String(h), { right: 1 }))])),
+          W(`Both together: ${s1} + ${s2} = ${s1 + s2}. The [[area of overlap]] is the short prism's end: ${h} × ${Wd} = ${ov}.`, mini3([re(T, { patches: [{ side: [a, 0, 0, a, Wd, h] }] }), re(Sh, { col: 'purple', off: [b * .5, 0, 0] })])),
+          ...subtractTwice(s1 + s2, ov, 'cm', mini3([re(T, { col: 'green' }), re(Sh, { col: 'green' })])),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { // error analysis: just added the two surface areas
+      let L, Wd, H, l, w, h; do { L = pick([30, 40]); Wd = pick([20, 30]); H = pick([10, 20]); l = pick([10, 20]); w = pick([10, 15]); h = pick([10, 20]); } while (l >= L || w >= Wd);
+      const [B, Sm] = stackPair(L, Wd, H, l, w, h), s1 = boxSA(L, Wd, H), s2 = boxSA(l, w, h), ov = l * w, T = s1 + s2 - 2 * ov;
+      return {
+        q: `Lena found the surface area of each prism: ${s1} cm² and ${s2} cm². She says the composite object has a surface area of ${s1} + ${s2} = <b>${s1 + s2} cm²</b>. Is she right? <b>Fix it.</b>`,
+        vis: fig3([withD(B, eL(B, L + ' cm'), eW(B, Wd + ' cm'), eH(B, H + ' cm')), withD(re(Sm, { col: 'blue' }), eL(Sm, l + ' cm', { top: 1, back: 1 }), eW(Sm, w + ' cm', { top: 1 }), eH(Sm, h + ' cm'))]),
+        ans: numA(T, 'cm'),
+        hint: `Is every face Lena counted on the outside of the object? Look where the prisms touch.`,
+        trap: v => near(v[0], s1 + s2, 1e-6) ? `That's Lena's answer. Two faces are glued together and hidden.` :
+          near(v[0], s1 + s2 - ov, 1e-6) ? `Two hidden areas: the top of the big prism under the small one <i>and</i> the bottom of the small one.` : null,
+        steps: [
+          W(`Lena counted the faces where the prisms are glued. You can't see them, so she is not right.`, overlapPic(B, Sm, 10, { rect: [Sm.box[0], Sm.box[1], Sm.box[0] + l, Sm.box[1] + w, H], col: 'red' })),
+          W(`The [[area of overlap]] is the small prism's bottom: ${l} × ${w} = ${ov}. It's hidden on both prisms.`, overlapPic(B, Sm, 10)),
+          ...subtractTwice(s1 + s2, ov, 'cm', mini3([re(B, { col: 'green' }), re(Sm, { col: 'green' })])),
+        ],
+      };
+    },
+    () => { // house: walls + roof, Pythagorean slant, no floor
+      const [a, b, c] = pick([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [6, 2.5, 6.5], [12, 5, 13]]).map(v => v);
+      const Wf = 2 * a, D = pick([8, 10, 12, 15]), h = pick([3, 4, 5, 6]);
+      const sc = [3, 4].includes(a) ? 1 : .5;   // sizes in metres, small sheds use the smaller triangles
+      const B = bx(0, 0, 0, Wf, D, h), R = wedge([[0, 0], [Wf, 0], [a, b]], [0, 0, h], D, 'blue');
+      const walls = 2 * Wf * h + 2 * D * h, tri = Wf * b / 2, roof = 2 * c * D, T = walls + 2 * tri + roof;
+      const D3 = [eL(B, Wf + ' m'), eW(B, D + ' m'), eH(B, h + ' m'), { a: [a, 0, h], b: [a, 0, h + b], t: b + ' m', line: 1, ink: 1 }];
+      return {
+        q: `A barn is a rectangular prism with a triangular prism roof. The roof rises <b>${b} m</b> above the walls. How much siding and roofing covers the outside, <b>not including the floor</b>?`,
+        vis: fig3([withD(B, ...D3), R]),
+        ans: numA(T, 'm'),
+        hint: `The roof's slanted rectangles need the slant length. Half the width and the rise make a right triangle with the slant as the hypotenuse.`,
+        trap: v => near(v[0], T + Wf * D, 1e-6) ? `That includes the floor. The question leaves the floor out.` :
+          near(v[0], walls + 2 * tri + 2 * b * D, 1e-6) ? `You used the rise, ${b} m, as the roof's slant. The slant is longer: use the Pythagorean theorem.` :
+          near(v[0], T + 2 * Wf * D, 1e-6) || near(v[0], T + Wf * D * 2, 1e-6) ? `The top of the box and the bottom of the roof are hidden where they touch. Leave them out.` : null,
+        steps: [
+          W(`The roof's slanted side is the [[hypotenuse]] of a right triangle: half the width (${Wf} ÷ 2 = ${a}) and the rise (${b}).`, mini3([B, re(R, { col: 'purple', hl: { front: true } })], { dims: [{ a: [0, 0, h], b: [a, 0, h], t: String(a), hl: 1, col: 'purple' }, { a: [a, 0, h], b: [a, 0, h + b], t: String(b), hl: 1, col: 'purple', line: 1 }] })),
+          W(`[[pythagorean theorem|Pythagorean theorem]]: ${sq(a)} + ${sq(b)} = ${f(a * a)} + ${f(b * b)} = ${f(a * a + b * b)}, and √${f(a * a + b * b)} = ${f(c)}. The slant is ${f(c)}.`, sdCalc(`${sq(a)} + ${sq(b)} = ${f(a * a + b * b)}`, `√${f(a * a + b * b)} = ${mk(f(c))}`)),
+          W(`Walls: front and back 2 × (${Wf} × ${h}) = ${f(2 * Wf * h)}. Sides 2 × (${D} × ${h}) = ${f(2 * D * h)}. No floor, and the top is hidden under the roof.`, mini3([re(B, { hl: { front: true, right: true } }), re(R, { col: 'purple', off: [0, 0, 1.5] })])),
+          W(`Roof: two triangles 2 × (${Wf} × ${f(b)} ÷ 2) = ${f(2 * tri)}, and two slanted rectangles 2 × (${f(c)} × ${D}) = ${f(roof)}.`, mini3([B, re(R, { col: 'purple', off: [0, 0, 1.5], hl: { front: true, slant: true } })])),
+          W(`Add: ${f(2 * Wf * h)} + ${f(2 * D * h)} + ${f(2 * tri)} + ${f(roof)} = <b>${f(T)} m²</b>.`, mini3([re(B, { col: 'green' }), re(R, { col: 'green' })])),
+        ],
+      };
+    },
+    () => { // round table: top, post, base, not the underside of the base
+      const R = pick([40, 45, 50]), t = pick([4, 5]), rp = pick([6, 7, 8]), hp = pick([60, 65, 70]), rb = pick([18, 20, 24]), tb = pick([4, 5]);
+      const base = cyl(0, 0, 0, rb, tb, 'blue'), post = cyl(0, 0, tb, rp, hp, 'purple'), top = cyl(0, 0, tb + hp, R, t, 'orange');
+      const sTop = cylSA(R, t), sPost = cylSA(rp, hp), sBase = cylSA(rb, tb), ov = circA(rp), T = sTop + sPost + sBase - 4 * ov - circA(rb);
+      return {
+        q: `This table has a round top, a cylinder post and a round base. Find its surface area, <b>not including the underside of the base</b> (it sits on the floor). ${ROUNDQ}`,
+        vis: fig3([withD(base, eR(base, `r = ${rb} cm`, { ang: -150, inside: false }), eCH(base, tb + ' cm')), withD(post, eCH(post, hp + ' cm')), withD(top, eR(top, `r = ${R} cm`), eCH(top, t + ' cm'))], { maxH: 330 }) + `<div class="note">The post has a radius of ${rp} cm.</div>`,
+        ans: numPi(T, 'cm'),
+        hint: `There are two areas of overlap, one at each end of the post. Each is a circle with the post's radius, and each is subtracted twice. Then take away the bottom of the base.`,
+        trap: v => near(v[0], T + circA(rb), 3) ? `That includes the underside of the base, which sits on the floor.` :
+          near(v[0], T + 2 * ov, 3) ? `There are two overlaps, and each one is hidden on two parts. Subtract each one twice.` :
+          near(v[0], sTop + sPost + sBase, 3) ? `That counts hidden circles at both ends of the post, and the bottom of the base.` : null,
+        steps: [
+          W(`[[decompose|Decompose]] the table into 3 [[cylinder|cylinders]]: top, post and base.`, mini3([base, re(post, { off: [0, 0, 6] }), re(top, { off: [0, 0, 12] })], { maxH: 200 })),
+          W(`Top: ${cylLine(R, t)}.`, sdCalc(`${cylLine(R, t)}`)),
+          W(`Post: ${cylLine(rp, hp)}.`, sdCalc(`${cylLine(rp, hp)}`)),
+          W(`Base: ${cylLine(rb, tb)}.`, sdCalc(`${cylLine(rb, tb)}`)),
+          W(`Add the three: ${fx(sTop)} + ${fx(sPost)} + ${fx(sBase)} ${eqx(sTop + sPost + sBase)}.`, sdCalc(`${fx(sTop)} + ${fx(sPost)} + ${fx(sBase)} ${eqx(sTop + sPost + sBase)}`)),
+          W(`There are 2 [[area of overlap|areas of overlap]], one at each end of the post. Each is π × ${sq(rp)} ${eqx(ov)}, hidden on two parts: 4 × ${fx(ov)} ${eqx(4 * ov)}.`, mini3([re(base, { patches: [{ circ: [0, 0, tb, rp] }] }), re(post, { off: [0, 0, 6] }), re(top, { off: [0, 0, 12] })], { maxH: 200 })),
+          W(`The underside of the base isn't counted: π × ${sq(rb)} ${eqx(circA(rb))}.`, sdCalc(`π × ${sq(rb)} ${eqx(circA(rb))}`, cc('bottom of the base'))),
+          W(`${fx(sTop + sPost + sBase)} − ${fx(4 * ov)} − ${fx(circA(rb))} ${eqx(T)}. Rounded, the surface area is <b>${Math.round(T)} cm²</b>.`, mini3([re(base, { col: 'green' }), re(post, { col: 'green' }), re(top, { col: 'green' })], { maxH: 200 })),
+        ],
+      };
+    },
+  ],
+};
+
+/* ───────── 4.5 Solving Surface Area Problems ───────── */
+// 1 m² as 100 cm by 100 cm
+const m2Pic = (mini) => { const s = mini ? 150 : 200, o = 34; return `<svg class="fig" viewBox="0 0 ${s + o + 20} ${s + o + 10}" width="${s + o + 20}" height="${s + o + 10}">
+  <rect x="${o}" y="10" width="${s}" height="${s}" fill="#dbe7ff" stroke="#1f4fbf" stroke-width="3"/>
+  ${Array.from({ length: 9 }, (_, i) => `<line x1="${o + (i + 1) * s / 10}" y1="10" x2="${o + (i + 1) * s / 10}" y2="${10 + s}" stroke="#a3bff5" stroke-width="1.5"/><line x1="${o}" y1="${10 + (i + 1) * s / 10}" x2="${o + s}" y2="${10 + (i + 1) * s / 10}" stroke="#a3bff5" stroke-width="1.5"/>`).join('')}
+  ${txt(o + s / 2, s / 2 + 10, '1 m²', { fs: mini ? 20 : 26, fill: '#1f4fbf' })}${txt(o + s / 2, s + 10 + 18, '100 cm', { fs: 17 })}${txt(16, 10 + s / 2, '100', { fs: 17 })}</svg>`; };
+G['4.5'] = {
+  mild: [
+    () => { // paint a box, not the bottom
+      let l, w, h; do { l = pick([40, 50, 60, 80]); w = pick([30, 40, 50]); h = pick([30, 40, 45]); } while (l === w);
+      const c = bx(0, 0, 0, l, w, h, 'orange'), T = boxSA(l, w, h) - l * w;
+      return {
+        q: `Ava is painting a toy chest. She won't paint the <b>bottom</b>, because it sits on the floor. What area will she paint?`,
+        vis: fig3([withD(c, eL(c, l + ' cm'), eW(c, w + ' cm'), eH(c, h + ' cm'))]),
+        ans: numA(T, 'cm'),
+        hint: `Find the surface area of all 6 faces, then take away the bottom face.`,
+        trap: v => near(v[0], T + l * w, 1e-6) ? `That includes the bottom. It sits on the floor, so it isn't painted.` :
+          near(v[0], T - l * w, 1e-6) ? `That leaves out the top too. Only the bottom isn't painted.` :
+          near(v[0], l * w * h, 1e-6) ? `That's the volume. Paint covers the faces.` : null,
+        steps: boxSAsteps(c, 'cm', { noBottom: true }),
+      };
+    },
+    () => { // cm² → m²
+      const A = pick([12000, 25000, 30000, 45000, 52000, 87500, 130000]), m = A / 10000;
+      return {
+        q: `Mateo found that a bookshelf has <b>${A} cm²</b> of surface to paint. Paint cans list coverage in square metres. How many <b>square metres</b> is that?`,
+        vis: m2Pic(),
+        ans: num(m, { post: 'm²' }),
+        hint: `1 m = 100 cm. A 1 m by 1 m square is 100 cm by 100 cm. How many square centimetres is that?`,
+        trap: v => near(v[0], A / 100, 1e-6) ? `Dividing by 100 changes centimetres to metres for a <i>length</i>. An area has two lengths, so divide by 100 × 100.` :
+          near(v[0], A * 10000, 1e-6) || near(v[0], A * 100, 1e-6) ? `Square metres are much bigger than square centimetres, so the number should get smaller.` : null,
+        steps: [
+          W(`A [[square metre]] is 1 m by 1 m. That is 100 cm by 100 cm: 100 × 100 = 10000 cm².`, m2Pic(1)),
+          W(`So divide by 10000: ${A} ÷ 10000 = ${f(m)}.`, sdCalc(`${A} ÷ 10000 = ${mk(f(m))}`, cc('cm² in 1 m²'))),
+          W(`The bookshelf has <b>${f(m)} m²</b> to paint.`, sdCmp([{ top: 'cm²', main: String(A) }, { top: 'm²', main: f(m), win: 1 }])),
+        ],
+      };
+    },
+  ],
+  medium: [
+    () => { // paint cans for n objects
+      let l, w, h; do { l = pick([100, 120, 150]); w = pick([40, 50, 60]); h = pick([40, 50, 80]); } while (w === h);
+      const n = pick([4, 5, 6, 8, 10]), cov = pick([2, 3, 4, 5]);
+      const one = boxSA(l, w, h) - l * w, all = n * one, m2 = all / 10000, cans = Math.ceil(m2 / cov - 1e-9);
+      if (Math.abs(m2 / cov - Math.round(m2 / cov)) < 1e-9) return G['4.5'].medium[0]();
+      const c = bx(0, 0, 0, l, w, h, 'orange');
+      return {
+        q: `A class is painting <b>${n} benches</b> like this one. They won't paint the bottoms. One can of paint covers <b>${cov} m²</b>. How many cans do they need?`,
+        vis: fig3([withD(c, eL(c, l + ' cm'), eW(c, w + ' cm'), eH(c, h + ' cm'))]),
+        ans: num(cans, { post: 'cans' }),
+        hint: `Find the area of one bench (no bottom), multiply by ${n}, change cm² to m², then divide by ${cov}. You can't buy part of a can.`,
+        trap: v => near(v[0], Math.floor(m2 / cov), 1e-6) ? `${f(r1d(m2 / cov))} cans isn't enough to finish. Round <i>up</i>: you can only buy whole cans.` :
+          near(v[0], Math.ceil(one / 10000 / cov - 1e-9), 1e-6) ? `That's enough for one bench. There are ${n} benches.` :
+          near(v[0], Math.ceil((all + n * l * w) / 10000 / cov - 1e-9), 1e-6) && Math.ceil((all + n * l * w) / 10000 / cov - 1e-9) !== cans ? `That paints the bottoms too.` : null,
+        steps: [
+          W(`One bench, no bottom: ${boxLine(l, w, h)}. Take away the bottom: ${boxSA(l, w, h)} − ${l * w} = ${one}.`, mini3([re(c, { hl: { bottom: 'red' } })])),
+          W(`${n} benches: ${n} × ${one} = ${all} cm².`, sdCalc(`${n} × ${one} = ${all}`)),
+          W(`Change to [[square metre|square metres]]: ${all} ÷ 10000 = ${f(m2)} m².`, m2Pic(1)),
+          W(`Cans: ${f(m2)} ÷ ${cov} ${eqx(m2 / cov)}. You can't buy part of a can, so round up to <b>${cans} cans</b>.`, sdCalc(`${f(m2)} ÷ ${cov} ${eqx(m2 / cov)}`, `round up → ${mk(cans)}`)),
+        ],
+      };
+    },
+    () => { // pool liner: open top box
+      const l = pick([8, 10, 12]), w = pick([4, 5, 6]), d = pick([1.5, 2, 2.5]);
+      const pool = bx(0, 0, 0, l, w, d, 'blue'), T = l * w + 2 * l * d + 2 * w * d;
+      return {
+        q: `A rectangular swimming pool is ${l} m long, ${w} m wide and ${d} m deep. A vinyl liner covers the floor and all four walls. How much vinyl is needed?`,
+        vis: fig3([withD(re(pool, { hl: { top: 'gold' } }), eL(pool, l + ' m'), eW(pool, w + ' m'), eH(pool, d + ' m'))], { maxH: 220 }) + `<div class="note">The gold top is the open water surface: it gets no liner.</div>`,
+        ans: numA(T, 'm'),
+        hint: `The pool is a rectangular prism with no top. Count the floor and the 4 walls.`,
+        trap: v => near(v[0], boxSA(l, w, d), 1e-6) ? `That includes a top. The water surface gets no liner.` :
+          near(v[0], l * w + l * d + w * d, 1e-6) ? `There are 4 walls: two long ones and two short ones.` :
+          l * w * d !== T && near(v[0], l * w * d, 1e-6) ? `That's the volume of water. The liner covers the faces.` : null,
+        steps: [
+          W(`The floor is ${l} × ${w} = ${l * w}.`, mini3([re(pool, { hl: { top: 'gold' } })])),
+          W(`The two long walls: 2 × (${l} × ${f(d)}) = ${f(2 * l * d)}.`, mini3([re(pool, { hl: { front: true } })])),
+          W(`The two short walls: 2 × (${w} × ${f(d)}) = ${f(2 * w * d)}.`, mini3([re(pool, { hl: { right: true } })])),
+          W(`Add: ${l * w} + ${f(2 * l * d)} + ${f(2 * w * d)} = <b>${f(T)} m²</b> of vinyl.`, mini3([re(pool, { col: 'green' })])),
+        ],
+      };
+    },
+  ],
+  spicy: [
+    () => { // error analysis: layered round cake icing
+      const rs = pick([[19, 15, 11], [20, 15, 10], [18, 14, 10], [16, 12, 8]]), h = pick([10, 12, 15]);
+      const layers = rs.map((r, i) => cyl(0, 0, i * h, r, h, i % 2 ? 'purple' : 'blue'));
+      const sides = rs.map(r => 2 * PI * r * h), tops = circA(rs[0]), T = tops + sides.reduce((a, b) => a + b, 0);
+      const dev = rs.reduce((a, r) => a + circA(r), 0) + sides.reduce((a, b) => a + b, 0);
+      return {
+        q: `A cake has 3 round layers, each ${h} cm tall, with radii ${rs.join(' cm, ')} cm. Icing covers every surface you can see, but not the bottom. Dev added the full top circle of every layer, plus the three sides, and got about <b>${Math.round(dev)} cm²</b>. Is he right? <b>Fix it.</b> ${ROUNDQ}`,
+        vis: fig3(layers.map((c, i) => withD(re(c, { col: 'orange' }), i === 0 ? eCH(c, h + ' cm') : null, i === 2 ? eR(c, `r = ${rs[i]} cm`, { inside: false, ang: -90 }) : null)), { maxH: 330 }) + `<div class="note">Radii from the bottom layer up: ${rs.join(' cm, ')} cm.</div>`,
+        ans: numPi(T, 'cm'),
+        hint: `Look down at the cake from the top. Together, the parts of the tops you can see make one circle. Which one?`,
+        trap: v => near(v[0], dev, 3) ? `That's Dev's answer. The middle of each lower layer is covered by the layer above, so it gets no icing.` :
+          near(v[0], T + circA(rs[0]), 3) ? `That includes the bottom of the cake, which sits on the plate.` :
+          near(v[0], sides.reduce((a, b) => a + b, 0), 3) ? `That's only the sides. Add the icing on the tops.` : null,
+        steps: [
+          W(`Dev counted each layer's whole top, but most of a lower layer's top is covered by the layer above. That's an [[area of overlap]], so he is not right.`, mini3(layers.map((c, i) => re(c, { off: [0, 0, i * 6], patches: i < 2 ? [{ circ: [0, 0, (i + 1) * h, rs[i + 1]], col: 'red' }] : [] })), { maxH: 200 })),
+          W(`Look straight down. The top layer plus the visible rings of the lower layers fill one circle the size of the bottom layer: π × ${sq(rs[0])} ${eqx(tops)}.`, mini3(layers, { el: 90, az: 0, maxH: 170 })),
+          W(`Sides: 2 × π × ${rs[0]} × ${h} + 2 × π × ${rs[1]} × ${h} + 2 × π × ${rs[2]} × ${h} ${eqx(sides[0] + sides[1] + sides[2])}.`, mini3(layers.map(c => re(c, { hl: { side: true } })), { maxH: 170 })),
+          W(`Add the tops and the sides: ${fx(tops)} + ${fx(sides[0] + sides[1] + sides[2])} ${eqx(T)}. Rounded, the icing covers <b>${Math.round(T)} cm²</b>.`, mini3(layers.map(c => re(c, { col: 'green' })), { maxH: 170 })),
+        ],
+      };
+    },
+    () => { // hot tub: outside, inside, top rim
+      const Do = pick([2, 1.8, 2.2]), Di = Do - pick([.4, .3]), H = pick([.6, .8, .9]), dep = H - .1;
+      const Ro = Do / 2, Ri = Di / 2;
+      const outer = circA(Ro) + 2 * PI * Ro * H, inner = circA(Ri) + 2 * PI * Ri * dep, rim = circA(Ro) - circA(Ri), T = outer + inner + rim;
+      const tub = cyl(0, 0, 0, Ro, H, 'blue'), hole = cyl(0, 0, H - .001, Ri, .001, 'gray');
+      return {
+        q: `A round hot tub is coated in vinyl inside and out, including the top rim and the outside bottom. The outer diameter is <b>${f(Do)} m</b> and it is <b>${f(H)} m</b> tall. The inside is <b>${f(Di)} m</b> across and <b>${f(dep)} m</b> deep. How much vinyl is needed? Round to one decimal place.`,
+        vis: fig3([withD(tub, eCH(tub, f(H) + ' m'), { a: [-Ro, -Ro * 1.08, 0], b: [Ro, -Ro * 1.08, 0], t: `outer ${f(Do)} m`, at: 1, line: 1 }), withD(re(hole, { col: 'gray' }), eDi(hole, `inner ${f(Di)} m`))], { maxH: 260 }) + `<div class="note">Inside depth: ${f(dep)} m</div>`,
+        ans: num(r1d(T), { post: 'm²', tol: .15 }),
+        hint: `Think of three parts: the outside (side and bottom), the inside (side and floor), and the flat ring on top.`,
+        trap: v => near(v[0], outer + inner, .2) ? `You left out the top rim: a ring between the two circles.` :
+          near(v[0], outer, .2) ? `That's only the outside. Add the inside and the top rim.` :
+          near(v[0], T + circA(Ro), .3) ? `The tub has no lid: the top is only the thin rim.` : null,
+        steps: [
+          W(`Outside: bottom circle plus side. Radius ${f(Do)} ÷ 2 = ${f(Ro)}. π × ${sq(Ro)} + 2 × π × ${f(Ro)} × ${f(H)} ${eqx(outer)}.`, mini3([re(tub, { hl: { side: true } })], { maxH: 150 })),
+          W(`Inside: floor circle plus inner side. Radius ${f(Di)} ÷ 2 = ${f(Ri)}. π × ${sq(Ri)} + 2 × π × ${f(Ri)} × ${f(dep)} ${eqx(inner)}.`, sdCalc(`π × ${sq(Ri)} + 2 × π × ${f(Ri)} × ${f(dep)} ${eqx(inner)}`, cc('inside floor and wall'))),
+          W(`Top rim: the big circle minus the opening. π × ${sq(Ro)} − π × ${sq(Ri)} ${eqx(rim)}.`, mini3([re(tub, { hl: { top: 'gold' } }), hole], { maxH: 150, el: 50 })),
+          W(`Add: ${fx(outer)} + ${fx(inner)} + ${fx(rim)} ${eqx(T)}. About <b>${f(r1d(T))} m²</b> of vinyl.`, sdCalc(`${fx(outer)} + ${fx(inner)} + ${fx(rim)} ${eqx(T)}`, `≈ ${mk(f(r1d(T)) + ' m²')}`)),
+        ],
+      };
+    },
+  ],
+};
+
+const LEVELS = [
+  { id: 'mild', t: '🌶️ Mild', d: 'Warm up' },
+  { id: 'medium', t: '🌶️🌶️ Medium', d: 'Getting there' },
+  { id: 'spicy', t: '🌶️🌶️🌶️ Spicy', d: 'Bring the heat' },
+  { id: 'mix', t: '🎲 Mix', d: 'All three levels' },
+];
+const LVNAME = { mild: '🌶️ Mild', medium: '🌶️🌶️ Medium', spicy: '🌶️🌶️🌶️ Spicy' };
+const S = { level: 'mix', mode: null, gen: null, p: null, wrong: 0, solved: false, shown: false, st: { right: 0, first: 0, seen: 0, streak: 0 }, done: {} };
+const $ = id => document.getElementById(id);
+
+function parseNum(s) {
+  s = String(s).trim().replace(/[−–—]/g, '-').replace(/[$,%×÷]/g, ' ').replace(/[a-zA-Z]+\.?$/, '').trim();
+  let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if (m) { const w = +m[1]; return w + (w < 0 ? -1 : 1) * (+m[2] / +m[3]); }
+  s = s.replace(/\s+/g, '');
+  m = s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);
+  if (m) return +m[2] === 0 ? NaN : +m[1] / +m[2];
+  if (/^-?\d*\.?\d+$/.test(s) || /^-?\d+\.$/.test(s)) return parseFloat(s);
+  return NaN;
+}
+
+function renderLevels(el, small) {
+  el.innerHTML = '';
+  LEVELS.forEach(L => {
+    const b = document.createElement('button');
+    b.className = `lvlbtn ${L.id}` + (S.level === L.id ? ' on' : '');
+    b.innerHTML = small ? L.t : `${L.t}<small>${L.d}</small>`;
+    b.onclick = () => { S.level = L.id; renderLevels($('levels')); renderLevels($('minilv'), true); };
+    el.appendChild(b);
+  });
+}
+
+function renderHome() {
+  renderLevels($('levels'));
+  $('reviews').innerHTML = '';
+  REVIEWS.forEach(r => {
+    const b = document.createElement('button'); b.className = 'revbtn';
+    b.innerHTML = `<b>${r.t}</b><span>${r.d}</span>`;
+    b.onclick = () => start({ type: 'review', ids: r.ids, title: r.t });
+    $('reviews').appendChild(b);
+  });
+  ['g1', 'g2', 'g3', 'g4'].forEach(g => $(g).innerHTML = '');
+  SECTIONS.forEach(s => {
+    const b = document.createElement('button'); b.className = 'secbtn';
+    const d = S.done[s.id];
+    b.innerHTML = `<b>${s.id}</b>${s.t}${d ? `<span class="done">✓ ${d}</span>` : ''}`;
+    b.onclick = () => start({ type: 'section', ids: [s.id], title: `${s.id} ${s.t}` });
+    $('g' + s.g).appendChild(b);
+  });
+}
+
+function show(view) { ['home', 'practice'].forEach(v => $(v).classList.toggle('hidden', v !== view)); window.scrollTo(0, 0); }
+function start(mode) {
+  S.mode = mode; S.gen = null;
+  show('practice');
+  $('ptitle').textContent = mode.title;
+  renderLevels($('minilv'), true);
+  newProblem(false);
+}
+
+function chooseGen() {
+  const ids = S.mode.ids;
+  let sec = pick(ids);
+  if (ids.length > 1 && S.gen) { let tries = 0; while (sec === S.gen.sec && tries++ < 10) sec = pick(ids); }
+  const lvl = S.level === 'mix' ? pick(['mild', 'medium', 'spicy']) : S.level;
+  const arr = G[sec][lvl]; let idx = ri(0, arr.length - 1);
+  if (arr.length > 1 && S.gen && S.gen.sec === sec && S.gen.lvl === lvl) { while (idx === S.gen.idx) idx = ri(0, arr.length - 1); }
+  return { sec, lvl, idx };
+}
+
+function newProblem(sameType) {
+  if (!sameType || !S.gen) S.gen = chooseGen();
+  const fn = G[S.gen.sec][S.gen.lvl][S.gen.idx];
+  let p, tries = 0;
+  do p = fn(); while (sameType && S.p && p.q === S.p.q && p.vis === S.p.vis && tries++ < 12);
+  S.p = p; S.wrong = 0; S.solved = false; S.shown = false; S.walkStep = 0;
+  S.st.seen++;
+  renderProblem();
+}
+
+function renderProblem() {
+  const p = S.p, sec = SECTIONS.find(s => s.id === S.gen.sec);
+  $('qtag').innerHTML = `<span class="chip">${sec.id} ${sec.t}</span><span class="chip ${S.gen.lvl}">${LVNAME[S.gen.lvl]}</span>`;
+  $('prompt').innerHTML = p.q;
+  $('vis').innerHTML = p.vis || '';
+  $('vis').classList.toggle('hidden', !p.vis);
+  $('fb').textContent = ''; $('fb').className = 'fb';
+  $('hint').classList.add('hidden'); $('walk').classList.add('hidden');
+  $('walkBtn').classList.add('hidden'); $('walkBtn').classList.remove('pulse');
+  const A = $('answer'); A.innerHTML = '';
+  if (p.ans.type === 'mc') {
+    const box = document.createElement('div'); box.className = 'mcopts';
+    p.ans.opts.forEach((o, i) => {
+      const b = document.createElement('button'); b.className = 'mcopt';
+      b.innerHTML = `<span class="let">${'ABCDEF'[i]}</span>${o}`;
+      b.onclick = () => checkMC(i, b);
+      box.appendChild(b);
+    });
+    A.appendChild(box);
+  } else {
+    const box = document.createElement('div'); box.className = 'fields' + (p.ans.layout === 'list' ? ' list' : '');
+    const mk = fd => { const i = document.createElement('input'); i.className = 'ans'; i.type = 'text'; i.inputMode = 'decimal'; i.autocomplete = 'off'; i.setAttribute('aria-label', fd.lab || 'answer'); i.addEventListener('keydown', e => { if (e.key === 'Enter') checkFields(); }); i.addEventListener('input', () => i.classList.remove('ok', 'bad')); return i; };
+    const wrapF = (fd, inp) => { const s = document.createElement('span'); s.className = 'frow'; if (fd.lab) s.insertAdjacentHTML('beforeend', `<span class="lab">${fd.lab}</span>`); if (fd.pre) s.insertAdjacentHTML('beforeend', `<span>${fd.pre}</span>`); s.appendChild(inp); if (fd.post) s.insertAdjacentHTML('beforeend', `<span class="lab">${fd.post}</span>`); return s; };
+    S.inputs = [];
+    p.ans.f.forEach(fd => { const inp = mk(fd); S.inputs.push(inp); box.appendChild(wrapF(fd, inp)); });
+    A.appendChild(box);
+    const c = document.createElement('button'); c.className = 'check'; c.textContent = 'Check'; c.onclick = checkFields;
+    A.appendChild(c);
+    if (p.help) A.insertAdjacentHTML('beforeend', `<div class="typehelp">${p.help}</div>`);
+    setTimeout(() => S.inputs[0] && S.inputs[0].focus({ preventScroll: true }), 30);
+  }
+  renderStats();
+}
+
+function near(a, b, tol) { return Math.abs(a - b) <= tol + 1e-9; }
+
+function checkFields() {
+  if (S.solved) return;
+  const p = S.p;
+  const vals = S.inputs.map((i, j) => { let v = parseNum(i.value); if (p.ans.f[j].pct && /%/.test(i.value)) v = v / 100; return v; });
+  if (vals.some(v => isNaN(v))) { $('fb').className = 'fb bad'; $('fb').textContent = 'Fill in every box with a number first.'; return; }
+  const each = p.ans.f.map((q, i) => near(vals[i], q.v, q.tol != null ? q.tol : (Number.isInteger(q.v * 100) ? 1e-6 : .01)));
+  const ok = each.every(Boolean);
+  S.inputs.forEach((inp, i) => { inp.classList.remove('ok', 'bad'); inp.classList.add(each[i] ? 'ok' : 'bad'); });
+  result(ok, ok ? null : ((p.trap ? p.trap(vals) : null) || diagnose(p, vals, each)));
+}
+
+/* ── generic mistake detectors: run when no written trap matches ── */
+function diagNum(v, a, tol) {
+  if (a === 0 || !isFinite(v)) return null;
+  for (const k of [10, 100, 1000]) {
+    if (near(v, a * k, tol * k)) return `Your digits look right, but your answer is ${k} times too big. Check place value and where the decimal point goes.`;
+    if (near(v, a / k, tol)) return `Your digits look right, but your answer is ${k} times too small. Check place value and where the decimal point goes.`;
+  }
+  if (Math.abs(a) !== 1 && near(v, 1 / a, Math.max(tol, 1e-3))) return `Your answer is upside down. Check which number you divided by which.`;
+  if (v !== 0 && near(v, -a, tol)) return `Right size, wrong sign. Lengths and areas are always positive.`;
+  if (Math.abs(v - a) / Math.abs(a) < 0.03) return `Very close. Check your arithmetic, and don't round until the last step.`;
+  return null;
+}
+function diagnose(p, vals, each) {
+  const F = p.ans.f;
+  if (F.length === 2 && !each[0] && !each[1] && near(vals[0], F[1].v, 1e-6) && near(vals[1], F[0].v, 1e-6) && F[0].v !== F[1].v) return `Your two answers are switched. Check which length goes in which box.`;
+  const i = each.findIndex(ok => !ok);
+  if (i < 0) return null;
+  const q = F[i], tol = q.tol != null ? q.tol : 1e-6;
+  const msg = diagNum(vals[i], q.v, tol);
+  return msg && F.length > 1 && q.lab ? `${q.lab.replace(/<[^>]+>/g, '').replace(/[:=]\s*$/, '').trim()}: ${msg}` : msg;
+}
+
+function checkMC(i, btn) {
+  if (S.solved) return;
+  const ok = i === S.p.ans.c;
+  btn.classList.add(ok ? 'ok' : 'bad');
+  if (!ok) btn.disabled = true;
+  result(ok, ok ? null : (S.p.ans.why && S.p.ans.why[i]));
+}
+
+function result(ok, trapMsg) {
+  const fb = $('fb');
+  if (ok) {
+    S.solved = true;
+    if (!S.shown) { S.st.right++; if (S.wrong === 0) { S.st.first++; S.st.streak++; } else S.st.streak = 0; }
+    S.done[S.gen.sec] = (S.done[S.gen.sec] || 0) + (S.shown ? 0 : 1);
+    fb.className = 'fb ok';
+    fb.textContent = S.shown ? '✓ That matches the walkthrough. Now try one with new numbers on your own!' : pick(S.wrong === 0 ? ['✓ Correct! Nice work.', '✓ Yes! Spot on.', '✓ Correct, first try!', '✓ Nailed it.'] : ['✓ Got it! Persistence pays off.', '✓ Correct now. Well done fixing it.']);
+    document.querySelectorAll('.mcopt').forEach(b => b.disabled = true);
+    if (!S.shown && S.wrong === 0) burst();
+    $('hint').classList.add('hidden');
+    $('walkBtn').classList.remove('hidden'); $('walkBtn').textContent = '🧭 See the steps';
+    $('newBtn').focus({ preventScroll: true });
+  } else {
+    S.wrong++; S.st.streak = 0;
+    fb.className = 'fb bad';
+    fb.textContent = S.wrong === 1 ? '✗ Not quite. Here\'s a hint:' : '✗ Still not it. Check the hint again, or let\'s walk through it together.';
+    const h = $('hint');
+    h.innerHTML = (trapMsg ? `<span class="trap">⚠️ ${trapMsg}</span>` : '') + `<span class="h">💡 Hint:</span>${S.p.hint}`;
+    h.classList.remove('hidden');
+    const wb = $('walkBtn'); wb.textContent = '🧭 Walk me through it'; wb.classList.remove('hidden');
+    if (S.wrong >= 2) { wb.classList.remove('pulse'); void wb.offsetWidth; wb.classList.add('pulse'); }
+  }
+  renderStats();
+}
+
+function openWalk() {
+  const w = $('walk'), steps = S.p.steps;
+  if (!S.solved) S.shown = true;
+  S.walkStep = S.solved ? steps.length : Math.max(S.walkStep, 1);
+  drawWalk();
+  w.classList.remove('hidden');
+  $('walkBtn').classList.add('hidden');
+  w.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function drawWalk() {
+  const w = $('walk'), steps = S.p.steps, n = S.walkStep;
+  w.innerHTML = `<h4>🧭 Step by step</h4>${renderSteps(steps, n)}`;
+  if (n < steps.length) {
+    const b = document.createElement('button'); b.className = 'nextstep'; b.textContent = `Next step ▸ (${n} of ${steps.length})`;
+    b.onclick = () => { S.walkStep++; drawWalk(); };
+    w.appendChild(b);
+  } else if (!S.solved) {
+    w.insertAdjacentHTML('beforeend', `<div class="note" style="margin-top:10px">Now ${S.p.ans.type === 'mc' ? 'pick the answer' : 'type the answer'} above to finish, then hit <b>🔁 Try with new numbers</b> to do one on your own.</div>`);
+  }
+}
+
+function renderStats() {
+  const s = S.st;
+  $('stats').innerHTML = `<span>✅ <b>${s.right}</b> correct</span><span>⭐ <b>${s.first}</b> first try</span><span>🔥 <b>${s.streak}</b> streak</span>`;
+}
+
+function burst() {
+  const r = $('fb').getBoundingClientRect();
+  for (let i = 0; i < 10; i++) {
+    const e = document.createElement('div'); e.className = 'confetti';
+    e.textContent = pick(['⭐', '✨', '🌶️', '🎉']);
+    e.style.left = (r.left + 40 + Math.random() * 240) + 'px'; e.style.top = (r.top - 10 + Math.random() * 20) + 'px';
+    e.style.animationDelay = (Math.random() * .2) + 's';
+    document.body.appendChild(e); setTimeout(() => e.remove(), 1500);
+  }
+}
+
+
+$('walkBtn').onclick = openWalk;
+$('sameBtn').onclick = () => newProblem(true);
+$('newBtn').onclick = () => newProblem(false);
+$('backBtn').onclick = () => { show('home'); renderHome(); };
+renderHome();
+renderStats();
+</script>
+</body>
+</html>
